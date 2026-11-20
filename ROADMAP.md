@@ -67,6 +67,7 @@ external USB drive; neither persistence nor system generations replace backups.
 
 ## 🖥 Desktop and hardware
 
+- [ ] **Desktop sessions** [🎯 Planned] — Choose Niri or Umbriel as the sole daily-driver session. Track Zoolander and the Zig-based [Otter Shell](https://github.com/PikaOS-Linux/otter-shell) ecosystem for the secondary session. Review the compositor's implementation, NixOS packaging and desktop components, then verify the stack in a VM before adopting it on Shadow.
 - [x] **[Wayland](https://wayland.freedesktop.org/)** — Niri desktop with Noctalia integration; Umbriel as a secondary session.
 - [x] **[Noctalia theming](https://docs.noctalia.dev/noctalia/theming/)** — wallpaper-derived palettes and enabled application templates.
 - [x] **[PipeWire](https://docs.pipewire.org/)** — audio/video routing with WirePlumber session policy.
