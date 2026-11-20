@@ -100,8 +100,8 @@ animations {
     }
 
     window-open {
-        duration-ms 120
-        curve "ease-out-expo"
+        duration-ms 150
+        curve "ease-out-cubic"
     }
 
     window-close {
@@ -125,6 +125,12 @@ animations {
 
 // Window rules
 
+blur {
+    passes 2
+    offset 2.0
+    saturation 1.0
+}
+
 window-rule {
     open-floating false
     tiled-state true
@@ -138,12 +144,18 @@ window-rule {
 }
 
 window-rule {
+    match app-id=r#"^com\.mitchellh\.ghostty$"# is-focused=true
+    match app-id=r#"^dev\.noctalia\.luciole$"# is-focused=true
+
+    background-effect {
+        blur true
+        xray true
+    }
+}
+
+window-rule {
     match app-id="com.system76.CosmicMonitor"
 
-    match app-id="com.system76.CosmicFiles"
-
-    opacity 0.90
-    background-effect { blur true; }
     default-column-width { proportion 1.0; }
 }
 
@@ -157,8 +169,6 @@ window-rule {
 // Ghostty opens at half width.
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"#
-    opacity 1.0
-    background-effect { blur true; }
     default-column-width { proportion 0.5; }
 }
 
@@ -166,21 +176,6 @@ window-rule {
 window-rule {
     match app-id=r#"^com\.mitchellh\.ghostty$"# title="^Yazi"
     default-column-width { proportion 1.0; }
-}
-
-window-rule {
-    match app-id="brave-rust-book.cs.brown.edu__-Default"
-    opacity 0.94
-    background-effect { blur true; }
-}
-
-window-rule {
-    match app-id="dev.zed.Zed"
-    match app-id="codex-desktop"
-    match app-id="dev.noctalia.Noctalia"
-    match app-id="dev.zed.Delta"
-    opacity 0.90
-    background-effect { blur true; }
 }
 
 // Window switcher
