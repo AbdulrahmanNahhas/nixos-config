@@ -62,7 +62,6 @@ warning_threshold = 30
 minimum_brightness = 0.3
 
 [control_center]
-circular_avatar = false
 hidden_tabs = []
 show_avatar_border = false
 show_shortcut_labels = true
@@ -393,6 +392,7 @@ name = "community"
 avatar_path = "/home/aqua/Pictures/avatar/avatar.png"
 button_borders = true
 card_borders = true
+circular_avatar = false
 clipboard_auto_paste = "auto"
 clipboard_confirm_clear_history = true
 clipboard_enabled = true
