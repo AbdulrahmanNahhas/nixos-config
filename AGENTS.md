@@ -39,9 +39,20 @@ system feature files; Home Manager wiring belongs in `configuration.nix`.
 - `niri validate --config ~/.config/niri/config.kdl`: validate the live Niri configuration, including Noctalia's generated include.
 
 Never run destructive Disko installation/formatting commands as a test.
-Use `nh` for system builds and updates. Use `nix` only for operations without an
-`nh` equivalent, such as flake checks, formatting and evaluation. Prefer existing
-prebuilt packages over maintaining complex local source-build workarounds.
+Ash runs full builds and activation commands in his own terminal so he can see
+the live output. Agents must leave `nh os build`, `nh os test`, `nh os switch`,
+and equivalent build or activation commands to Ash, including package builds.
+Use evaluation, formatting and file-specific validation for agent checks.
+Prefer existing prebuilt packages over local source-build workarounds.
+
+## Progress Updates
+
+Before starting work that may take more than a minute, tell Ash what you plan
+to do, why it may take time, and what you expect to learn or deliver. Give a
+rough estimate if you have one. During longer work, send a brief update about
+once a minute and when the plan changes or a blocker appears. State what is
+done, what is running or what you are waiting for, and what comes next. If a
+quick check turns into a long wait, say so as soon as you notice.
 
 ## Coding Style & Naming Conventions
 
@@ -54,7 +65,13 @@ security tradeoffs. Put longer explanations in the appropriate documentation.
 
 ## Testing Guidelines
 
-There is no unit-test framework or coverage target. For configuration changes, run `nix flake check`, `git diff --check`, and `nh os build /saved/nixos-config`. For documentation-only changes, check local links and run `git diff --check`. Validate edited KDL/TOML with its owning application when possible. For boot, storage, GPU, networking, or persistence changes, use `nh os test` before `switch` and verify the relevant service or hardware state. Build validation does not authorize activation.
+For configuration changes, run `git diff --check` and the narrowest relevant
+format, syntax or evaluation check. Use `nix flake check --no-build` when flake
+evaluation is needed. For documentation-only changes, check local links and run
+`git diff --check`. Validate edited KDL/TOML with its owning application when
+possible. Report the checks run and call out any verification left for Ash. For
+boot, storage, GPU, networking or persistence changes, Ash runs `nh os test`
+before `switch` and verifies the relevant service or hardware state.
 
 ## Documentation Maintenance
 
