@@ -108,7 +108,7 @@ def check-layouts [temporary: path] {
                 assert equal $config.bar.default.capsule_group.0.padding 6.0
                 assert equal $config.bar.default.capsule_group.0.radius 10.0
                 assert equal $config.bar.default.capsule_group.0.opacity 1.0
-                assert equal $config.widget.taskbar.pinned [firefox com.system76.CosmicFiles dev.zed.Zed com.mitchellh.ghostty codex-desktop whatsapp-web org.signal.Signal]
+                assert equal $config.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty codex-desktop whatsapp-web org.signal.Signal]
                 assert equal $config.widget.clock.format '{:%H:%M}'
                 assert equal $config.widget.taskbar.icon_scale 1.8
                 assert equal $config.widget.launcher.scale 1.4
@@ -193,7 +193,7 @@ def check-native-pins [temporary: path] {
         let updated = (open --raw ($state | path join noctalia settings.toml) | from toml)
         assert equal $updated.bar.default.background_opacity 0.85
         if $name == 'traditional' {
-            assert equal $updated.widget.taskbar.pinned [firefox com.system76.CosmicFiles dev.zed.Zed com.mitchellh.ghostty codex-desktop $native org.signal.Signal]
+            assert equal $updated.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty codex-desktop $native org.signal.Signal]
         } else {
             assert equal $updated.widget.taskbar.pinned $updated.dock.pinned
         }

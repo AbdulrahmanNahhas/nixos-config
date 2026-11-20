@@ -258,6 +258,10 @@ in
           ".config/cosmic"
           ".local/state/cosmic"
 
+          # Luciole's editable preferences, custom actions, and session state.
+          ".config/luciole"
+          ".local/state/luciole"
+
           # Desktop Session State
           {
             # Noctalia runtime state and setup wizard flags

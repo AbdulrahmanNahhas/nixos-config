@@ -162,7 +162,7 @@ format = "{:%H:%M}"
 [traditional.widget.taskbar]
 icon_scale = 1.8
 item_spacing = 10
-pinned = ["firefox", "com.system76.CosmicFiles", "dev.zed.Zed", "com.mitchellh.ghostty", "codex-desktop", "whatsapp-web", "org.signal.Signal"]
+pinned = ["firefox", "dev.noctalia.luciole", "dev.zed.Zed", "com.mitchellh.ghostty", "codex-desktop", "whatsapp-web", "org.signal.Signal"]
 
 [traditional.widget.launcher]
 scale = 1.4

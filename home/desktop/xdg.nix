@@ -15,7 +15,7 @@ let
       "x-scheme-handler/about"
     ];
 
-    "com.system76.CosmicFiles.desktop" = [ "inode/directory" ];
+    "dev.noctalia.luciole.desktop" = [ "inode/directory" ];
 
     "com.system76.CosmicEdit.desktop" = [
       "text/plain"

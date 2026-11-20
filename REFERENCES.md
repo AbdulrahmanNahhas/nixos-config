@@ -20,7 +20,7 @@ exact packages and settings. Notes here do not establish live verification.
 
 | Tool                                                                    | Purpose              | Technology / interface | Management / status                                      | Notes                                                                                                                                                                                                                          |
 | ----------------------------------------------------------------------- | -------------------- | ---------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | GTK and COSMIC icons | SVG icon theme         | [Home Manager](home/desktop/gtk.nix); replaces MoreWaita | Static Papirus-Dark for GTK and COSMIC. Automatic folder recoloring is intentionally disabled. The user reports matching folder icons in COSMIC Files and the picker; custom Books/Projects icon assignment is not configured. |
+| [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | GTK and COSMIC icons | SVG icon theme         | [Home Manager](home/desktop/gtk.nix); replaces MoreWaita | Static Papirus-Dark for GTK and COSMIC. Automatic folder recoloring is intentionally disabled. The user reports matching folder icons in the COSMIC picker; custom Books/Projects icon assignment is not configured. |
 
 ## Applications and tools
 
@@ -40,6 +40,12 @@ exact packages and settings. Notes here do not establish live verification.
 | ----------------------------------------- | --------- | ---------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [WhatsApp Web](https://web.whatsapp.com/) | Messaging | Web; native Firefox Web App window | [Firefox profile and launcher](home/apps/firefox/default.nix); declared, shared-session and native-window behavior awaiting host verification | User chose Firefox's native Web App support. Uses the main Firefox profile and default container to reuse its login. Native Web App navigation toolbars are fully hidden, including address/security and extension controls; normal browser windows are unchanged. The Traditional pin sits beside Signal and resolves to Firefox's generated desktop ID after first launch. Generated shortcuts and the browser profile are persisted. |
 
+### File management
+
+| Tool | Purpose | Technology / interface | Management / status | Notes |
+| ---- | ------- | ---------------------- | ------------------- | ----- |
+| [Luciole](https://docs.noctalia.dev/luciole/) | GUI file management | C++; native Wayland | [Home Manager](home/apps/luciole.nix); directory default | Grid view with hidden files off. Yazi remains available. |
+
 ### COSMIC desktop utilities
 
 These declarations keep the existing compositor and Noctalia; they do not enable
@@ -48,7 +54,6 @@ is disabled. Activation and host acceptance are still required.
 
 | Tool                                                                 | Purpose                  | Technology / interface       | Management / status                                                     | Notes                                                                                                                             |
 | -------------------------------------------------------------------- | ------------------------ | ---------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [COSMIC Files](https://github.com/pop-os/cosmic-files)               | GUI file management      | Rust; libcosmic/Iced         | [Nix packages](home/packages.nix); replaces Nautilus declaration        | Directory default; Yazi remains available.                                                                                        |
 | [COSMIC portal](https://github.com/pop-os/xdg-desktop-portal-cosmic) | Open/Save dialogs        | Rust; XDG portal, libcosmic  | [System integration](system/desktop/integration.nix); declared          | FileChooser only, with GTK fallback; existing screen-sharing backends retained. Applications must use portals to get this picker. |
 | [COSMIC Edit](https://github.com/pop-os/cosmic-edit)                 | Simple GUI text editing  | Rust; libcosmic/Iced         | [Nix packages](home/packages.nix); [text default](home/desktop/xdg.nix) | Replaces the GNOME Text Editor handler; Zed and Helix remain.                                                                     |
 | [COSMIC Monitor](https://github.com/pop-os/cosmic-monitor)           | GUI system monitoring    | Rust; libcosmic/Iced         | [Nix packages](home/packages.nix); replaces Resources declaration       | btop remains available.                                                                                                           |

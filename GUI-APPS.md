@@ -5,6 +5,12 @@ and background services are excluded. Trials and defaults are marked below.
 
 [Project guide](README.md) · [References](REFERENCES.md) · [Defaults](home/desktop/xdg.nix)
 
+## Native Wayland — C++
+
+| Application | Category | Technology | Configuration / status |
+| ----------- | -------- | ---------- | ---------------------- |
+| [Luciole](https://docs.noctalia.dev/luciole/) | File manager | C++; native Wayland | [Home Manager](home/apps/luciole.nix); directory default |
+
 ## GPUI
 
 | Application                                          | Category                      | Technology                                     | Configuration / status                                                        |
@@ -18,7 +24,6 @@ and background services are excluded. Trials and defaults are marked below.
 
 | Application                                                                      | Category              | Technology                  | Configuration / status                                                    |
 | -------------------------------------------------------------------------------- | --------------------- | --------------------------- | ------------------------------------------------------------------------- |
-| [COSMIC Files](https://github.com/pop-os/cosmic-files)                           | File manager          | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix); directory default                      |
 | [COSMIC Edit](https://github.com/pop-os/cosmic-edit)                             | Text editor           | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix); text/Markdown default                  |
 | [COSMIC Monitor](https://github.com/pop-os/cosmic-monitor)                       | System monitor        | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix)                                         |
 | [COSMIC Viewer](https://github.com/pop-os/cosmic-viewer)                         | Image viewer / editor | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix); trial, Loupe remains default           |

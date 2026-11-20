@@ -31,6 +31,7 @@
     ./home/apps/helix
     ./home/apps/delta.nix
     ./home/apps/sonora.nix
+    ./home/apps/luciole.nix
     ./home/apps/ai
 
     ./gaming/home.nix

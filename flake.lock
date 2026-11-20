@@ -136,6 +136,26 @@
         "type": "github"
       }
     },
+    "luciole": {
+      "inputs": {
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1795177372,
+        "narHash": "sha256-umg9xcfHF7t3VTD5ZWbqDyTFJgeat1rkPdmqYcEUVQw=",
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "rev": "f89c2159183fa6addccef028a6aa9dce1380276f",
+        "type": "github"
+      },
+      "original": {
+        "owner": "noctalia-dev",
+        "repo": "luciole",
+        "type": "github"
+      }
+    },
     "nix-flatpak": {
       "locked": {
         "lastModified": 1791644268,
@@ -246,6 +266,7 @@
         "disko": "disko",
         "firefox-addons": "firefox-addons",
         "home-manager": "home-manager",
+        "luciole": "luciole",
         "nix-flatpak": "nix-flatpak",
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",

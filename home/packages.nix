@@ -57,7 +57,6 @@
     qemu
 
     # Desktop utilities
-    cosmic-files
     cosmic-edit
     cosmic-monitor
     cosmic-viewer # Review alongside Loupe before changing the image default
