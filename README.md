@@ -82,8 +82,10 @@ survival across reboot. Flatpak profile selection comes from the
 persistent location. A per-user Flatpak installation can take precedence over a
 managed system copy; verify the intended installation before retiring a test copy.
 
-When enabling native Firefox Web Apps, also migrate existing user launchers before
-activating the new applications-directory mount declared in [persistence](system/storage/persistence.nix).
+Before activating a new profile mount for an app you already use, close the app
+and copy its current profile to the saved backing directory. For Orca, copy
+`~/.config/orca/` to `/saved/home/aqua/.config/orca/`. For native Firefox Web
+Apps, migrate existing user launchers into the saved applications directory.
 
 Commit encrypted secrets only. The deployment age identity belongs at
 `/saved/var/lib/sops-nix/key.txt`; provision it independently before deploying

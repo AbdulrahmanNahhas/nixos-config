@@ -158,15 +158,7 @@ in
             mode = "0700";
           }
           {
-            directory = ".config/herdr-app";
-            mode = "0700";
-          }
-          {
-            directory = ".config/herdr-core";
-            mode = "0700";
-          }
-          {
-            directory = ".local/state/herdr-core";
+            directory = ".config/orca";
             mode = "0700";
           }
 
@@ -220,6 +212,10 @@ in
 
           # Shell History & State
           ".local/state/nix"
+          {
+            directory = ".local/share/fish";
+            mode = "0700";
+          }
           {
             directory = ".config/atuin";
             mode = "0700";

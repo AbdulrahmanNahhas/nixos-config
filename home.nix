@@ -16,15 +16,15 @@
     ./home/desktop/bookmarks.nix
     ./home/desktop/launchers.nix
 
+    ./home/terminal/fish.nix
     ./home/terminal/starship.nix
     ./home/terminal/tools.nix
-    ./home/terminal/nushell.nix
     ./home/terminal/ghostty
     ./home/terminal/yazi
     ./home/terminal/fastfetch.nix
 
-    ./home/apps/herdr.nix
     ./home/apps/codex-desktop.nix
+    ./home/apps/orca
     ./home/apps/environment.nix
     ./home/apps/firefox
     ./home/apps/zed

@@ -17,7 +17,6 @@ and background services are excluded. Trials and defaults are marked below.
 | ---------------------------------------------------- | ----------------------------- | ---------------------------------------------- | ----------------------------------------------------------------------------- |
 | [Zed](https://github.com/zed-industries/zed)         | Code editor                   | Rust; GPUI                                     | [Home Manager](home/apps/zed/default.nix)                                     |
 | [Delta](https://github.com/zed-industries/delta-nix) | Development                   | GPUI                                           | [Home Manager](home/apps/delta.nix)                                           |
-| [Herdr](https://github.com/herdrdev/herdr-app)       | Terminal / coding agents      | Rust; GPUI / GPUI Kit; Ghostty integration     | [Home Manager](home/apps/herdr.nix)                                           |
 | [Sonora](https://github.com/sonorahq/sonora)         | Music streaming / local music | Rust; GPUI; WebKitGTK for embedded web content | [Nix package](home/apps/sonora.nix); stable-channel trial, defaults unchanged |
 
 ## COSMIC — Rust / libcosmic / Iced
@@ -96,6 +95,7 @@ See [inventory notes](REFERENCES.md#artcraft-applications) for limitations and a
 
 | Application                                                      | Category                     | Technology | Configuration / status                                                 |
 | ---------------------------------------------------------------- | ---------------------------- | ---------- | ---------------------------------------------------------------------- |
+| [Orca](https://orca.dev/)                                       | Coding-agent workspace       | Electron   | [Home Manager](home/apps/orca/default.nix); local AppImage trial |
 | [Codex Desktop](https://github.com/ilysenko/codex-desktop-linux) | AI coding client             | Electron   | [Home Manager](home/apps/codex-desktop.nix); community Linux packaging |
 | [Obsidian](https://obsidian.md/)                                 | Notes / knowledge management | Electron   | [Nix packages](home/packages.nix)                                      |
 | [Signal](https://signal.org/)                                    | Messaging / calls            | Electron   | [Flatpak](system/desktop/flatpak/apps.nix)                             |

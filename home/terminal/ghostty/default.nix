@@ -1,7 +1,13 @@
-_: {
+{ config, lib, ... }:
+{
   programs.ghostty = {
     enable = true;
+    # Ghostty injects its own integration when it starts Fish.
+    enableFishIntegration = false;
     settings = {
+      command = lib.getExe config.programs.fish.package;
+      shell-integration = "fish";
+
       font-family = "GeistMono Nerd Font";
       font-size = 16;
       font-feature = "calt liga zero";
@@ -30,8 +36,6 @@ _: {
         "super+shift+c=copy_to_clipboard"
         "super+shift+v=paste_from_clipboard"
       ];
-
-      shell-integration = "detect";
     };
   };
 }

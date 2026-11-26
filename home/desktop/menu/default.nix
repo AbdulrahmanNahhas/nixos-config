@@ -62,6 +62,13 @@ in
     (compatibility "desktop-menu" "toggle")
     (compatibility "wallpaper-tag" "wallpaper")
   ];
+  xdg.configFile."fish/completions/shadow.fish".text =
+    builtins.replaceStrings
+      [ "@jq@" ]
+      [
+        (lib.getExe pkgs.jq)
+      ]
+      (builtins.readFile ./shadow.fish);
   # Retire obsolete GUI overrides when this Home Manager generation is activated.
   home.activation.noctaliaBarLayout = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${shadow}/bin/shadow layout migrate

@@ -24,6 +24,21 @@ exact packages and settings. Notes here do not establish live verification.
 
 ## Applications and tools
 
+### Terminal
+
+| Tool | Purpose | Technology / interface | Management / status | Notes |
+| ---- | ------- | ---------------------- | ------------------- | ----- |
+| [Fish](https://fishshell.com/) | Interactive login shell | Rust shell | [NixOS login shell](system/base/users.nix), [Home Manager](home/terminal/fish.nix); declared | Built-in completions and autosuggestions. Starship provides the prompt, Atuin owns Ctrl+R, and fzf provides file and directory shortcuts. |
+| [Ghostty](https://ghostty.org/) | Graphical terminal | Zig; GTK4 and OpenGL on Linux | [Home Manager](home/terminal/ghostty/default.nix); Fish integration declared | Launches Fish directly and injects prompt and working-directory integration. |
+
+### Development apps
+
+| Tool | Purpose | Technology / interface | Management / status | Notes |
+| ---- | ------- | ---------------------- | ------------------- | ----- |
+| [Orca](https://orca.dev/) | Workspace for coding agents | Electron desktop app | [Home Manager launcher](home/apps/orca/default.nix); trial | Opens `/saved/apps/orca-linux.AppImage` using NixOS AppImage support. The binary is updated independently of the system generation. |
+
+### Desktop actions
+
 | Tool                                                                                             | Purpose                                                     | Technology / interface                 | Management / status                                                                            | Notes                                                                                                                                                                                                                                                                                                                                                                 |
 | ------------------------------------------------------------------------------------------------ | ----------------------------------------------------------- | -------------------------------------- | ---------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Rofi](https://github.com/davatorium/rofi) + [rofi-calc](https://github.com/svenstaro/rofi-calc) | Desktop menu, live calculator, currency and unit conversion | Native C launcher UI; Qalculate engine | [Home Manager](home/desktop/menu/default.nix); declared, calculator awaiting host verification | Tools → Calculator / Currency converter / Unit converter. Enter copies the result to the Wayland clipboard; calculation history is disabled. Currency conversion uses Qalculate rates; rofi-calc requests daily rate updates automatically when needed. “Refresh exchange rates” also allows a manual update. Downloads require internet; offline rates may be stale. |

@@ -7,7 +7,7 @@
   programs = {
     atuin = {
       enable = true;
-      enableNushellIntegration = true;
+      enableFishIntegration = true;
       settings = {
         auto_sync = false;
         update_check = false;
@@ -17,12 +17,13 @@
     };
     fzf = {
       enable = true;
-      # Keep Tab native to Nu and Ctrl+R owned by Atuin.
-      enableNushellIntegration = false;
+      enableFishIntegration = true;
+      # Leave Ctrl+R to Atuin.
+      historyWidget.fish.command = "";
     };
     zoxide = {
       enable = true;
-      enableNushellIntegration = true;
+      enableFishIntegration = true;
     };
   };
 }

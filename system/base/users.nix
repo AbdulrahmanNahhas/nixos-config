@@ -6,8 +6,7 @@
   ...
 }:
 {
-  programs.nushell.enable = true;
-  environment.shells = [ pkgs.nushell ];
+  programs.fish.enable = true;
 
   # Change the encrypted hash; passwd changes disappear after reboot.
   users = {
@@ -24,7 +23,7 @@
           "networkmanager"
         ]
         ++ lib.optional config.programs.gamemode.enable "gamemode";
-        shell = pkgs.nushell;
+        shell = pkgs.fish;
       };
     };
   };

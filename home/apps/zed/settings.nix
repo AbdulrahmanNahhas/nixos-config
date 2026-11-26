@@ -236,9 +236,6 @@ in
       dock = "bottom";
       font_size = 18;
       font_family = "GeistMono Nerd Font Propo";
-      shell = {
-        program = "nu";
-      };
       env = {
         TERM_PROGRAM = "zed";
       };

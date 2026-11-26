@@ -25,7 +25,7 @@
 
   programs.devenv = {
     enable = true;
-    enableNushellIntegration = true;
+    enableFishIntegration = true;
     # An extra prefix would overflow Starship's full-width header.
     settings.shell.prompt_prefix = false;
   };
