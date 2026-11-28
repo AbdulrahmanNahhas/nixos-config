@@ -27,7 +27,7 @@ binds {
     }
 
     Mod+E repeat=false hotkey-overlay-title="Files" {
-        spawn "ghostty" "-e" "yazi"
+        spawn "luciole"
     }
 
     Mod+Z repeat=false hotkey-overlay-title="Zed Editor" {
@@ -151,6 +151,10 @@ binds {
 
     Mod+F repeat=false hotkey-overlay-title="Maximize Column" {
         maximize-column
+    }
+
+    Mod+M repeat=false hotkey-overlay-title="Maximize Window to Edges" {
+        maximize-window-to-edges
     }
 
     Mod+Shift+F repeat=false hotkey-overlay-title="Fullscreen Window" {
