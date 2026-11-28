@@ -1,16 +1,21 @@
-{ lib, pkgs, ... }:
 {
-  # Keep GNOME's screen-sharing backend, but use COSMIC for Open/Save dialogs.
+  inputs,
+  lib,
+  pkgs,
+  ...
+}:
+{
+  # Register Luciole's D-Bus service and use it only for Open/Save dialogs.
   programs.niri.useNautilus = false;
   xdg.portal = {
-    extraPortals = [ pkgs.xdg-desktop-portal-cosmic ];
+    extraPortals = [ inputs.luciole.packages.${pkgs.stdenv.hostPlatform.system}.default ];
     config = {
       niri."org.freedesktop.impl.portal.FileChooser" = lib.mkForce [
-        "cosmic"
+        "luciole"
         "gtk"
       ];
       umbriel."org.freedesktop.impl.portal.FileChooser" = [
-        "cosmic"
+        "luciole"
         "gtk"
       ];
     };

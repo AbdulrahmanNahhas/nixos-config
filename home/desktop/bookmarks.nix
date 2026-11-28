@@ -1,6 +1,6 @@
 { config, ... }:
 {
-  # GTK fallback bookmarks; COSMIC's editable favorites live in its persisted config.
+  # Shared by Luciole and the GTK fallback file chooser.
   xdg.configFile."gtk-3.0/bookmarks".text = ''
     file://${config.home.homeDirectory}/Documents Documents
     file://${config.home.homeDirectory}/Projects Projects

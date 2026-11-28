@@ -20,7 +20,7 @@ exact packages and settings. Notes here do not establish live verification.
 
 | Tool                                                                    | Purpose              | Technology / interface | Management / status                                      | Notes                                                                                                                                                                                                                          |
 | ----------------------------------------------------------------------- | -------------------- | ---------------------- | -------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | GTK and COSMIC icons | SVG icon theme         | [Home Manager](home/desktop/gtk.nix); replaces MoreWaita | Static Papirus-Dark for GTK and COSMIC. Automatic folder recoloring is intentionally disabled. The user reports matching folder icons in the COSMIC picker; custom Books/Projects icon assignment is not configured. |
+| [Papirus](https://github.com/PapirusDevelopmentTeam/papirus-icon-theme) | GTK and COSMIC icons | SVG icon theme         | [Home Manager](home/desktop/gtk.nix); replaces MoreWaita | Static Papirus-Dark for GTK and COSMIC. Automatic folder recoloring is intentionally disabled. |
 
 ## Applications and tools
 
@@ -60,6 +60,7 @@ exact packages and settings. Notes here do not establish live verification.
 | Tool | Purpose | Technology / interface | Management / status | Notes |
 | ---- | ------- | ---------------------- | ------------------- | ----- |
 | [Luciole](https://docs.noctalia.dev/luciole/) | GUI file management | C++; native Wayland | [Home Manager](home/apps/luciole.nix); directory default | Grid view with hidden files off. Yazi remains available. |
+| [Luciole FileChooser](https://github.com/noctalia-dev/luciole) | Open/Save dialogs | C++; XDG portal | [System integration](system/desktop/integration.nix); preferred on Niri and Umbriel | GTK fallback. Luciole uses the [shared bookmarks](home/desktop/bookmarks.nix). |
 
 ### COSMIC desktop utilities
 
@@ -69,7 +70,6 @@ is disabled. Activation and host acceptance are still required.
 
 | Tool                                                                 | Purpose                  | Technology / interface       | Management / status                                                     | Notes                                                                                                                             |
 | -------------------------------------------------------------------- | ------------------------ | ---------------------------- | ----------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------- |
-| [COSMIC portal](https://github.com/pop-os/xdg-desktop-portal-cosmic) | Open/Save dialogs        | Rust; XDG portal, libcosmic  | [System integration](system/desktop/integration.nix); declared          | FileChooser only, with GTK fallback; existing screen-sharing backends retained. Applications must use portals to get this picker. |
 | [COSMIC Edit](https://github.com/pop-os/cosmic-edit)                 | Simple GUI text editing  | Rust; libcosmic/Iced         | [Nix packages](home/packages.nix); [text default](home/desktop/xdg.nix) | Replaces the GNOME Text Editor handler; Zed and Helix remain.                                                                     |
 | [COSMIC Monitor](https://github.com/pop-os/cosmic-monitor)           | GUI system monitoring    | Rust; libcosmic/Iced         | [Nix packages](home/packages.nix); replaces Resources declaration       | btop remains available.                                                                                                           |
 | [COSMIC Viewer](https://github.com/pop-os/cosmic-viewer)             | Image viewing and markup | Rust; libcosmic/Iced         | [Nix packages](home/packages.nix); trial                                | Loupe remains installed and the image default pending review.                                                                     |
@@ -78,9 +78,6 @@ is disabled. Activation and host acceptance are still required.
 
 Ghostty, btop and Noctalia are retained. COSMIC Terminal and Store are not selected.
 Quick Web Apps and Ethereal Waves trials are deferred; neither is declared here.
-GTK fallback bookmarks are managed separately from COSMIC's editable, persisted
-favorites. Books, Projects and the repository are already present in the inspected
-COSMIC favorites; no automatic GTK/COSMIC synchronization is configured.
 
 Noctalia reads Umbriel's optional theme include without modifying its Nix-owned
 configuration. Starship's custom palette uses terminal ANSI colors and follows

@@ -9,7 +9,7 @@ and background services are excluded. Trials and defaults are marked below.
 
 | Application | Category | Technology | Configuration / status |
 | ----------- | -------- | ---------- | ---------------------- |
-| [Luciole](https://docs.noctalia.dev/luciole/) | File manager | C++; native Wayland | [Home Manager](home/apps/luciole.nix); directory default |
+| [Luciole](https://docs.noctalia.dev/luciole/) | File manager | C++; native Wayland | [Home Manager](home/apps/luciole.nix); directory default and [Open/Save portal](system/desktop/integration.nix) |
 
 ## GPUI
 
@@ -26,7 +26,6 @@ and background services are excluded. Trials and defaults are marked below.
 | [COSMIC Edit](https://github.com/pop-os/cosmic-edit)                             | Text editor           | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix); text/Markdown default                  |
 | [COSMIC Monitor](https://github.com/pop-os/cosmic-monitor)                       | System monitor        | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix)                                         |
 | [COSMIC Viewer](https://github.com/pop-os/cosmic-viewer)                         | Image viewer / editor | Rust; libcosmic/Iced        | [Nix packages](home/packages.nix); trial, Loupe remains default           |
-| [COSMIC file-picker portal](https://github.com/pop-os/xdg-desktop-portal-cosmic) | Desktop integration   | Rust; libcosmic; XDG portal | [System integration](system/desktop/integration.nix); FileChooser backend |
 
 ## egui / eframe — Rust
 
