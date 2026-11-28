@@ -82,6 +82,13 @@ survival across reboot. Flatpak profile selection comes from the
 persistent location. A per-user Flatpak installation can take precedence over a
 managed system copy; verify the intended installation before retiring a test copy.
 
+Before activating the FlatPark migration, close the Craft apps. If any still
+report `artcraft-oci` in `flatpak list --system --app --columns=application,origin`,
+reinstall those app IDs from the [FlatPark system remote](https://flatpark.org/docs/users/setup/)
+with `sudo flatpak install --system --reinstall flatpark <app-IDs>`. Recheck the
+origins before activation. The reinstall keeps application profiles, and the
+managed service can then retire the old remote.
+
 Before activating a new profile mount for an app you already use, close the app
 and copy its current profile to the saved backing directory. For Orca, copy
 `~/.config/orca/` to `/saved/home/aqua/.config/orca/`. For native Firefox Web

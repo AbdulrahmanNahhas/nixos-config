@@ -89,6 +89,13 @@ Ghostty's Noctalia theme; the community hook that rewrites `starship.toml` is di
 | -------------------------------------------- | ---------------------------------- | --------------------------------------- | ---------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [Sonora](https://github.com/sonorahq/sonora) | Music streaming and local playback | Rust; GPUI; embedded WebKitGTK on Linux | [Official Nix flake](home/apps/sonora.nix); stable-channel trial | Upstream dependency pins retained for its signed Cachix builds; Cine remains the media default. Settings and library state persist; activation and playback are not yet verified. |
 
+### Browsers and media apps
+
+| Tool | Purpose | Technology / interface | Management / status | Notes |
+| ---- | ------- | ---------------------- | ------------------- | ----- |
+| [Ladybird](https://ladybird.org/) | Web browsing | C++; LibWeb and LibJS | [Flatpak catalog](system/desktop/flatpak/apps.nix); upstream Flatpak | The descriptor is pinned. |
+| [Nuvio](https://github.com/NuvioMedia/NuvioDesktop) | Media library and playback | Kotlin; Compose Multiplatform and libmpv | [Flatpak catalog](system/desktop/flatpak/apps.nix); [FlatPark package](https://flatpark.org/apps/com.nuvio.media.desktop/) | X11, audio, network and Downloads access are declared. |
+
 ### Document tools
 
 | Tool                                              | Purpose                                       | Technology / interface  | Management / status                                                               | Notes                                                                                      |
@@ -102,8 +109,8 @@ PDF and CBR default. Foliate does not advertise CBR support. [Foliate upstream](
 
 ### ArtCraft applications
 
-[Craft configuration](system/desktop/flatpak/craft.nix) owns the app declarations,
-shared sandbox settings and official remote.
+[Craft configuration](system/desktop/flatpak/craft.nix) owns the app declarations
+and shared sandbox settings.
 
 | Tool                                                  | Purpose                            | Technology / interface  | Management / status                                                | Notes                                                                                                     |
 | ----------------------------------------------------- | ---------------------------------- | ----------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------- |
@@ -114,12 +121,12 @@ shared sandbox settings and official remote.
 | [FilmCraft](https://github.com/storytold/filmcraft)   | Timeline video editing             | Rust; egui/eframe; wgpu | [Flatpak catalog](system/desktop/flatpak/apps.nix); declared trial | Alpha; audio and Videos-folder access for projects and referenced media. Cine and Video Trimmer retained. |
 | [CADCraft](https://github.com/storytold/cadcraft)     | CAD drafting                       | Rust; egui/eframe; wgpu | [Flatpak catalog](system/desktop/flatpak/apps.nix); declared trial | Pre-alpha; edit copies because unsupported drawing content may be lost on save.                           |
 
-These six apps and PdfCraft use the [official ArtCraft OCI remote](https://getartcraft.com/linux),
-with its descriptor and trust key pinned in the [remote declaration](system/desktop/flatpak/craft.nix).
-The existing declarative service manages installation and daily updates, with private
-D-Bus sessions for headless OCI authentication. No launcher or parallel user
-installation is selected. Upstream's `stable` branch still contains
-alpha applications. App profiles are persisted through the catalog.
+These six apps and PdfCraft use the [FlatPark ArtCraft collection](https://flatpark.org/collections/artcraft/).
+The [system service](system/desktop/flatpak/default.nix) reconciles system-wide apps
+and remotes and schedules daily updates with up to an hour of delay. See the
+[migration instructions](README.md#persistence-and-secrets) for existing ArtCraft
+installations. The `stable` branch includes alpha applications. App profiles are
+persisted through the catalog.
 
 All seven request native Wayland, allow GPU rendering, deny network and host-command
 execution through `org.freedesktop.Flatpak`, and inherit the existing private-path,
@@ -143,8 +150,8 @@ work automatically. No adoption or successful host verification is implied.
   and keyring before changing its backend; never reset the profile to force success.
 - **Reflection:** the beta does not guarantee future data migration. Don't make it
   the only copy of important notes. [Upstream](https://modal.cx/reflection/).
-- **Nahhasio:** the signed alpha remote's descriptor is pinned, not each app update.
-  Preserve existing profile data when migrating. [Upstream](https://github.com/AbdulrahmanNahhas/nahhasio).
+- **Nahhasio:** the [upstream Alpha repository](https://abdulrahmannahhas.github.io/nahhasio/flatpak/nahhasio.flatpakrepo)
+  supplies app updates under the existing `nahhasio-alpha` origin.
 - **OpenRazer:** the service is disabled as a workaround; having a controller UI
   installed does not mean device control works. [Configuration](system/hardware/openrazer.nix).
   Polychromatic is retained for the Razer Blade, with its packaged login autostart

@@ -40,7 +40,7 @@ and background services are excluded. Trials and defaults are marked below.
 | [GridCraft](https://github.com/storytold/gridcraft)   | Spreadsheets         | Rust; egui/eframe; wgpu                | [Flatpak](system/desktop/flatpak/apps.nix); alpha trial                                                |
 
 [Craft configuration](system/desktop/flatpak/craft.nix) groups these apps, their
-shared sandbox and official OCI remote. Restricted permissions and native Wayland requested.
+shared sandbox and FlatPark origin. Restricted permissions and native Wayland requested.
 See [inventory notes](REFERENCES.md#artcraft-applications) for limitations and acceptance status.
 
 ## Zig
@@ -113,6 +113,18 @@ See [inventory notes](REFERENCES.md#artcraft-applications) for limitations and a
 | ---------------------------------------------- | --------------- | ------------------- | -------------------------------------------------------------- |
 | [Firefox](https://www.mozilla.org/firefox/)    | Web browser     | Gecko; C++ and Rust | [Home Manager](home/apps/firefox/default.nix); browser default |
 | [Mullvad Browser](https://mullvad.net/browser) | Privacy browser | Firefox/Gecko-based | [Nix packages](home/packages.nix)                              |
+
+## Independent browser engine
+
+| Application | Category | Technology | Configuration / status |
+| ----------- | -------- | ---------- | ---------------------- |
+| [Ladybird](https://ladybird.org/) | Web browser | C++; LibWeb and LibJS | [Flatpak](system/desktop/flatpak/apps.nix); upstream package |
+
+## Compose Multiplatform
+
+| Application | Category | Technology | Configuration / status |
+| ----------- | -------- | ---------- | ---------------------- |
+| [Nuvio](https://github.com/NuvioMedia/NuvioDesktop) | Media library and player | Kotlin; Compose Multiplatform and libmpv | [Flatpak](system/desktop/flatpak/apps.nix); FlatPark |
 
 ## CEF — Chromium Embedded Framework
 

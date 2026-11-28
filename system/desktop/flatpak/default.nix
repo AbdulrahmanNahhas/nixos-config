@@ -7,11 +7,10 @@
 }:
 let
   apps = import ./apps.nix;
-  craft = import ./craft.nix;
   policy = import ./policy.nix { inherit lib; };
+  flathub = "https://dl.flathub.org/repo/flathub.flatpakrepo";
 
-  # OCI authentication needs a session bus; headless root services have none.
-  # Wrap the pinned reconciler so activation and scheduled updates use the same fix.
+  # Provide a private session bus for OCI authentication.
   mkInstallerService =
     executionContext:
     let
@@ -23,7 +22,6 @@ let
     in
     {
       environment = {
-        # Expose the OCI authenticator to the private bus without desktop VFS services.
         XDG_DATA_DIRS = "${pkgs.flatpak}/share";
         GIO_USE_VFS = "local";
       };
@@ -41,27 +39,28 @@ in
     remotes = [
       {
         name = "flathub-verified";
-        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+        location = flathub;
         args = "--subset=verified";
       }
       {
         name = "flathub";
-        location = "https://dl.flathub.org/repo/flathub.flatpakrepo";
+        location = flathub;
       }
       {
         name = "flathub-beta";
         location = "https://dl.flathub.org/beta-repo/flathub-beta.flatpakrepo";
       }
-      (craft.remote { inherit pkgs; })
       {
+        name = "flatpark";
+        location = "https://dl.flatpark.org/flatpark.flatpakrepo";
+      }
+      {
+        # Match the origin recorded by existing installations of the alpha branch.
         name = "nahhasio-alpha";
-        # Pin the repository descriptor and signing key; app updates follow alpha.
-        location = "${pkgs.fetchurl {
-          url = "https://github.com/AbdulrahmanNahhas/nahhasio/releases/download/nahhasio-v0.1.1/nahhasio.flatpakrepo";
-          sha256 = "4bbbc3e053aae2f7eb1bb649ecf5a1ed1b83e04115ff8b18dbb707bc142b50e3";
-        }}";
+        location = "https://abdulrahmannahhas.github.io/nahhasio/flatpak/nahhasio.flatpakrepo";
       }
     ];
+
     packages = lib.mapAttrsToList (
       appId: app:
       {
@@ -72,17 +71,18 @@ in
         inherit (app) flatpakref sha256;
       }
     ) apps;
+
     update = {
-      # Reconcile installed versions on rebuild as well as the daily timer.
       onActivation = true;
       auto = {
         enable = true;
         onCalendar = "daily";
       };
     };
+
     uninstallUnmanaged = true;
     uninstallUnused = true;
-    # Back off when a remote is unavailable.
+
     restartOnFailure = {
       restartDelay = "5min";
       exponentialBackoff = {
@@ -91,12 +91,12 @@ in
         maxDelay = "1h";
       };
     };
+
     overrides = {
-      # Managed system overrides replace manual edits; user overrides are separate.
       writeMode = "replace";
       pruneUnmanagedOverrides = true;
       settings = lib.mapAttrs (_: policy.appOverrides) apps // {
-        global = policy.global;
+        inherit (policy) global;
       };
     };
   };
@@ -106,7 +106,6 @@ in
     flatpak-managed-install-timer = lib.mkMerge [
       (mkInstallerService "timer")
       {
-        # Keep background updates from competing with interactive workloads.
         serviceConfig = {
           Nice = 19;
           IOSchedulingClass = "idle";
@@ -114,5 +113,6 @@ in
       }
     ];
   };
+
   systemd.timers.flatpak-managed-install-timer.timerConfig.RandomizedDelaySec = "1h";
 }
