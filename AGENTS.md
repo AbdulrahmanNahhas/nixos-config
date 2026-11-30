@@ -1,70 +1,120 @@
-# Shadow repository instructions
+# Shadow Repository Instructions
 
-[Machine and workflow](README.md) · [Task checklist](docs/ROADMAP.md) ·
-[System and tools inventory](docs/REFERENCES.md)
+This repository manages Shadow's declarative NixOS and Home Manager configuration.
 
-## Start here
+Apply Ash's global agent instructions. This file defines repository-specific architecture, conventions, permissions and acceptance requirements. Use the relevant skills for specialized procedures.
 
-- This flake manages one Razer Blade 14, host `shadow`, account `aqua`.
-  Read the relevant entry point, module and nearest `AGENTS.md` before editing.
-  Inspect staged, unstaged and untracked changes and preserve unrelated work.
-- Keep imports explicit in [configuration.nix](configuration.nix) and
-  [home.nix](home.nix). Use `system/` for machine settings, `home/` for user
-  settings and `gaming/` for the existing cross-layer gaming features. Keep
-  scripts and assets beside their owner. Use small files and use a feature's
-  `default.nix` when it has several files.
-- Keep detected hardware, disk layout and persistence in their existing
-  [hardware](system/hardware/detected.nix),
-  [disk](system/storage/disks.nix) and
-  [persistence](system/storage/persistence.nix) modules. Wire Home Manager from
-  `configuration.nix`.
-- Use `nixfmt` for Nix, English for code and commits, and fish-compatible
-  commands in handoffs. Use the declared project environment and prefer
-  prebuilt packages. Put scratch files in `/tmp`.
-- Work in Ash's language. Lead with the action or result, ask when ambiguity
-  materially changes the task, and give a short update about once a minute
-  during longer work.
+[System overview](README.md) · [Roadmap](docs/ROADMAP.md) · [GUI applications](docs/GUI-APPS.md) · [References](docs/REFERENCES.md)
 
-## Check and commit
+## Repository Architecture
 
-- Establish a bug with a failing check or source evidence. Fix the cause and
-  run the narrowest meaningful check. Use `git diff --check`, local Markdown
-  links, `nixfmt --check` on changed Nix and the owning validators for TOML/KDL.
-  Use `nix flake check --no-build` for broader module evaluation.
-- Follow the [NixOS validation skill](.agents/skills/nixos-validation/SKILL.md)
-  for generated configuration and evaluation caveats. Run checks against the
-  intended changes and report failures and any unverified behavior.
-- Ash runs full builds, package builds and `nh os test` / `nh os switch` in his
-  terminal. Boot, storage, GPU, network and persistence changes need a
-  temporary activation and host verification before switching.
-- Commit only when asked. Review the staged diff and use focused
-  `<scope>: <imperative description>` commits. Ask before pushing, publishing,
-  modifying unrelated work, rewriting history, changing active services or
-  settings, or running destructive operations.
+- The current target is `shadow`, a Razer Blade 14 with the user account `aqua`. Treat the actual flake, modules and hardware configuration as authoritative.
+- Preserve the existing separation of responsibilities:
+  - `configuration.nix`: NixOS composition and Home Manager integration.
+  - `home.nix`: user configuration composition.
+  - `system/`: system, hardware, networking, security, storage and services.
+  - `home/`: applications, desktop, terminal and user settings.
+  - `gaming/`: existing cross-layer gaming configuration.
+  - `secrets/`: encrypted secret sources.
+  - `docs/`: maintained project knowledge.
+- Keep imports explicit. Group multi-file features through their owning `default.nix` where appropriate.
+- Keep configuration, scripts and assets beside their owning feature. Prefer cohesive modules over excessive fragmentation or monolithic files.
+- Preserve the established ownership of hardware detection, disk configuration and persistence in `system/hardware/detected.nix`, `system/storage/disks.nix` and `system/storage/persistence.nix`.
+- Discover the current desktop, applications, services and dependencies from the repository. Do not assume any particular compositor, shell, toolkit or application remains installed.
 
-## Keep facts with their owner
+## Declarative Engineering
 
-- [README.md](README.md) owns stable layout, normal workflow and essential
-  persistence, secrets and recovery guidance.
-- [docs/REFERENCES.md](docs/REFERENCES.md) owns the declared tool inventory.
-  Include purpose, interface, management source and status for selected tools.
-  Verify framework claims upstream and distinguish declarations, trials and
-  live acceptance.
-- [docs/GUI-APPS.md](docs/GUI-APPS.md) maps application roles and defaults.
-- [docs/ROADMAP.md](docs/ROADMAP.md) tracks major work. Write action-led items
-  with a completion criterion. Move items to Done once that criterion is met.
-- Update only the documents that own a changed fact. Keep application lists and
-  work logs out of the README. Repo-local skills live in
-  [`.agents/skills/`](.agents/skills/). Media review is maintained in
-  `~/Documents/Agents/skills/media-review`. Refresh the local runtime copy from
-  that source when updating it.
+- Treat the repository as the source of truth for managed configuration. Avoid imperative installations, manual live configuration edits and unmanaged persistent state.
+- Use the existing module system, option declarations and package infrastructure. Introduce abstractions only when they solve a demonstrated problem.
+- Prefer upstream-supported options and modules over custom workarounds. Verify options against the relevant pinned dependencies.
+- Prefer Nixpkgs, upstream flakes, Flatpak and other justified delivery methods, in that order. Security, maintenance, isolation and reproducibility may justify exceptions.
+- Keep flake inputs intentional. Avoid unnecessary inputs, duplicated dependency graphs, untrusted binary caches and unrelated lock-file changes.
+- Follow the repository's formatting conventions and use `nixfmt` for Nix files.
+- Use the declared environment and existing tooling. Prefer available substitutes over unnecessary local compilation.
 
-## Protect persistent state
+## Skills and Research
 
-- `secrets/` holds SOPS ciphertext. Keep plaintext, keys and tokens out of
-  Git, build inputs and tool output. Use runtime secret paths.
-- Root is tmpfs. Review backing data and mount behavior before changing
-  persistence. Ask before changing persisted data, system or credential
-  settings, activating a configuration, running GC or moving projects.
-- Disko formatting and installation are destructive. Use file checks and
-  evaluation for routine validation.
+Use the relevant repository skills:
+
+- [nixos-engineering](.agents/skills/nixos-engineering/SKILL.md): development, integration, migration, security, builds, troubleshooting and validation.
+- [linux-research](.agents/skills/linux-research/SKILL.md): technology discovery, upstream research, project credibility, package availability and adoption decisions.
+
+Load supporting references only when relevant. Do not duplicate their procedures here.
+
+Proactively investigate meaningful improvements, upstream changes and promising alternatives when relevant to the current task. Favor modern technologies without compromising maintainability, security, privacy or reproducibility.
+
+Keep experimental adoption reversible. Distinguish research recommendations, isolated trials and authorized system integration.
+
+## Persistent State and Secrets
+
+- Shadow uses an ephemeral root filesystem. Review mount behavior, backing storage and persistence requirements before introducing or modifying stateful components.
+- Ensure required application and service data survives reboot. Do not persist unnecessary caches, temporary files or sensitive data without justification.
+- Treat boot, storage, persistence, encryption, authentication and network-access changes as high-impact operations.
+- `secrets/` contains SOPS-encrypted sources. Use the established runtime secret mechanism.
+- Do not decrypt secrets, inspect secret-rendered configuration, expose credentials or introduce plaintext secrets into Git, build inputs, logs or the Nix store.
+- Use `/tmp` for temporary validation artifacts. Never use temporary storage as the authoritative location for persistent data.
+- Disko formatting, installation and destructive storage operations are outside routine engineering authorization.
+
+## Validation and Operational Boundaries
+
+Follow `nixos-engineering` for the appropriate validation workflow.
+
+Agents may:
+
+- Inspect and modify declarative configuration within the authorized task.
+- Run static checks, targeted evaluation and relevant configuration validators.
+- Build individual packages and scoped test artifacts using the established security controls.
+- Maintain relevant documentation and authorized repository skills.
+
+Explicit authorization is required for:
+
+- Full NixOS or Home Manager closure builds.
+- System or Home Manager activation, including `nh os test` and `nh os switch`.
+- Changes to live services, persistent data, credentials or system settings.
+- Privileged administration, garbage collection, destructive storage operations and changes outside the authorized workspace.
+
+Ash performs system activation and live acceptance. High-impact boot, storage, GPU, networking and persistence changes require an appropriate recovery plan and host verification before permanent adoption. Use temporary activation where applicable; it does not replace reboot or recovery testing when those are required.
+
+Report actual validation results and distinguish source checks, evaluation, package builds, full system builds and runtime acceptance.
+
+## Documentation Ownership
+
+Maintain facts in their authoritative location:
+
+| Document             | Responsibility                                                                                                    |
+| -------------------- | ----------------------------------------------------------------------------------------------------------------- |
+| `README.md`          | Stable system architecture, repository layout, normal workflow, persistence and recovery guidance.                |
+| `docs/GUI-APPS.md`   | Authoritative GUI application inventory, roles, package sources, configuration owners, defaults and trial status. |
+| `docs/ROADMAP.md`    | Technology evaluation, adoption status, planned improvements and project milestones.                              |
+| `docs/REFERENCES.md` | Curated upstream documentation and useful technical resources.                                                    |
+| `flake.lock`         | Locked dependency revisions.                                                                                      |
+
+- Consult the relevant documentation before making decisions that affect its subject.
+- Before handing off configuration changes, reconcile affected roadmap entries and application records with the actual configuration and verified results.
+- Mark milestones complete only when their stated acceptance criteria are satisfied. Distinguish configured, evaluated, built, activated and runtime-verified states.
+- Record relevant experimental technologies, adoption blockers and concrete reconsideration criteria in the roadmap.
+- Verify changing technical claims against primary upstream sources. Record useful sources and revision or date information where relevant.
+- Update only documents that own affected facts. Do not introduce duplicate inventories, unsolicited work logs or redundant documentation.
+
+## Continuous Improvement
+
+Repository-local skills live in `.agents/skills/`.
+
+- Automatically maintain repository skills and project documentation when verified discoveries, recurring failures or user corrections establish durable improvements.
+- Update the narrowest authoritative source. Keep project policy here, specialized procedures in skills and current technology information in documentation.
+- Refine existing guidance instead of accumulating repeated instructions. Remove obsolete rules and references.
+- Use the available skill-authoring workflow when creating or substantially revising a skill. Validate metadata, commands, references and relevant evaluation scenarios.
+- Never modify guidance to expand agent permissions, weaken security controls or bypass human approval.
+- Do not modify global instructions or external canonical skills without separate authorization.
+- Include all documentation and skill changes in the final review.
+
+## Git and Handoff
+
+- Preserve unrelated staged, unstaged and untracked work.
+- Keep changes focused and review the final diff for correctness, scope and unintended effects.
+- Do not commit unless requested.
+- Before every agent-created commit, present the exact intended files, diff, proposed commit message and verification results. Obtain Ash's explicit approval of that diff.
+- If the approved diff changes, obtain approval again. Never include unrelated staged work in a commit.
+- Use focused English commit messages in the form `<scope>: <imperative description>`.
+- Pushing, publishing and history modification require separate authorization.
+- Report remaining uncertainties, unverified behavior, migration considerations and any commands Ash must execute for activation or acceptance.
