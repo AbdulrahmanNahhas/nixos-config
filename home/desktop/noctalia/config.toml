@@ -152,7 +152,7 @@ enabled = true
 
 [hot_corners.bottom_left]
 action = "command"
-command = "desktop-menu applications"
+command = "noctalia msg panel-open launcher"
 
 [hot_corners.bottom_right]
 action = "control_center"
@@ -163,7 +163,7 @@ command = "wallpaper-tag next"
 
 [hot_corners.top_right]
 action = "command"
-command = "desktop-menu"
+command = "noctalia msg panel-open launcher /actions"
 
 [idle]
 behavior_order = ["lock", "screen-off", "lock-and-suspend"]
@@ -404,6 +404,7 @@ font_family = "Geist"
 input_borders = true
 lang = "en"
 launch_apps_as_systemd_services = true
+niri_overview_close_on_launch_enabled = true
 niri_overview_type_to_launch_enabled = true
 offline_mode = false
 password_style = "random"
@@ -415,8 +416,8 @@ settings_window_translucent = false
 show_close_buttons = false
 telemetry_enabled = false
 umbriel_audio_provider_enabled = true
-umbriel_overview_close_on_launch_enabled = false
-umbriel_overview_type_to_launch_enabled = false
+umbriel_overview_close_on_launch_enabled = true
+umbriel_overview_type_to_launch_enabled = true
 
 [shell.animation]
 enabled = true
@@ -442,6 +443,16 @@ category_icons_only = true
 show_navigation_labels = false
 show_session_button = false
 show_settings_button = false
+
+# Noctalia 5.6 substitutes the selected fixed catalog row verbatim.
+[shell.launcher.dmenu.entry.shadow_actions]
+label = "Desktop Actions"
+prefix = "actions"
+glyph = "adjustments"
+global = true
+freeform = false
+command = "shadow launcher entries"
+exec = "shadow launcher run '{selection}'"
 
 [shell.launcher.dmenu.entry.command]
 label = "Command"
@@ -488,8 +499,8 @@ label = "Wallpaper Filters"
 prefix = "walltag"
 glyph = "photo"
 global = false
-command = 'printf "Wallpaper Filters\tFilter by name or tag and cycle in order\n"'
-exec = "desktop-menu wallpapers"
+command = 'printf "Wallpaper Filters\tChoose a filename tag for cycling\n"'
+exec = "shadow launcher action wallpaper-tag"
 
 # Interactive Sub-Menu: Audio Volume
 
@@ -751,8 +762,8 @@ enabled = true
 glyph = "command"
 
 [widget.launcher.actions]
-left = "exec desktop-menu"
-right = "exec desktop-menu applications"
+left = "exec noctalia msg panel-toggle launcher"
+right = "exec noctalia msg panel-toggle launcher /actions"
 
 [widget.media]
 album_art_only = true

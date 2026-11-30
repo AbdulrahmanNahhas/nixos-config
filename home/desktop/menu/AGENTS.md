@@ -6,19 +6,19 @@ rules, not permission to change unrelated configuration.
 
 ## Keep the live menu safe
 
-- The production menu is the existing Nushell orchestration, native C Rofi mode,
-  native GIO application helper, theme and Nix wiring in this directory.
-  [default.nix](default.nix) owns installation; current source is authoritative
-  for behavior and compatibility, not a campaign brief.
+- [catalog.nu](catalog.nu) owns the action catalog. [launcher.nu](launcher.nu)
+  exposes it to Noctalia. [default.nix](default.nix) installs the shared command
+  and the Rofi fallback. Preserve stable action IDs, terminal behavior and
+  confirmation prompts.
 - [Menu Quest](learn-rust/README.md) is a separate learning scaffold. Its Rust
   code, development shell and local progress do not replace or wire into the
   production menu. The existing `use ${./.}/shadow.nu` does include tracked lesson
   files in its source archive; this is source inclusion, not runtime execution.
   Document that caveat; any filtering change to production wiring is separate work.
   Do not change production files as a side effect of a lesson.
-- Preserve the same Rofi design. Future work must respect the existing native
-  mode's protocol and theme, not silently substitute generic Rofi script mode.
-  Preserve command names and the native GIO helper's desktop-app semantics.
+- Preserve the Rofi fallback's protocol and the native GIO helper's desktop-app
+  semantics while they remain in use. Keep learning exercises separate from
+  production menu changes.
 - Migration is staged future work and requires explicit user opt-in. Passing
   starter tests, finishing the campaign or recording tutor approval is not
   authorization to install, activate or replace anything. Follow root validation

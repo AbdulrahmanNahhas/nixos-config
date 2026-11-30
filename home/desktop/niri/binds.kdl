@@ -6,16 +6,16 @@ binds {
     }
 
     Mod+Space repeat=false hotkey-overlay-title="Applications" {
-        spawn "desktop-menu"
+        spawn "noctalia" "msg" "panel-toggle" "launcher"
     }
 
     Mod+D repeat=false hotkey-overlay-title="Commands" {
-        spawn "desktop-menu"
+        spawn "noctalia" "msg" "panel-toggle" "launcher" "/actions"
     }
 
     // Copilot key sends Super+Shift+F23.
     Mod+Shift+F23 repeat=false hotkey-overlay-title="Commands" {
-        spawn "desktop-menu"
+        spawn "noctalia" "msg" "panel-toggle" "launcher" "/actions"
     }
 
     Mod+T repeat=false hotkey-overlay-title="Terminal" {

@@ -1,4 +1,5 @@
 use catalog.nu actions
+use launcher.nu
 use apps.nu applications
 use common.nu confirm
 use menu.nu [desktop-menu toggle-menu]
@@ -13,6 +14,7 @@ export def --wrapped main [...args: string] {
         print 'shadow menu [category]         Actions + applications; use category applications for the grid'
         print 'shadow status [--json]         Running system, battery, GPU and storage summary'
         print 'shadow actions                 Action catalog as JSON'
+        print 'shadow launcher entries        Fixed action rows for Noctalia'
         print 'shadow nix ACTION [ARGS]       check/build/test/switch/boot/update/input/generations/rollback/clean-preview/clean/search/options/optimise'
         print 'shadow layout [NAME]           main/traditional/cycle/refresh; omit NAME for picker'
         print 'shadow opacity [MODE]          solid/soft/toggle; omit MODE for picker'
@@ -25,6 +27,7 @@ export def --wrapped main [...args: string] {
     let rest = ($args | skip 1)
     match $command {
         toggle => { toggle-menu ($rest.0? | default 'root') }
+        launcher => { launcher ($rest.0? | default 'entries') ($rest.1? | default '') }
         menu => { desktop-menu ($rest.0? | default 'root') }
         status => {
             let result = (system-status)

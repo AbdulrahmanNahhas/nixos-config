@@ -29,11 +29,19 @@ export def probe [command: list<string>] {
 export def choose [title: string, rows: list<string>, --multiple, --timeout: int = 0] {
     let flags = if $multiple { ['-multi-select'] } else { [] }
     let command = if $timeout > 0 { ['timeout' $"($timeout)s" 'rofi'] } else { ['rofi'] }
-    let result = ($rows | str join (char nl) | ^($command.0) ...($command | skip 1) -dmenu -i -no-custom -p $title ...(theme-args) ...$flags | complete)
+    let native = ($env.SHADOW_NATIVE_PICKER? == '1' and not $multiple and $timeout == 0)
+    let input = ($rows | str join (char nl))
+    let result = if $native {
+        $input | ^noctalia dmenu -p $title | complete
+    } else {
+        $input | ^($command.0) ...($command | skip 1) -dmenu -i -no-custom -p $title ...(theme-args) ...$flags | complete
+    }
     if $result.exit_code == 1 { return null }
     if $timeout > 0 and $result.exit_code == 124 { return null }
-    if $result.exit_code != 0 { error make {msg: $"Rofi failed: ($result.stderr)"} }
-    $result.stdout | str trim
+    if $result.exit_code != 0 { error make {msg: $"Picker failed: ($result.stderr)"} }
+    let selection = ($result.stdout | str trim)
+    if $native and $selection not-in $rows { return null }
+    $selection
 }
 
 export def confirm [message: string] {
