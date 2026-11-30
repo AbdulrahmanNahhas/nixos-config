@@ -14,14 +14,13 @@
     ./home/desktop/xdg.nix
     ./home/desktop/dconf.nix
     ./home/desktop/bookmarks.nix
-    ./home/desktop/launchers.nix
 
     ./home/terminal/fish.nix
     ./home/terminal/starship.nix
     ./home/terminal/tools.nix
     ./home/terminal/ghostty
     ./home/terminal/yazi
-    ./home/terminal/fastfetch.nix
+    ./home/terminal/fastfetch
 
     ./home/apps/codex-desktop.nix
     ./home/apps/orca
