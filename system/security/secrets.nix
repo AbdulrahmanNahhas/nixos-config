@@ -48,8 +48,14 @@ in
     templates."noctalia-config.toml" = {
       content =
         builtins.replaceStrings
-          [ "@WALLHAVEN_API_KEY@" ]
-          [ config.sops.placeholder."noctalia-wallhaven-api-key" ]
+          [
+            "@WALLHAVEN_API_KEY@"
+            "@SHADOW_PLUGIN_SOURCE@"
+          ]
+          [
+            config.sops.placeholder."noctalia-wallhaven-api-key"
+            "${../../home/desktop/menu/plugins}"
+          ]
           noctaliaConfig;
       owner = username;
       group = "users";

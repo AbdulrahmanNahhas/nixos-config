@@ -47,15 +47,15 @@ vrr = "always"
 "Mod+Ctrl+2" = { action = "spawn shadow layout traditional", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
-"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
+"Mod+D" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
 # Copilot may arrive as the modifier chord, a consumed-Shift chord, or F23.
-"Super+Shift+F23" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
-"Super+F23" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
-"F23" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
-"Super+Shift+XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
-"Super+XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
-"Super+Shift+XF86TouchpadOff" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
-"XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /actions", repeat = false }
+"Super+Shift+F23" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
+"Super+F23" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
+"F23" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
+"Super+Shift+XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
+"Super+XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
+"Super+Shift+XF86TouchpadOff" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
+"XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
 "Mod+T" = { action = "spawn ghostty", repeat = false }
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
 "Mod+E" = { action = "spawn ghostty -e yazi", repeat = false }

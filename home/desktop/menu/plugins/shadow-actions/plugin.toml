@@ -1,0 +1,25 @@
+id = "shadow/actions"
+name = "Shadow Actions"
+version = "1.0.0"
+plugin_api = 22
+description = "Search desktop actions and browse the Shadow menu"
+icon = "command"
+
+[[launcher_provider]]
+id = "global"
+entry = "global.luau"
+prefix = ""
+glyph = "command"
+include_in_global_search = true
+
+[[launcher_provider]]
+id = "search"
+entry = "search.luau"
+prefix = "actions"
+glyph = "search"
+
+[[launcher_provider]]
+id = "menu"
+entry = "menu.luau"
+prefix = "menu"
+glyph = "layout-grid"

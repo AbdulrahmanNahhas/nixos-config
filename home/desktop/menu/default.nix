@@ -5,14 +5,9 @@
   ...
 }:
 let
-  mode = import ./rofi-mode.nix { inherit pkgs; };
   runtime = lib.makeBinPath [
-    mode
     pkgs.fastfetch
     pkgs.nushell
-    config.programs.rofi.finalPackage
-    pkgs.libqalculate
-    pkgs.wl-clipboard
     pkgs.coreutils
     pkgs.git
     pkgs.nh
@@ -35,9 +30,12 @@ let
     executable = true;
     text = ''
       #!${lib.getExe pkgs.nushell} --no-config-file
-      use ${./.}/shadow.nu
+      use ${./commands}/shadow.nu
+
       def --wrapped main [...args: string] {
         $env.PATH = ($env.PATH | prepend (${builtins.toJSON runtime} | split row ':'))
+        $env.SHADOW_ACTION_CATALOG = '${./plugins/shadow-actions/catalog.json}'
+        $env.SHADOW_NOCTALIA_PLUGIN_SOURCE = '${./plugins}'
         $env.SHADOW_NOCTALIA_BASE = '${../noctalia/config.toml}'
         $env.SHADOW_NOCTALIA_LAYOUTS = '${../noctalia/layouts.toml}'
         shadow ...$args
@@ -68,31 +66,9 @@ in
       [
         (lib.getExe pkgs.jq)
       ]
-      (builtins.readFile ./shadow.fish);
+      (builtins.readFile ./commands/shadow.fish);
   # Retire obsolete GUI overrides when this Home Manager generation is activated.
   home.activation.noctaliaBarLayout = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
     run ${shadow}/bin/shadow layout migrate
   '';
-  # Noctalia owns generated colors; this theme owns layout and the fallback palette.
-  programs.rofi = {
-    enable = true;
-    plugins = [
-      mode
-      pkgs.rofi-calc
-    ];
-    theme = ./desktop.rasi;
-    settings = {
-      modi = "drun,run";
-      show-icons = true;
-      matching = "normal";
-      scroll-method = 1;
-      cycle = false;
-      click-to-exit = true;
-      kb-clear-line = "Control+a,Control+w";
-      kb-move-front = "Control+Home";
-      sorting-method = "fzf";
-      drun-display-format = "{name}";
-      disable-history = false;
-    };
-  };
 }

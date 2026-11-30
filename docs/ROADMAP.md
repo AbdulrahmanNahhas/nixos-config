@@ -1,38 +1,103 @@
 # Roadmap
 
-[Project guide](../README.md) · [System and tools inventory](REFERENCES.md)
+[GUI applications](GUI-APPS.md) · [Reference links](REFERENCES.md)
+
+**To do** contains unfinished work and evaluations. **Done** contains technologies
+declared in the current configuration and completed repository milestones. A
+checked configuration item records what is declared. Live acceptance has its
+own checklist item when needed.
 
 ## To do
 
 ### Desktop
 
-- [ ] Test Noctalia's launcher from Niri and Umbriel overview. Type an app name and an action, open each result, and check Escape and the confirmation prompt.
-- [ ] Replace the remaining Rofi-only calculator and timed display confirmation. Verify the native pickers, then remove the redundant Rofi menu, native helpers and build wiring.
-- [ ] Choose Niri or Umbriel as Shadow's daily session. Verify shortcuts, display handling, lock and suspend before retiring a session. Evaluate Zoolander and [Otter Shell](https://github.com/PikaOS-Linux/otter-shell) in a VM before considering either for Shadow.
+- [ ] Test the native launcher in Niri and Umbriel. Search for an app and an action through overview. Verify results and icons, category Back, Escape, confirmations and cancellation.
+- [ ] Test the native calculator and timed display picker on Shadow. Verify that an unconfirmed display change reverts after 15 seconds.
+- [ ] Consolidate shortcuts shared by Niri, Umbriel and Noctalia. Give each action one owner and verify both sessions before dropping duplicate handlers.
+- [ ] Choose the daily desktop session. Check shortcuts, displays, lock and suspend before retiring a session.
+- [ ] Evaluate Zoolander and Otter Shell for a secondary session. Review NixOS packaging and test the compositor and shell together in a VM.
 
 ### Recovery and security
 
-- [ ] Back up persistent data to an encrypted USB drive. Choose [Restic](https://restic.readthedocs.io/) or [Borg](https://www.borgbackup.org/), set retention and prove a restore without Shadow.
-- [ ] Make and boot an independent [NixOS recovery ISO](https://nix.dev/tutorials/nixos/building-bootable-iso-image). Verify it can unlock and mount the disks and access a known-good system closure offline.
-- [ ] Rehearse SOPS recipient changes, key rotation and recovery with a test secret.
-- [ ] Evaluate [Lanzaboote](https://nix-community.github.io/lanzaboote/) for Secure Boot after recovery is ready. Verify drivers, rollback and independent key recovery before enrollment.
-- [ ] Decide whether to add [Snapper](https://github.com/openSUSE/snapper), [boot counting](https://systemd.io/AUTOMATIC_BOOT_ASSESSMENT/) or [TPM-assisted unlock](https://www.freedesktop.org/software/systemd/man/latest/systemd-cryptenroll.html). Evaluate file recovery, failed-boot fallback and independent LUKS recovery for the respective changes.
+- [ ] Back up persistent data to an encrypted USB drive with Restic or Borg. Set retention, store recovery keys independently, and prove a restore without Shadow.
+- [ ] Make and boot an independent NixOS recovery ISO. Verify that it can unlock and mount the disks and load a known-good system closure offline.
+- [ ] Rehearse SOPS recipient changes, key rotation and recovery using a test secret.
+- [ ] Evaluate Lanzaboote for Secure Boot after recovery is ready. Verify graphics drivers, rollback and recovery keys before enrollment.
+- [ ] Evaluate Snapper for local Btrfs snapshots. Choose coverage and retention and prove file recovery.
+- [ ] Evaluate systemd boot counting. Test failed-boot fallback and compatibility with the Secure Boot plan.
+- [ ] Evaluate TPM-based LUKS unlock. Decide whether to require a PIN and verify independent recovery before enrollment.
+- [ ] Review persistence ownership. Trace profile mounts and managed Flatpak state back to their features and verify existing data before changing mounts.
 
-### Configuration maintenance
+### Maintenance and research
 
-- [ ] Add [Comma](https://github.com/nix-community/comma) and verify package lookup and a command run against the configured [nix-index database](https://github.com/nix-community/nix-index-database).
-- [ ] Add GitHub Actions for formatting, no-build flake evaluation and [Flake Checker](https://github.com/DeterminateSystems/flake-checker) with telemetry disabled. Confirm the checks run on a pull request.
-- [ ] Keep the Rust exercises and tests out of the installed menu source. Verify edits to the exercises leave the menu derivation unchanged.
-- [ ] Consolidate overlapping Niri, Umbriel and Noctalia controls. Keep a clear owner for each shortcut and verify both sessions before dropping duplicate handlers.
-- [ ] Trace persistence back to the owning features. Check profile mounts and Flatpak paths for overlap before changing storage declarations.
-- [ ] Decide whether [treefmt-nix](https://github.com/numtide/treefmt-nix), [nix-inspect](https://github.com/bluskript/nix-inspect) and [nix-tree](https://github.com/utdemir/nix-tree) improve routine formatting and diagnosis enough to maintain them.
-- [ ] Evaluate [Userborn](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/services/system/userborn.nix), [overlay-backed `/etc`](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/system/etc/etc.nix) and [nixos-init](https://github.com/NixOS/nixpkgs/blob/nixos-unstable/nixos/modules/system/activation/nixos-init.nix) together. Verify UID continuity, SOPS password provisioning, Preservation and activation hooks before migrating.
-- [ ] Compare [Lix](https://lix.systems/add-to-config/) with the current Nix setup. Keep [Tvix](https://code.tvl.fyi/about/tvix) and [Snix](https://snix.dev/about/) as research topics.
-- [ ] Revisit [bcachefs](https://nixos.org/manual/nixos/unstable/release-notes.html) only after verifying supported kernels and independent recovery.
+- [ ] Verify the indexed command workflow on Shadow. Find a package with `nix-locate` and run a command with Comma.
+- [ ] Add GitHub Actions for formatting, no-build flake evaluation and Flake Checker. Confirm a pull request runs the checks with telemetry disabled.
+- [ ] Evaluate treefmt-nix, nix-inspect and nix-tree for routine formatting and diagnosis. Adopt them only where they improve the workflow.
+- [ ] Evaluate Userborn, overlay-backed `/etc` and nixos-init together. Check UID continuity, SOPS password provisioning, Preservation and activation hooks before migrating.
+- [ ] Compare Lix with the current Nix workflow. Track Tvix and Snix as research.
+- [ ] Review Flatpak v2 changes before proposing any migration or policy changes.
+- [ ] Revisit bcachefs only after verifying supported kernels and independent recovery.
 
 ## Done
 
-- [x] Declare Shadow as a single pinned NixOS flake with explicit system and Home Manager entry files.
-- [x] Declare encrypted Btrfs storage, ephemeral root and explicit persistent state.
-- [x] Declare SOPS-backed credentials and document age key provisioning and recovery.
-- [x] Move project documentation into `docs/` and use `secrets/` for SOPS ciphertext.
+### NixOS and configuration
+
+- [x] **NixOS, Nixpkgs unstable and flakes** — one pinned host with explicit [system](../configuration.nix) and [Home Manager](../home.nix) entry points.
+- [x] **Nix daemon, systemd and cgroups** — daemon resource controls, systemd-oomd, build slices, and scheduled store optimization. [Nix settings](../system/base/nix.nix)
+- [x] **nh and Cachix** — build, test, switch and interactive cleanup. Configured binary cache trust includes nix-community and devenv. [Nix settings](../system/base/nix.nix)
+- [x] **Comma, nix-index database and Flake Checker** — prebuilt command index and a local lock-file checker with telemetry disabled. [Command discovery](../home/terminal/tools.nix) · [Tool packages](../home/packages.nix)
+- [x] **devenv, direnv and build-run** — project toolchains, editor environment loading and an opt-in scoped runner for large builds. [Development environment](../home/apps/environment.nix)
+- [x] **nixfmt, nixd, statix, deadnix and Gitleaks** — formatting, language tooling, static checks and a flake secret scan. [Tool packages](../home/packages.nix) · [Flake checks](../flake.nix)
+- [x] **Git, GitHub CLI and Lazygit** — source control, forge commands and terminal Git UI. [System tools](../system/base/packages.nix) · [User tools](../home/packages.nix)
+
+### Boot, storage and hardware
+
+- [x] **Disko, LUKS, Btrfs and tmpfs** — declarative encrypted persistent storage and ephemeral root. [Disk layout](../system/storage/disks.nix)
+- [x] **Preservation** — explicit system and user state retained under `/saved`. [Persistence](../system/storage/persistence.nix)
+- [x] **systemd-boot and Plymouth** — EFI generation selection and graphical LUKS prompt using X-Plymouth. [Boot](../system/storage/boot.nix)
+- [x] **SMART, TRIM, Btrfs scrub and zRAM** — scheduled drive maintenance and compressed swap. [Maintenance](../system/storage/maintenance.nix)
+- [x] **AMD and NVIDIA PRIME** — Radeon desktop graphics, discrete NVIDIA offload, kernel-matched open modules and Razer hardware defaults. [Graphics](../system/hardware/graphics.nix) · [Hardware imports](../configuration.nix)
+- [x] **fwupd, BlueZ and power-profiles-daemon** — firmware updates, Bluetooth, CPU profiles and UPower battery reporting. [Peripherals](../system/hardware/peripherals.nix) · [Bluetooth](../system/hardware/bluetooth.nix) · [Power](../system/services/power.nix)
+- [x] **PipeWire, WirePlumber and RTKit** — audio/video routing, session policy and real-time scheduling. [Audio](../system/services/audio.nix)
+- [x] **QEMU, KVM and VM Curator** — virtual machine runtime, AMD acceleration and a terminal VM manager. [User tools](../home/packages.nix) · [Hardware](../system/hardware/detected.nix)
+
+### Security and networking
+
+- [x] **SOPS, sops-nix and age** — encrypted secrets and runtime rendering. The `secret` helper handles encrypted files from the checkout. [System secrets](../system/security/secrets.nix) · [User helper](../home/secrets.nix)
+- [x] **Linux hardening, IOMMU, sudo-rs, USBGuard and AppArmor** — kernel protections, DMA isolation, privilege elevation, USB authorization and confinement. [Boot settings](../system/storage/boot.nix) · [Security settings](../system/security/hardening.nix)
+- [x] **GNOME Keyring and GnuPG** — login keyring and user signing/encryption tooling. [Desktop integration](../system/desktop/integration.nix) · [User tools](../home/packages.nix)
+- [x] **ClamAV** — on-demand scanning and signature updates. [Scan configuration](../system/security/clamav.nix)
+- [x] **NetworkManager, DNSCrypt and the NixOS firewall** — managed connections, Wi-Fi MAC privacy, encrypted DNS and inbound policy. [Network](../system/networking/networkmanager.nix) · [DNS](../system/networking/dns.nix) · [Firewall](../system/networking/firewall.nix)
+- [x] **WireGuard provisioning** — declare an encrypted NetworkManager import file. [Runtime secret](../system/security/secrets.nix)
+
+### Desktop, packaging and gaming
+
+- [x] **Wayland, Niri, Umbriel and XWayland** — Niri is the configured default session. Umbriel is available and XWayland Satellite supports X11 clients. [Sessions](../system/desktop/session.nix) · [Umbriel](../system/desktop/umbriel.nix) · [XWayland](../gaming/system.nix)
+- [x] **Noctalia, Noctalia Greeter and greetd** — session login, widgets, panels, wallpaper-derived themes and Main/Traditional layouts. Use `Super+Ctrl+B` to toggle layouts or `Super+Ctrl+1/2` to pick one. [Greeter](../system/desktop/session.nix) · [Shell](../home/desktop/noctalia/config.toml) · [Layouts](../home/desktop/noctalia/layouts.toml)
+- [x] **Shadow Actions** — the native Noctalia plugin adds icon-bearing actions to app search and overview. Use `Super+D`, Copilot or the launcher button's right-click to browse categories. Type `/actions` to search just the actions. `Super+Space` opens pinned apps and normal search. [Plugin](../home/desktop/menu/plugins/shadow-actions/plugin.toml) · [Catalog](../home/desktop/menu/plugins/shadow-actions/catalog.json)
+- [x] **Noctalia calculator and pickers** — native math, currencies, units, confirmation prompts and display rollback. The `desktop-menu` command also opens the native menu. [Desktop commands](../home/desktop/menu/commands/shadow.nu)
+- [x] **Noctalia plugins, GPU Screen Recorder and slurp** — wallpapers, capture and recording, Nix monitoring, prayer times and Umbriel integration. `Super+W` opens local wallpapers and `Super+Ctrl+W` opens Wallhaven. [Plugin configuration](../home/desktop/noctalia/config.toml) · [Capture tools](../home/desktop/noctalia/default.nix)
+- [x] **XDG portals, GVfs, dconf and MIME defaults** — file chooser, GTK fallback, screen sharing, file services and desktop associations. [System integration](../system/desktop/integration.nix) · [Associations](../home/desktop/xdg.nix)
+- [x] **Fontconfig, adw-gtk3, Papirus and Bibata** — English and Arabic fonts, GTK theme, shared icon theme and cursor. [Fonts](../system/desktop/fonts.nix) · [Appearance](../home/desktop/gtk.nix)
+- [x] **Flatpak, nix-flatpak, Flathub and FlatPark** — declarative remotes, permissions, updates and the FlatPark origin migration. [Manager](../system/desktop/flatpak/default.nix) · [Policy](../system/desktop/flatpak/policy.nix)
+- [x] **AppImage** — system support for opening AppImages directly. [AppImage module](../system/desktop/appimage.nix)
+- [x] **Proton GE, GameMode, MangoHud and Vulkan** — 32-bit graphics compatibility, game performance profiles, per-game overlay and diagnostics. [System gaming](../gaming/system.nix) · [User gaming](../gaming/home.nix)
+
+### Terminal and development tools
+
+- [x] **Fish, Nushell and Starship** — Fish is the login shell, Nushell runs desktop actions, and Starship supplies the prompt. [User shell](../system/base/users.nix) · [Menu runtime](../home/desktop/menu/default.nix) · [Prompt](../home/terminal/starship.nix)
+- [x] **Atuin, fzf and zoxide** — local history, fuzzy selection and directory jumping. [Shell integrations](../home/terminal/tools.nix)
+- [x] **Helix, Yazi and Fastfetch** — terminal editing, file navigation and system summaries. [Helix](../home/apps/helix/default.nix) · [Yazi](../home/terminal/yazi/default.nix) · [Fastfetch](../home/terminal/fastfetch/default.nix)
+- [x] **CLI utilities** — eza, bat, fd, ripgrep, chafa, dust, duf, procs, btop, xh, curl, ouch, zip/unzip, dig, nmap, ffmpeg, usbutils, pciutils and wl-clipboard. [User tools](../home/packages.nix) · [System tools](../system/base/packages.nix)
+- [x] **Codex CLI, ACP and Bubblewrap** — packaged coding agent, editor bridge and a non-setuid sandbox helper. [Agent wiring](../home/apps/ai/default.nix) · [User tools](../home/packages.nix)
+
+### Repository milestones
+
+- [x] Make host and user modules explicit, organize documentation under `docs/`, and move SOPS ciphertext to `secrets/`.
+- [x] Add repository-local agent skills and require review of each agent-created commit. [Repository guidelines](../AGENTS.md)
+
+## Parked
+
+- **BookOrbit** is a disabled container draft. [System entry point](../configuration.nix)
+- **llama.cpp CUDA and llama-swap** are parked with the local model configuration. [Agent module](../home/apps/ai/default.nix)
+- **OpenRazer and OpenSSH** are explicitly disabled. [OpenRazer](../system/hardware/openrazer.nix) · [SSH](../system/services/ssh.nix)

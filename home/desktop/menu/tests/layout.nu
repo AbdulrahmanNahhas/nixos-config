@@ -1,10 +1,9 @@
-# Run without a compositor: nu --no-config-file home/desktop/menu/layout-test.nu
+# Run without a compositor: nu --no-config-file home/desktop/menu/tests/layout.nu
 use std/assert
-use layout.nu [layout-config layout-name bar-layout resolve-pins]
-use apps.nu applications
+use ../commands/layout.nu [layout-config layout-name bar-layout resolve-pins]
 
-const BASE = path self ../noctalia/config.toml
-const PRESETS = path self ../noctalia/layouts.toml
+const BASE = path self ../../noctalia/config.toml
+const PRESETS = path self ../../noctalia/layouts.toml
 
 const PLUGIN_PANELS = [
     {id: 'avivbintangaringga/nix-monitor', entries: [panel]}
@@ -44,6 +43,14 @@ def check-layouts [temporary: path] {
             launcher: {scale: 0.5, custom_image: '/example/old.png', custom_image_colorize: false}
             umbriel_companion: {scale: 0.5}
         }
+        plugins: {
+            enabled: [custom/plugin]
+            source: [
+                {name: official, kind: git, location: 'https://example.invalid/official'}
+                {name: shadow-local, kind: path, location: '/stale/path'}
+            ]
+        }
+        shell: {launcher: {show_app_actions: true, width: 600, dmenu: {entry: {shadow_menu: {prefix: menu}, example: {prefix: example}}}}}
         wallpaper: {directory: '/example/wallpapers'}
         plugin_settings: {
             'noctalia/wallhaven': {api_key: 'test-only-placeholder', browser_position: top_center}
@@ -56,6 +63,15 @@ def check-layouts [temporary: path] {
             let config = (layout-config $stale $name $opacity)
             let main = ($name == 'main')
             check-panels $config (if $main { 'attached' } else { 'floating' }) (if $main { 'auto' } else { 'center' })
+            assert ('shadow/actions' in $config.plugins.enabled)
+            assert ('custom/plugin' in $config.plugins.enabled)
+            assert equal ($config.plugins.source | where name == 'shadow-local' | length) 1
+            assert (($config.plugins.source | where name == 'shadow-local' | get location.0 | path join shadow-actions plugin.toml) | path exists)
+            assert equal ($config.plugins.source | where name == 'official' | get location.0) 'https://example.invalid/official'
+            assert equal ($config | get -o shell.launcher.dmenu.entry.shadow_menu) null
+            assert equal $config.shell.launcher.dmenu.entry.example.prefix 'example'
+            assert equal ($config | get -o shell.launcher.show_app_actions) null
+            assert equal ($config | get -o shell.launcher.width) null
             assert equal $config.bar.order [default]
             assert equal $config.bar.default.position (if $main { 'top' } else { 'bottom' })
             assert equal $config.bar.default.shadow false
@@ -175,14 +191,6 @@ def check-native-pins [temporary: path] {
     let old = 'firefox.webapp-00000000-0000-4000-8000-000000000000'
     $command | str replace $profile ($profile | path dirname | path join whatsapp) | save ($applications | path join $"($old).desktop")
     assert equal (resolve-pins $pins) [firefox $native org.signal.Signal]
-    let rows = ([whatsapp-web $native $old firefox] | each {|id|
-        [$"($id).desktop" $id 'Fixture application' whatsapp whatsapp]
-        | each {|value| $value | encode base64 } | str join (char tab)
-    } | str join (char nl))
-    helper-script ($temporary | path join bin shadow-apps) $"printf '%s\\n' '($rows)'"
-    with-env {XDG_STATE_HOME: ($temporary | path join menu-state)} {
-        assert equal (applications | get id | sort) ['app:firefox.desktop' 'app:whatsapp-web.desktop']
-    }
     for name in [main traditional] {
         let state = ($temporary | path join $"refresh-($name)")
         mkdir ($state | path join noctalia shadow)

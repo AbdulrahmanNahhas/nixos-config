@@ -3,7 +3,7 @@
 Ash's declarative NixOS and Home Manager configuration for a Razer Blade 14
 (`RZ09-0530`, x86_64 Linux). One machine, one user: host `shadow`, account `aqua`.
 
-[System and tools inventory](docs/REFERENCES.md) · [Roadmap](docs/ROADMAP.md) · [GUI apps](docs/GUI-APPS.md)
+[Roadmap](docs/ROADMAP.md) · [GUI apps](docs/GUI-APPS.md) · [Reference links](docs/REFERENCES.md)
 
 ## Find the configuration
 
@@ -23,7 +23,7 @@ Ash's declarative NixOS and Home Manager configuration for a Razer Blade 14
 
 Start with the two root entry files. Related settings live together; scripts,
 styles and icons stay beside their feature. Disabled imports are drafts, not
-active features. Configuration is authoritative; the inventory describes it.
+active features. The configuration is the source of truth for the roadmap.
 
 ## Change and validate
 
@@ -40,12 +40,6 @@ nh os build /saved/nixos-config
 
 New files must be visible to Git for flake evaluation; use `git add -N <path>`
 when preparing an uncommitted change. Builds do not activate a configuration.
-
-For the menu's C helpers, run `nix develop .#menu --command true` from the
-repository root to generate clangd's local include flags. Repeat after updating
-Nixpkgs, then restart Zed's C language server if diagnostics remain stale. The
-generated `home/desktop/menu/compile_flags.txt` contains local Nix store paths and
-is ignored by Git; no system build or activation is needed.
 
 After reviewing the diff and successful build, temporarily activate when ready:
 
@@ -82,17 +76,7 @@ survival across reboot. Flatpak profile selection comes from the
 persistent location. A per-user Flatpak installation can take precedence over a
 managed system copy; verify the intended installation before retiring a test copy.
 
-Before activating the FlatPark migration, close the Craft apps. If any still
-report `artcraft-oci` in `flatpak list --system --app --columns=application,origin`,
-reinstall those app IDs from the [FlatPark system remote](https://flatpark.org/docs/users/setup/)
-with `sudo flatpak install --system --reinstall flatpark <app-IDs>`. Recheck the
-origins before activation. The reinstall keeps application profiles, and the
-managed service can then retire the old remote.
-
-Before activating a new profile mount for an app you already use, close the app
-and copy its current profile to the saved backing directory. For Orca, copy
-`~/.config/orca/` to `/saved/home/aqua/.config/orca/`. For native Firefox Web
-Apps, migrate existing user launchers into the saved applications directory.
+See [GUI applications](docs/GUI-APPS.md) for app-specific migrations.
 
 Commit encrypted secrets only. The deployment age identity belongs at
 `/saved/var/lib/sops-nix/key.txt`; provision it independently before deploying

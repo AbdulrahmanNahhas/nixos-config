@@ -1,0 +1,875 @@
+{
+  "groups": [
+    {
+      "id": "applications",
+      "label": "Applications",
+      "icon": "apps",
+      "description": "Open the app launcher"
+    },
+    {
+      "id": "wallpapers",
+      "label": "Wallpapers",
+      "icon": "photo",
+      "description": "Picker, filters, shuffle and history"
+    },
+    {
+      "id": "appearance",
+      "label": "Appearance",
+      "icon": "palette",
+      "description": "Theme, night light and desktop settings"
+    },
+    {
+      "id": "nix",
+      "label": "NixOS",
+      "icon": "code",
+      "description": "Build, test, update and maintain the system"
+    },
+    {
+      "id": "power",
+      "label": "Power & Travel",
+      "icon": "battery",
+      "description": "Battery profiles, focus and presentation"
+    },
+    {
+      "id": "display",
+      "label": "Displays",
+      "icon": "device-desktop",
+      "description": "Resolution, refresh rate and brightness"
+    },
+    {
+      "id": "audio",
+      "label": "Audio",
+      "icon": "volume",
+      "description": "Speakers, microphone and volume"
+    },
+    {
+      "id": "network",
+      "label": "Connectivity",
+      "icon": "wifi",
+      "description": "Wi-Fi and Bluetooth devices"
+    },
+    {
+      "id": "capture",
+      "label": "Capture",
+      "icon": "camera",
+      "description": "Screenshots, annotation and recording"
+    },
+    {
+      "id": "tools",
+      "label": "Tools",
+      "icon": "tool",
+      "description": "Calculator, conversions, clipboard and system tools"
+    },
+    {
+      "id": "session",
+      "label": "Session",
+      "icon": "power",
+      "description": "Lock, suspend, log out or power off"
+    }
+  ],
+  "actions": [
+    {
+      "id": "wallpaper-picker",
+      "group": "wallpapers",
+      "label": "Wallpaper picker",
+      "description": "Open the existing Noctalia image browser",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "wallpaper"],
+      "glyph": "photo"
+    },
+    {
+      "id": "wallpaper-tag",
+      "group": "wallpapers",
+      "label": "Filter by tag",
+      "description": "Choose a filename tag for cycling",
+      "kind": "wallpaper",
+      "args": ["select", "tag"],
+      "glyph": "tag",
+      "aliases": "background filter tags"
+    },
+    {
+      "id": "wallpaper-name",
+      "group": "wallpapers",
+      "label": "Filter by name",
+      "description": "Choose a work or collection name",
+      "kind": "wallpaper",
+      "args": ["select", "name"],
+      "glyph": "list-search",
+      "aliases": "background filter title"
+    },
+    {
+      "id": "wallpaper-all",
+      "group": "wallpapers",
+      "label": "Clear wallpaper filter",
+      "description": "Cycle the entire library",
+      "kind": "wallpaper",
+      "args": ["all"],
+      "glyph": "filter-off"
+    },
+    {
+      "id": "wallpaper-next",
+      "group": "wallpapers",
+      "label": "Next wallpaper",
+      "description": "Next image in the active filter",
+      "kind": "wallpaper",
+      "args": ["next"],
+      "glyph": "arrow-right"
+    },
+    {
+      "id": "wallpaper-previous",
+      "group": "wallpapers",
+      "label": "Previous wallpaper",
+      "description": "Previous image in the active filter",
+      "kind": "wallpaper",
+      "args": ["previous"],
+      "glyph": "arrow-left"
+    },
+    {
+      "id": "wallpaper-random",
+      "group": "wallpapers",
+      "label": "Shuffle wallpaper",
+      "description": "Use a shuffled bag without repeats",
+      "kind": "wallpaper",
+      "args": ["random"],
+      "glyph": "arrows-shuffle",
+      "aliases": "random wallpaper background"
+    },
+    {
+      "id": "wallpaper-history",
+      "group": "wallpapers",
+      "label": "Wallpaper history",
+      "description": "Restore an image used through these controls",
+      "kind": "wallpaper",
+      "args": ["history"],
+      "glyph": "history"
+    },
+    {
+      "id": "wallpaper-folder",
+      "group": "wallpapers",
+      "label": "Open wallpaper folder",
+      "description": "Browse the original files in Yazi",
+      "kind": "folder",
+      "args": ["Pictures", "Wallpapers"],
+      "glyph": "folder-open"
+    },
+    {
+      "id": "panel-opacity",
+      "group": "appearance",
+      "label": "Panel opacity",
+      "description": "Solid backgrounds, or translucent panels with blur",
+      "kind": "opacity",
+      "args": [],
+      "glyph": "droplet"
+    },
+    {
+      "id": "bar-layout",
+      "group": "appearance",
+      "label": "Desktop layout",
+      "description": "Main: attached panels · Traditional: bottom taskbar and centered panels",
+      "kind": "layout",
+      "args": [],
+      "glyph": "layout-dashboard",
+      "aliases": "bar desktop layout"
+    },
+    {
+      "id": "theme",
+      "group": "appearance",
+      "label": "Toggle light / dark",
+      "description": "Change Noctalia appearance",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "theme-mode-toggle"],
+      "glyph": "sun-moon",
+      "aliases": "theme dark light"
+    },
+    {
+      "id": "settings",
+      "group": "appearance",
+      "label": "Settings",
+      "description": "Open Noctalia settings",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "settings-open"],
+      "glyph": "settings"
+    },
+    {
+      "id": "nightlight",
+      "group": "appearance",
+      "label": "Toggle night light",
+      "description": "Warmer display colors",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "nightlight-toggle"],
+      "glyph": "moon"
+    },
+    {
+      "id": "bar",
+      "group": "appearance",
+      "label": "Toggle bar",
+      "description": "Show or hide the desktop bar",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "bar-toggle"],
+      "glyph": "layout-navbar"
+    },
+    {
+      "id": "check",
+      "group": "nix",
+      "label": "Check configuration",
+      "description": "Evaluate flake checks; no activation",
+      "kind": "nix",
+      "args": ["check"],
+      "terminal": true,
+      "glyph": "circle-check",
+      "aliases": "flake evaluate"
+    },
+    {
+      "id": "build",
+      "group": "nix",
+      "label": "Build system",
+      "description": "Build and show changes; no activation",
+      "kind": "nix",
+      "args": ["build"],
+      "terminal": true,
+      "glyph": "package"
+    },
+    {
+      "id": "test",
+      "group": "nix",
+      "label": "Test NixOS temporarily",
+      "description": "Activate without changing the boot default",
+      "kind": "nix",
+      "args": ["test"],
+      "terminal": true,
+      "glyph": "flask",
+      "aliases": "temporary activation nh"
+    },
+    {
+      "id": "switch",
+      "group": "nix",
+      "label": "Switch NixOS",
+      "description": "Activate and update the boot default",
+      "kind": "nix",
+      "args": ["switch"],
+      "terminal": true,
+      "glyph": "refresh",
+      "aliases": "apply configuration nh"
+    },
+    {
+      "id": "boot",
+      "group": "nix",
+      "label": "Prepare next boot",
+      "description": "Change boot default without activating now; NH asks",
+      "kind": "nix",
+      "args": ["boot"],
+      "terminal": true,
+      "glyph": "device-desktop-up"
+    },
+    {
+      "id": "update",
+      "group": "nix",
+      "label": "Update inputs and build",
+      "description": "Changes flake.lock after confirmation; no activation",
+      "kind": "nix",
+      "args": ["update"],
+      "terminal": true,
+      "glyph": "download",
+      "aliases": "upgrade flake lock"
+    },
+    {
+      "id": "update-input",
+      "group": "nix",
+      "label": "Update one input",
+      "description": "Choose a locked input; confirm, update and build",
+      "kind": "nix",
+      "args": ["input"],
+      "terminal": true,
+      "glyph": "git-branch"
+    },
+    {
+      "id": "generations",
+      "group": "nix",
+      "label": "Generations",
+      "description": "Inspect system versions and closure sizes",
+      "kind": "nix",
+      "args": ["generations"],
+      "terminal": true,
+      "glyph": "history"
+    },
+    {
+      "id": "rollback",
+      "group": "nix",
+      "label": "Rollback system",
+      "description": "Return to previous generation; NH asks",
+      "kind": "nix",
+      "args": ["rollback"],
+      "terminal": true,
+      "glyph": "arrow-back-up"
+    },
+    {
+      "id": "clean-preview",
+      "group": "nix",
+      "label": "Preview cleanup",
+      "description": "Dry run; retain 5 generations and 14 days; preserve gcroots",
+      "kind": "nix",
+      "args": ["clean-preview"],
+      "terminal": true,
+      "glyph": "eye"
+    },
+    {
+      "id": "clean",
+      "group": "nix",
+      "label": "Clean old generations",
+      "description": "Retain 5 generations and 14 days; preserve gcroots; NH asks",
+      "kind": "nix",
+      "args": ["clean"],
+      "terminal": true,
+      "glyph": "trash"
+    },
+    {
+      "id": "optimise",
+      "group": "nix",
+      "label": "Deduplicate Nix store",
+      "description": "Share identical store files after confirmation",
+      "kind": "nix",
+      "args": ["optimise"],
+      "terminal": true,
+      "glyph": "database"
+    },
+    {
+      "id": "packages",
+      "group": "nix",
+      "label": "Search packages",
+      "description": "Search Nixpkgs; does not install anything",
+      "kind": "search",
+      "args": ["search"],
+      "terminal": true,
+      "glyph": "package"
+    },
+    {
+      "id": "options",
+      "group": "nix",
+      "label": "Search NixOS options",
+      "description": "Find configuration options",
+      "kind": "search",
+      "args": ["options"],
+      "terminal": true,
+      "glyph": "list-search"
+    },
+    {
+      "id": "edit",
+      "group": "nix",
+      "label": "Edit configuration",
+      "description": "Open /saved/nixos-config in Zed",
+      "kind": "exec",
+      "args": ["zeditor", "/saved/nixos-config"],
+      "glyph": "file-code",
+      "aliases": "edit nix config"
+    },
+    {
+      "id": "fastfetch",
+      "group": "tools",
+      "label": "Fastfetch",
+      "description": "Show the configured system information in a terminal",
+      "kind": "exec",
+      "args": ["fastfetch"],
+      "terminal": true,
+      "glyph": "terminal-2"
+    },
+    {
+      "id": "status",
+      "group": "tools",
+      "label": "System summary",
+      "description": "Running vs boot configuration, storage, battery and GPU state",
+      "kind": "status",
+      "args": [],
+      "terminal": true,
+      "glyph": "activity",
+      "aliases": "gpu battery storage"
+    },
+    {
+      "id": "travel",
+      "group": "power",
+      "label": "Travel mode",
+      "description": "Long trip: 60 Hz, power-saver, 30% brightness; save previous settings",
+      "kind": "mode",
+      "args": ["travel"],
+      "confirm": true,
+      "glyph": "plane",
+      "aliases": "battery travel"
+    },
+    {
+      "id": "restore",
+      "group": "power",
+      "label": "Restore before Travel",
+      "description": "Restore saved display modes, brightness and power profile",
+      "kind": "mode",
+      "args": ["restore"],
+      "confirm": true,
+      "glyph": "arrow-back-up"
+    },
+    {
+      "id": "saver",
+      "group": "power",
+      "label": "Power saver",
+      "description": "Set power-saver CPU policy",
+      "kind": "exec",
+      "args": ["powerprofilesctl", "set", "power-saver"],
+      "glyph": "battery-2",
+      "aliases": "battery low power"
+    },
+    {
+      "id": "balanced",
+      "group": "power",
+      "label": "Balanced",
+      "description": "Set balanced CPU policy",
+      "kind": "exec",
+      "args": ["powerprofilesctl", "set", "balanced"],
+      "glyph": "adjustments"
+    },
+    {
+      "id": "performance",
+      "group": "power",
+      "label": "Performance",
+      "description": "Set performance CPU policy",
+      "kind": "exec",
+      "args": ["powerprofilesctl", "set", "performance"],
+      "glyph": "bolt"
+    },
+    {
+      "id": "dnd",
+      "group": "power",
+      "label": "Do Not Disturb",
+      "description": "Toggle notification interruptions",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "notification-dnd-toggle"],
+      "glyph": "bell-off"
+    },
+    {
+      "id": "caffeine",
+      "group": "power",
+      "label": "Keep awake",
+      "description": "Toggle the Noctalia idle inhibitor",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "caffeine-toggle"],
+      "glyph": "coffee"
+    },
+    {
+      "id": "focus",
+      "group": "power",
+      "label": "Focus mode",
+      "description": "Silence notifications; save previous state",
+      "kind": "focus",
+      "args": ["focus"],
+      "glyph": "target"
+    },
+    {
+      "id": "presentation",
+      "group": "power",
+      "label": "Presentation mode",
+      "description": "Silence notifications and inhibit idle/sleep until restored",
+      "kind": "focus",
+      "args": ["presentation"],
+      "glyph": "presentation"
+    },
+    {
+      "id": "focus-restore",
+      "group": "power",
+      "label": "Restore before Focus",
+      "description": "Restore notifications and release our Presentation inhibitor",
+      "kind": "focus",
+      "args": ["restore"],
+      "glyph": "bell"
+    },
+    {
+      "id": "display-mode",
+      "group": "display",
+      "label": "Resolution & refresh rate",
+      "description": "Choose an output and a supported mode",
+      "kind": "display",
+      "args": [],
+      "glyph": "device-desktop",
+      "aliases": "monitor resolution refresh hz"
+    },
+    {
+      "id": "display-info",
+      "group": "display",
+      "label": "Display information",
+      "description": "Inspect connected outputs and modes",
+      "kind": "outputs",
+      "args": [],
+      "terminal": true,
+      "glyph": "device-desktop"
+    },
+    {
+      "id": "screen-off",
+      "group": "display",
+      "label": "Turn screens off",
+      "description": "Wake with keyboard or mouse",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "dpms-off"],
+      "glyph": "device-desktop-off"
+    },
+    {
+      "id": "brightness-up",
+      "group": "display",
+      "label": "Brightness up",
+      "description": "Increase backlight brightness",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "brightness-up"],
+      "glyph": "brightness-up"
+    },
+    {
+      "id": "brightness-down",
+      "group": "display",
+      "label": "Brightness down",
+      "description": "Decrease backlight brightness",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "brightness-down"],
+      "glyph": "brightness-down"
+    },
+    {
+      "id": "audio-panel",
+      "group": "audio",
+      "label": "Audio devices",
+      "description": "Choose speakers, headphones or microphone in Noctalia",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "control-center", "audio"],
+      "glyph": "volume",
+      "aliases": "sound headphones speakers microphone"
+    },
+    {
+      "id": "mute",
+      "group": "audio",
+      "label": "Mute speakers",
+      "description": "Toggle output mute",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "volume-mute"],
+      "glyph": "volume-off"
+    },
+    {
+      "id": "mic",
+      "group": "audio",
+      "label": "Mute microphone",
+      "description": "Toggle input mute",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "mic-mute"],
+      "glyph": "microphone-off"
+    },
+    {
+      "id": "quieter",
+      "group": "audio",
+      "label": "Volume down",
+      "description": "Decrease output volume",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "volume-down"],
+      "glyph": "volume-2"
+    },
+    {
+      "id": "louder",
+      "group": "audio",
+      "label": "Volume up",
+      "description": "Increase output volume",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "volume-up"],
+      "glyph": "volume"
+    },
+    {
+      "id": "wifi",
+      "group": "network",
+      "label": "Wi-Fi networks",
+      "description": "Open Noctalia network controls",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "control-center", "network"],
+      "glyph": "wifi",
+      "aliases": "wireless network internet"
+    },
+    {
+      "id": "bluetooth",
+      "group": "network",
+      "label": "Bluetooth devices",
+      "description": "Open Noctalia Bluetooth controls",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "control-center", "bluetooth"],
+      "glyph": "bluetooth"
+    },
+    {
+      "id": "bluetooth-off",
+      "group": "network",
+      "label": "Turn Bluetooth off",
+      "description": "Disable Bluetooth for travel",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "bluetooth-disable"],
+      "glyph": "bluetooth-off"
+    },
+    {
+      "id": "bluetooth-on",
+      "group": "network",
+      "label": "Turn Bluetooth on",
+      "description": "Enable Bluetooth",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "bluetooth-enable"],
+      "glyph": "bluetooth"
+    },
+    {
+      "id": "region",
+      "group": "capture",
+      "label": "Screenshot region",
+      "description": "Select an area to capture",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "screenshot-region"],
+      "glyph": "crop",
+      "aliases": "screenshot screenshot region snip"
+    },
+    {
+      "id": "window",
+      "group": "capture",
+      "label": "Screenshot window",
+      "description": "Capture the focused window",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "screenshot-window"],
+      "glyph": "app-window",
+      "aliases": "screenshot window"
+    },
+    {
+      "id": "fullscreen",
+      "group": "capture",
+      "label": "Screenshot screen",
+      "description": "Capture the focused monitor",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "screenshot-fullscreen"],
+      "glyph": "maximize",
+      "aliases": "screenshot full"
+    },
+    {
+      "id": "annotate",
+      "group": "capture",
+      "label": "Annotate screenshot",
+      "description": "Freeze the screen and draw",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "screenshot-annotate"],
+      "glyph": "pencil",
+      "aliases": "screenshot draw"
+    },
+    {
+      "id": "record",
+      "group": "capture",
+      "label": "Start recording",
+      "description": "Select a capture target with the Noctalia recorder",
+      "kind": "exec",
+      "args": [
+        "noctalia",
+        "msg",
+        "plugin",
+        "noctalia/screen_recorder:service",
+        "service",
+        "start",
+        "portal"
+      ],
+      "glyph": "video",
+      "aliases": "screen capture video"
+    },
+    {
+      "id": "record-stop",
+      "group": "capture",
+      "label": "Stop recording",
+      "description": "Finish and save the current Noctalia recording",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "plugin", "noctalia/screen_recorder:service", "service", "stop"],
+      "glyph": "player-stop"
+    },
+    {
+      "id": "record-settings",
+      "group": "capture",
+      "label": "Recording settings",
+      "description": "Configure the installed recorder plugin",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "settings-open-plugin", "noctalia/screen_recorder"],
+      "glyph": "settings"
+    },
+    {
+      "id": "calculator",
+      "group": "tools",
+      "label": "Calculator",
+      "description": "Calculate an expression",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "launcher", "/calc"],
+      "glyph": "calculator",
+      "aliases": "math calculate"
+    },
+    {
+      "id": "currency",
+      "group": "tools",
+      "label": "Currency converter",
+      "description": "Convert between currencies",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "launcher", "/calc 100 USD to EUR"],
+      "glyph": "coins",
+      "aliases": "exchange rates money"
+    },
+    {
+      "id": "units",
+      "group": "tools",
+      "label": "Unit converter",
+      "description": "Convert distance, speed and other units",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "launcher", "/calc 10 miles to km"],
+      "glyph": "ruler",
+      "aliases": "convert measurement"
+    },
+    {
+      "id": "clipboard",
+      "group": "tools",
+      "label": "Clipboard",
+      "description": "Open Noctalia clipboard history",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "clipboard"],
+      "glyph": "clipboard"
+    },
+    {
+      "id": "emoji",
+      "group": "tools",
+      "label": "Emoji",
+      "description": "Open the Noctalia emoji provider",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "panel-open", "launcher", "/emo"],
+      "glyph": "mood-smile"
+    },
+    {
+      "id": "terminal",
+      "group": "tools",
+      "label": "Terminal",
+      "description": "Open Ghostty",
+      "kind": "exec",
+      "args": ["ghostty"],
+      "glyph": "terminal"
+    },
+    {
+      "id": "files",
+      "group": "tools",
+      "label": "Files",
+      "description": "Open Yazi",
+      "kind": "exec",
+      "args": ["ghostty", "-e", "yazi"],
+      "glyph": "folder",
+      "aliases": "file manager yazi"
+    },
+    {
+      "id": "projects",
+      "group": "tools",
+      "label": "Projects",
+      "description": "Find a Git checkout under ~/Projects and open Zed",
+      "kind": "projects",
+      "args": [],
+      "glyph": "folders",
+      "aliases": "git project"
+    },
+    {
+      "id": "failed",
+      "group": "tools",
+      "label": "Failed system services",
+      "description": "Inspect system unit failures",
+      "kind": "exec",
+      "args": ["systemctl", "--failed", "--no-pager"],
+      "terminal": true,
+      "glyph": "alert-circle"
+    },
+    {
+      "id": "failed-user",
+      "group": "tools",
+      "label": "Failed user services",
+      "description": "Inspect desktop unit failures",
+      "kind": "exec",
+      "args": ["systemctl", "--user", "--failed", "--no-pager"],
+      "terminal": true,
+      "glyph": "user-exclamation"
+    },
+    {
+      "id": "logs",
+      "group": "tools",
+      "label": "Recent system warnings",
+      "description": "View this boot’s warnings and errors",
+      "kind": "exec",
+      "args": ["journalctl", "-b", "-p", "warning", "-n", "100", "--no-pager"],
+      "terminal": true,
+      "glyph": "file-text"
+    },
+    {
+      "id": "disk",
+      "group": "tools",
+      "label": "Storage pressure",
+      "description": "Show persistent storage and temporary home space",
+      "kind": "exec",
+      "args": ["df", "-h", "/nix", "/saved", "/home", "/tmp"],
+      "terminal": true,
+      "glyph": "database"
+    },
+    {
+      "id": "shortcuts",
+      "group": "tools",
+      "label": "Keyboard shortcuts",
+      "description": "Show the current compositor shortcut guide",
+      "kind": "shortcuts",
+      "args": [],
+      "glyph": "keyboard"
+    },
+    {
+      "id": "lock",
+      "group": "session",
+      "label": "Lock",
+      "description": "Lock the current session",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "session", "lock"],
+      "glyph": "lock"
+    },
+    {
+      "id": "suspend",
+      "group": "session",
+      "label": "Suspend",
+      "description": "Suspend the laptop",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "session", "suspend"],
+      "confirm": true,
+      "glyph": "moon",
+      "aliases": "sleep"
+    },
+    {
+      "id": "sessions",
+      "group": "session",
+      "label": "Change desktop session",
+      "description": "Log out, then choose Niri or Umbriel in the greeter; apps close",
+      "kind": "session",
+      "args": [],
+      "confirm": true,
+      "glyph": "switch-horizontal"
+    },
+    {
+      "id": "logout",
+      "group": "session",
+      "label": "Log out",
+      "description": "Close the desktop session and return to the greeter",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "session", "logout"],
+      "confirm": true,
+      "glyph": "logout"
+    },
+    {
+      "id": "reboot",
+      "group": "session",
+      "label": "Restart",
+      "description": "Reboot the computer",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "session", "reboot"],
+      "confirm": true,
+      "glyph": "refresh",
+      "aliases": "reboot"
+    },
+    {
+      "id": "shutdown",
+      "group": "session",
+      "label": "Power off",
+      "description": "Shut down the computer",
+      "kind": "exec",
+      "args": ["noctalia", "msg", "session", "shutdown"],
+      "confirm": true,
+      "glyph": "power",
+      "aliases": "shutdown poweroff"
+    }
+  ]
+}

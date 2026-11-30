@@ -1,7 +1,8 @@
 use common.nu [state-dir read-json write-json choose]
 
-const BASE = path self ../noctalia/config.toml
-const PRESETS = path self ../noctalia/layouts.toml
+const BASE = path self ../../noctalia/config.toml
+const PLUGINS = path self ../plugins
+const PRESETS = path self ../../noctalia/layouts.toml
 
 export def appearance-config [settings: record, opacity: string] {
     if $opacity not-in [solid soft] { error make {msg: 'Panel opacity must be solid or soft'} }
@@ -83,6 +84,7 @@ def panel-config [settings: record, placement: string, position: string] {
         })}
     } | transpose -r -d)
     $settings
+    | upsert shell.launcher (launcher-overrides $settings)
     | upsert shell.panel {||
         $settings.shell.panel | merge $panels | merge {
             open_near_click_clipboard: false
@@ -93,6 +95,23 @@ def panel-config [settings: record, placement: string, position: string] {
         }
     }
     | upsert plugin_settings {|| $settings.plugin_settings | merge deep $plugins }
+}
+
+# Remove overrides left by the old launcher while keeping other user settings.
+def launcher-overrides [settings: record] {
+    let old = {
+        show_app_actions: true
+        width: 600
+        default_view: recent
+        search_position: bottom
+        category_icons_only: true
+        show_navigation_labels: false
+    }
+    let launcher = ($settings | get -o shell.launcher | default {})
+    let obsolete = ($old | columns | where {|key| ($launcher | get -o $key) == ($old | get $key) })
+    $launcher
+    | reject -o ...$obsolete
+    | reject -o dmenu.entry.shadow_menu dmenu.entry.shadow_actions
 }
 
 export def layout-config [settings: record, requested: string, opacity: string = 'solid'] {
@@ -107,14 +126,21 @@ export def layout-config [settings: record, requested: string, opacity: string =
         | merge deep $presets.defaults.desktop_widgets
         | merge deep ($preset | get -o desktop_widgets | default {})
     )
-    let plugins = ($settings | get -o plugins.enabled | default $base.plugins.enabled | where $it != 'ashur-d/wallpaper-widget' | append 'noctalia/umbriel-companion' | uniq)
+    let plugins = ($settings | get -o plugins.enabled | default $base.plugins.enabled | where $it != 'ashur-d/wallpaper-widget' | append ['noctalia/umbriel-companion' 'shadow/actions'] | uniq)
+    let saved_sources = ($settings | get -o plugins.source)
+    let local_source = ($base.plugins.source | where name == 'shadow-local' | first
+        | update location ($env.SHADOW_NOCTALIA_PLUGIN_SOURCE? | default $PLUGINS))
     # GUI overrides take precedence over the declarative file, so clean both layers.
     $settings
     | reject -o bar.Utilities widget.widget_2
     | upsert plugin_settings {|| $settings | get -o plugin_settings | default {} | reject -o 'ashur-d/wallpaper-widget' }
     | upsert plugins.enabled $plugins
+    | if $saved_sources == null { $in } else {
+        upsert plugins.source ($saved_sources | where name != $local_source.name | append $local_source)
+    }
     | upsert desktop_widgets $desktop_widgets
     | upsert bar { order: [default], default: ($base.bar.default | merge $preset.bar) }
+    | upsert shell.launcher (launcher-overrides $settings)
     | upsert shell.panel {|| $base.shell.panel | merge ($settings | get -o shell.panel | default {}) }
     | upsert widget {||
         $base.widget

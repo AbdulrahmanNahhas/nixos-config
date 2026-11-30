@@ -163,7 +163,7 @@ command = "wallpaper-tag next"
 
 [hot_corners.top_right]
 action = "command"
-command = "noctalia msg panel-open launcher /actions"
+command = "noctalia msg panel-open launcher /menu"
 
 [idle]
 behavior_order = ["lock", "screen-off", "lock-and-suspend"]
@@ -376,7 +376,7 @@ playAzan = true
 twelveHourFormat = true
 
 [plugins]
-enabled = ["avivbintangaringga/nix-monitor", "ycf/mawaqit", "noctalia/screen_recorder", "noctalia/wallhaven", "alexander/screen-toolkit", "noctalia/umbriel-companion"]
+enabled = ["avivbintangaringga/nix-monitor", "ycf/mawaqit", "noctalia/screen_recorder", "noctalia/wallhaven", "alexander/screen-toolkit", "noctalia/umbriel-companion", "shadow/actions"]
 
 [[plugins.source]]
 kind = "git"
@@ -387,6 +387,11 @@ name = "official"
 kind = "git"
 location = "https://github.com/noctalia-dev/community-plugins"
 name = "community"
+
+[[plugins.source]]
+kind = "path"
+location = "@SHADOW_PLUGIN_SOURCE@"
+name = "shadow-local"
 
 [shell]
 avatar_path = "/home/aqua/Pictures/avatar/avatar.png"
@@ -430,29 +435,20 @@ categories = false
 compact = false
 fetch_exchange_rates = true
 layout = "full"
+default_view = "pinned"
+search_position = "top"
 pinned = ["firefox", "dev.zed.Zed", "com.mitchellh.ghostty", "codex-desktop", "org.signal.Signal"]
 provider_prefix = "/"
-show_app_actions = true
+show_app_actions = false
 show_icons = true
 sort_by_usage = false
 track_usage = false
-width = 600
+width = 720
 
-# Arbitrary Shell Command
-category_icons_only = true
-show_navigation_labels = false
+category_icons_only = false
+show_navigation_labels = true
 show_session_button = false
 show_settings_button = false
-
-# Noctalia 5.6 substitutes the selected fixed catalog row verbatim.
-[shell.launcher.dmenu.entry.shadow_actions]
-label = "Desktop Actions"
-prefix = "actions"
-glyph = "adjustments"
-global = true
-freeform = false
-command = "shadow launcher entries"
-exec = "shadow launcher run '{selection}'"
 
 [shell.launcher.dmenu.entry.command]
 label = "Command"
@@ -461,16 +457,6 @@ glyph = "terminal"
 global = false
 freeform = true
 exec = "{query}"
-
-# Configuration Editing
-
-[shell.launcher.dmenu.entry.edit_nix]
-label = "Edit Nix Config"
-prefix = "edit"
-glyph = "file-code"
-global = false
-command = 'printf "Zed (GUI)\tOpen nix-config in Zed\n"'
-exec = "zeditor /saved/nixos-config"
 
 # Window Controls
 
@@ -481,26 +467,6 @@ glyph = "circle-x"
 global = false
 command = 'printf "Kill Active Window\tClose current window\n"'
 exec = 'case "$XDG_CURRENT_DESKTOP" in *umbriel*|*Umbriel*) umbriel msg window-close ;; *) niri msg action close-window ;; esac'
-
-# Noctalia Settings
-
-[shell.launcher.dmenu.entry.noctalia_settings]
-label = "Noctalia Settings"
-prefix = "settings"
-glyph = "adjustments"
-global = false
-command = 'printf "Noctalia Settings\tOpen settings panel\n"'
-exec = "noctalia msg settings-open"
-
-# Wallpaper Tags
-
-[shell.launcher.dmenu.entry.wallpaper_tags]
-label = "Wallpaper Filters"
-prefix = "walltag"
-glyph = "photo"
-global = false
-command = 'printf "Wallpaper Filters\tChoose a filename tag for cycling\n"'
-exec = "shadow launcher action wallpaper-tag"
 
 # Interactive Sub-Menu: Audio Volume
 
@@ -634,7 +600,7 @@ wallpaper_scheme = "m3-tonal-spot"
 
 [theme.templates]
 builtin_ids = ["btop", "gtk3", "gtk4", "ghostty", "helix", "niri", "umbriel"]
-community_ids = ["sonora", "pywalfox", "zed", "steam", "bat", "lazygit", "yazi", "rofi"]
+community_ids = ["sonora", "pywalfox", "zed", "steam", "bat", "lazygit", "yazi"]
 enable_builtin_templates = true
 enable_community_templates = true
 
@@ -763,7 +729,7 @@ glyph = "command"
 
 [widget.launcher.actions]
 left = "exec noctalia msg panel-toggle launcher"
-right = "exec noctalia msg panel-toggle launcher /actions"
+right = "exec noctalia msg panel-toggle launcher /menu"
 
 [widget.media]
 album_art_only = true
