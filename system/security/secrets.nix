@@ -4,7 +4,7 @@
   ...
 }:
 let
-  encryptedSecretRoot = ../../encrypted-secrets;
+  secretRoot = ../../secrets;
   noctaliaConfig = builtins.readFile ../../home/desktop/noctalia/config.toml;
 in
 {
@@ -17,7 +17,7 @@ in
 
     secrets = {
       aqua-password-hash = {
-        sopsFile = encryptedSecretRoot + /aqua-password-hash.enc;
+        sopsFile = secretRoot + /aqua-password-hash.enc;
         format = "binary";
         # User creation happens before normal activation secrets are installed.
         neededForUsers = true;
@@ -25,14 +25,14 @@ in
 
       # Runtime import file; NetworkManager owns the active connection.
       vpn-shadow = {
-        sopsFile = encryptedSecretRoot + /wireguard-shadow.conf.enc;
+        sopsFile = secretRoot + /wireguard-shadow.conf.enc;
         format = "binary";
         path = "/run/secrets/Shadow-BG-20.conf";
         mode = "0400";
       };
 
       nix-config = {
-        sopsFile = encryptedSecretRoot + /nix.conf.enc;
+        sopsFile = secretRoot + /nix.conf.enc;
         format = "binary";
         owner = username;
         group = "users";
@@ -40,7 +40,7 @@ in
       };
 
       noctalia-wallhaven-api-key = {
-        sopsFile = encryptedSecretRoot + /noctalia-wallhaven-api-key.enc;
+        sopsFile = secretRoot + /noctalia-wallhaven-api-key.enc;
         format = "binary";
       };
     };

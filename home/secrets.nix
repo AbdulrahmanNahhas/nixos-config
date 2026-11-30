@@ -13,7 +13,7 @@ let
       cd "$root"
       action="''${1:-list}"
       if [ "$action" = list ]; then
-        find encrypted-secrets -maxdepth 1 -type f -name '*.enc' -printf '%f\n' | sort
+        find secrets -maxdepth 1 -type f -name '*.enc' -printf '%f\n' | sort
         exit 0
       fi
       name="''${2:-}"
@@ -22,7 +22,7 @@ let
         echo "Use a secret name without spaces or path separators." >&2
         exit 2
       fi
-      target="encrypted-secrets/$name.enc"
+      target="secrets/$name.enc"
       case "$action" in
         edit) exec sops --input-type binary --output-type binary "$target" ;;
         status) exec sops filestatus "$target" ;;
@@ -32,7 +32,7 @@ let
             exit 1
           fi
           umask 077
-          temporary=$(mktemp encrypted-secrets/.ciphertext.XXXXXX)
+          temporary=$(mktemp secrets/.ciphertext.XXXXXX)
           trap 'rm -f "$temporary"' EXIT
           if [ "$action" = add ]; then
             source=$(realpath -- "''${3:?Usage: secret add name /private/path/file}")

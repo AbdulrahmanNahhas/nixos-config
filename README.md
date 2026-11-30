@@ -3,7 +3,7 @@
 Ash's declarative NixOS and Home Manager configuration for a Razer Blade 14
 (`RZ09-0530`, x86_64 Linux). One machine, one user: host `shadow`, account `aqua`.
 
-[System and tools inventory](REFERENCES.md) · [Major work checklist](ROADMAP.md)
+[System and tools inventory](docs/REFERENCES.md) · [Roadmap](docs/ROADMAP.md) · [GUI apps](docs/GUI-APPS.md)
 
 ## Find the configuration
 
@@ -18,7 +18,7 @@ Ash's declarative NixOS and Home Manager configuration for a Razer Blade 14
 | [home/apps/](home/apps/)                          | Applications, editors and development integration                                                |
 | [gaming/](gaming/)                                | Steam, Heroic, overlays, shortcuts and gaming persistence, with separate system/home entry files |
 | [home/packages.nix](home/packages.nix)            | User packages without dedicated configuration                                                    |
-| [encrypted-secrets/](encrypted-secrets/)          | SOPS ciphertext                                                                                  |
+| [secrets/](secrets/)                              | SOPS ciphertext                                                                                  |
 | [AGENTS.md](AGENTS.md)                            | Repository working rules                                                                         |
 
 Start with the two root entry files. Related settings live together; scripts,
