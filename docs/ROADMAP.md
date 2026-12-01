@@ -88,7 +88,7 @@ own checklist item when needed.
 
 - [x] **Fish, Nushell and Starship** — Fish is the login shell, Nushell runs desktop actions, and Starship supplies the prompt. [User shell](../system/base/users.nix) · [Menu runtime](../home/desktop/menu/default.nix) · [Prompt](../home/terminal/starship.nix)
 - [x] **Atuin, fzf and zoxide** — local history, fuzzy selection and directory jumping. [Shell integrations](../home/terminal/tools.nix)
-- [x] **Helix, Yazi and Fastfetch** — terminal editing, file navigation and system summaries. [Helix](../home/apps/helix/default.nix) · [Yazi](../home/terminal/yazi/default.nix) · [Fastfetch](../home/terminal/fastfetch/default.nix)
+- [x] **Helix, Yazi and Fastfetch** — terminal editing, file navigation and a compact system summary with persistent storage usage. [Helix](../home/apps/helix/default.nix) · [Yazi](../home/terminal/yazi/default.nix) · [Fastfetch](../home/terminal/fastfetch/config.jsonc)
 - [x] **CLI utilities** — eza, bat, fd, ripgrep, chafa, dust, duf, procs, btop, xh, curl, ouch, zip/unzip, dig, nmap, ffmpeg, usbutils, pciutils and wl-clipboard. [User tools](../home/packages.nix) · [System tools](../system/base/packages.nix)
 - [x] **Codex CLI, ACP and Bubblewrap** — packaged coding agent, editor bridge and a non-setuid sandbox helper. [Agent wiring](../home/apps/ai/default.nix) · [User tools](../home/packages.nix)
 
