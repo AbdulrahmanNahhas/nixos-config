@@ -65,7 +65,9 @@ def panel-options [prefix: string, placement: string, position: string] {
     ] | transpose -r -d
 }
 
-def panel-config [settings: record, placement: string, position: string] {
+def panel-config [settings: record, panel: record] {
+    let placement = $panel.placement
+    let position = $panel.position
     let panels = ([clipboard control_center launcher session wallpaper polkit] | reduce --fold {} {|panel, result|
         $result | merge ([
             {key: $"($panel)_placement", value: $placement}
@@ -84,11 +86,11 @@ def panel-config [settings: record, placement: string, position: string] {
         })}
     } | transpose -r -d)
     $settings
-    | upsert shell.launcher (launcher-overrides $settings)
     | upsert shell.panel {||
         $settings.shell.panel | merge $panels | merge {
+            floating_layer: overlay
             open_near_click_clipboard: false
-            open_near_click_control_center: false
+            open_near_click_control_center: ($panel.open_near_click_control_center? | default false)
             open_near_click_launcher: false
             open_near_click_session: false
             open_near_click_wallpaper: false
@@ -97,7 +99,7 @@ def panel-config [settings: record, placement: string, position: string] {
     | upsert plugin_settings {|| $settings.plugin_settings | merge deep $plugins }
 }
 
-# Remove overrides left by the old launcher while keeping other user settings.
+# The declarative launcher owns its layout. Keep unrelated user settings.
 def launcher-overrides [settings: record] {
     let old = {
         show_app_actions: true
@@ -111,7 +113,7 @@ def launcher-overrides [settings: record] {
     let obsolete = ($old | columns | where {|key| ($launcher | get -o $key) == ($old | get $key) })
     $launcher
     | reject -o ...$obsolete
-    | reject -o dmenu.entry.shadow_menu dmenu.entry.shadow_actions
+    | reject -o layout categories app_grid dmenu.entry.shadow_menu dmenu.entry.shadow_actions
 }
 
 export def layout-config [settings: record, requested: string, opacity: string = 'solid'] {
@@ -122,6 +124,7 @@ export def layout-config [settings: record, requested: string, opacity: string =
     let preset = ($presets | get $name)
     let desktop_widgets = (
         ($settings | get -o desktop_widgets | default {})
+        | reject -o widget.desktop-weather widget.desktop-calendar
         | merge deep $base.desktop_widgets
         | merge deep $presets.defaults.desktop_widgets
         | merge deep ($preset | get -o desktop_widgets | default {})
@@ -132,7 +135,10 @@ export def layout-config [settings: record, requested: string, opacity: string =
         | update location ($env.SHADOW_NOCTALIA_PLUGIN_SOURCE? | default $PLUGINS))
     # GUI overrides take precedence over the declarative file, so clean both layers.
     $settings
-    | reject -o bar.Utilities widget.widget_2
+    | reject -o bar.Utilities widget.widget_2 theme.templates.user.luciole theme.templates.enable_builtin_templates
+    | if ($settings | get -o theme.templates.builtin_ids) == null { $in } else {
+        upsert theme.templates.builtin_ids ($settings.theme.templates.builtin_ids | append luciole | uniq)
+    }
     | upsert plugin_settings {|| $settings | get -o plugin_settings | default {} | reject -o 'ashur-d/wallpaper-widget' }
     | upsert plugins.enabled $plugins
     | if $saved_sources == null { $in } else {
@@ -152,8 +158,11 @@ export def layout-config [settings: record, requested: string, opacity: string =
         | reject -o widget_2
     }
     | upsert widget.nix-monitor $base.widget.nix-monitor
+    | upsert widget.ram $base.widget.ram
     | upsert widget.session $base.widget.session
     | upsert widget.launcher.actions $base.widget.launcher.actions
+    | upsert widget.clock.actions.left $base.widget.clock.actions.left
+    | upsert widget.weather.actions.left $base.widget.weather.actions.left
     | upsert hot_corners.bottom_left $base.hot_corners.bottom_left
     | upsert plugin_settings.'avivbintangaringga/nix-monitor' {||
         ($settings | get -o plugin_settings.'avivbintangaringga/nix-monitor' | default {})
@@ -166,7 +175,7 @@ export def layout-config [settings: record, requested: string, opacity: string =
         | merge $preset.dock
     }
     | upsert widget.taskbar.pinned (resolve-pins $in.widget.taskbar.pinned)
-    | panel-config $in $preset.panel.placement $preset.panel.position
+    | panel-config $in $preset.panel
     | appearance-config $in $opacity
 }
 
@@ -218,7 +227,7 @@ export def bar-layout [requested: string = 'pick'] {
             $names | get $index
         }
         pick => {
-            let choice = (choose 'Desktop layout' ['Main · attached top bar + dock' 'Traditional · bottom taskbar + centered panels'])
+            let choice = (choose 'Desktop layout' ['Main · top bar and dock' 'Traditional · bottom taskbar'])
             if $choice == null { return }
             if ($choice | str starts-with Main) { 'main' } else { 'traditional' }
         }

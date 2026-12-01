@@ -19,8 +19,10 @@ def check-panels [config: record, placement: string, position: string] {
         assert equal ($config.shell.panel | get $"($panel)_position") $position
     }
     for panel in [clipboard control_center launcher session wallpaper] {
-        assert equal ($config.shell.panel | get $"open_near_click_($panel)") false
+        let anchor = $panel == 'control_center' and $placement == 'floating'
+        assert equal ($config.shell.panel | get $"open_near_click_($panel)") $anchor
     }
+    assert equal $config.shell.panel.floating_layer 'overlay'
     for plugin in $PLUGIN_PANELS {
         let settings = ($config.plugin_settings | get $plugin.id)
         for entry in $plugin.entries {
@@ -50,7 +52,12 @@ def check-layouts [temporary: path] {
                 {name: shadow-local, kind: path, location: '/stale/path'}
             ]
         }
-        shell: {launcher: {show_app_actions: true, width: 600, dmenu: {entry: {shadow_menu: {prefix: menu}, example: {prefix: example}}}}}
+        shell: {
+            launcher: {layout: full, categories: true, app_grid: true, show_app_actions: true, width: 600, dmenu: {entry: {shadow_menu: {prefix: menu}, example: {prefix: example}}}}
+            panel: {floating_layer: top}
+        }
+        theme: {templates: {enable_builtin_templates: false, builtin_ids: [btop], user: {luciole: {input_path: '/example/old'}, custom: {input_path: '/example/custom'}}}}
+        desktop_widgets: {widget: {desktop-weather: {type: weather}, desktop-calendar: {type: calendar}, custom: {type: clock}}}
         wallpaper: {directory: '/example/wallpapers'}
         plugin_settings: {
             'noctalia/wallhaven': {api_key: 'test-only-placeholder', browser_position: top_center}
@@ -72,16 +79,32 @@ def check-layouts [temporary: path] {
             assert equal $config.shell.launcher.dmenu.entry.example.prefix 'example'
             assert equal ($config | get -o shell.launcher.show_app_actions) null
             assert equal ($config | get -o shell.launcher.width) null
+            assert equal ($config | get -o shell.launcher.layout) null
+            assert equal ($config | get -o shell.launcher.categories) null
+            assert equal ($config | get -o shell.launcher.app_grid) null
+            assert equal $config.theme.templates.builtin_ids [btop luciole]
+            assert equal ($config | get -o theme.templates.enable_builtin_templates) null
+            assert equal ($config | get -o theme.templates.user.luciole) null
+            assert equal $config.theme.templates.user.custom.input_path '/example/custom'
+            assert equal ($config | get -o desktop_widgets.widget.desktop-weather) null
+            assert equal ($config | get -o desktop_widgets.widget.desktop-calendar) null
+            assert equal $config.desktop_widgets.widget.custom.type 'clock'
             assert equal $config.bar.order [default]
             assert equal $config.bar.default.position (if $main { 'top' } else { 'bottom' })
             assert equal $config.bar.default.shadow false
-            assert equal $config.bar.default.concave_edge_corners (not $main)
+            assert ('recorder' in $config.bar.default.end)
+            assert equal $config.widget.recorder.type 'noctalia/screen_recorder:recorder'
+            assert equal $config.bar.default.layer 'auto'
+            assert equal $config.bar.default.concave_edge_corners $main
+            assert equal $config.bar.default.radius_bottom_left (if $main { 80 } else { 0 })
+            assert equal $config.bar.default.radius_bottom_right (if $main { 80 } else { 0 })
             assert equal $config.bar.default.margin_edge 0
             assert equal $config.dock.enabled $main
             assert equal $config.dock.radius_bottom_left 0
             assert equal $config.dock.radius_bottom_right 0
             assert equal $config.dock.shadow false
             assert equal $config.widget.clock.enabled (not $main)
+            assert equal $config.widget.notifications.hide_when_no_unread $main
             assert equal $config.widget.active_window.display 'icon_only'
             assert equal $config.widget.active_window.min_length 0
             assert equal $config.widget.active_window.show_empty_label false
@@ -92,6 +115,7 @@ def check-layouts [temporary: path] {
             assert equal $config.widget.clock.font_weight 700
             assert equal $config.widget.taskbar.window_title_max_width 222
             assert equal $config.desktop_widgets.grid.visible false
+            assert equal $config.desktop_widgets.enabled $main
             assert equal $config.bar.default.background_opacity (if $opacity == 'solid' { 1.0 } else { 0.85 })
             assert equal $config.bar.default.compositor_blur ($opacity == 'soft')
             assert equal $config.wallpaper.directory '/example/wallpapers'
@@ -100,7 +124,8 @@ def check-layouts [temporary: path] {
             assert equal ($config.widget | get -o widget_2) null
             assert equal ($config.plugin_settings | get -o 'ashur-d/wallpaper-widget') null
             if $main {
-                assert equal $config.bar.default.start ['group:main-app' workspaces]
+                assert equal $config.bar.default.start ['group:main-app' workspaces ram]
+                assert equal $config.widget.ram.stat 'ram_used'
                 assert ('clock' not-in $config.bar.default.end)
                 assert equal $config.bar.default.thickness 32
                 assert equal $config.bar.default.capsule_group.0.members [launcher active_window]
@@ -113,23 +138,17 @@ def check-layouts [temporary: path] {
                 assert equal $config.widget.launcher.scale 1.0
                 assert equal $config.widget.umbriel_companion.scale 1.0
             } else {
-                assert equal $config.bar.default.start ['group:traditional-menu' taskbar]
-                assert equal $config.bar.default.center [notifications]
-                assert equal $config.bar.default.end [tray privacy volume network battery clock session]
-                assert equal $config.bar.default.thickness 50
-                assert equal $config.bar.default.scale 1.15
-                assert equal $config.bar.default.capsule_group.0.members [launcher umbriel_companion]
-                assert equal $config.bar.default.capsule_group.0.accordion true
-                assert equal $config.bar.default.capsule_group.0.border_width 1.0
-                assert equal $config.bar.default.capsule_group.0.padding 6.0
-                assert equal $config.bar.default.capsule_group.0.radius 10.0
-                assert equal $config.bar.default.capsule_group.0.opacity 1.0
+                assert equal $config.bar.default.start [launcher taskbar]
+                assert equal $config.bar.default.center []
+                assert equal $config.bar.default.end [weather recorder tray privacy volume network battery control-center notifications clock session]
+                assert equal $config.bar.default.thickness 44
+                assert equal ($config | get -o bar.default.capsule_group) null
                 assert equal $config.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty codex-desktop whatsapp-web org.signal.Signal]
-                assert equal $config.widget.clock.format '{:%H:%M}'
-                assert equal $config.widget.taskbar.icon_scale 1.8
-                assert equal $config.widget.launcher.scale 1.4
-                assert equal $config.widget.umbriel_companion.scale 1.4
-                assert equal $config.desktop_widgets.widget_order [desktop-weather desktop-calendar desktop-widget-0000000000000004]
+                assert equal $config.widget.clock.format "{:%H:%M}\n{:%d/%m}"
+                assert equal $config.widget.clock.actions.left 'panel-toggle control-center calendar'
+                assert equal $config.widget.weather.actions.left 'panel-toggle control-center weather'
+                assert equal $config.widget.taskbar.icon_scale 1.55
+                assert equal $config.widget.launcher.scale 1.15
                 assert equal $config.widget.taskbar.show_window_title false
                 assert equal $config.widget.taskbar.group_by_workspace false
             }

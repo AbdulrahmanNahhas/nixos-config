@@ -27,14 +27,14 @@ capsule_opacity = 0.8
 capsule_radius = 10
 capsule_thickness = 0.85
 center = ["nix-monitor", "bar", "umbriel_companion"]
-concave_edge_corners = false
+concave_edge_corners = true
 contact_shadow = false
 enabled = true
-end = ["tray", "notifications", "privacy", "bluetooth", "volume", "network", "battery", "clock", "control-center", "session"]
+end = ["tray", "notifications", "privacy", "recorder", "bluetooth", "volume", "network", "battery", "clock", "control-center", "session"]
 font_family = "GeistMono Nerd Font Mono"
 font_weight = 500
 hover_highlight = true
-layer = "top"
+layer = "auto"
 margin_edge = 0
 margin_ends = 0
 margin_opposite_edge = 0
@@ -42,8 +42,8 @@ padding = 10
 panel_overlap = 0
 position = "top"
 radius = 0
-radius_bottom_left = 0
-radius_bottom_right = 0
+radius_bottom_left = 80
+radius_bottom_right = 80
 radius_top_left = 0
 radius_top_right = 0
 reserve_space = true
@@ -51,7 +51,7 @@ scale = 1.10
 shadow = false
 show_on_workspace_switch = true
 smart_auto_hide = false
-start = ["launcher", "workspaces", "active_window"]
+start = ["launcher", "workspaces", "active_window", "ram"]
 thickness = 32
 widget_spacing = 8
 
@@ -429,26 +429,18 @@ enabled = true
 speed = 1.5
 
 [shell.launcher]
-app_grid = true
+app_grid = false
 auto_paste = "ctrl_v"
 categories = false
 compact = false
 fetch_exchange_rates = true
-layout = "full"
-default_view = "pinned"
-search_position = "top"
+layout = "simple"
 pinned = ["firefox", "dev.zed.Zed", "com.mitchellh.ghostty", "codex-desktop", "org.signal.Signal"]
 provider_prefix = "/"
 show_app_actions = false
 show_icons = true
 sort_by_usage = false
 track_usage = false
-width = 720
-
-category_icons_only = false
-show_navigation_labels = true
-show_session_button = false
-show_settings_button = false
 
 [shell.launcher.dmenu.entry.command]
 label = "Command"
@@ -599,7 +591,7 @@ source = "wallpaper"
 wallpaper_scheme = "m3-tonal-spot"
 
 [theme.templates]
-builtin_ids = ["btop", "gtk3", "gtk4", "ghostty", "helix", "niri", "umbriel"]
+builtin_ids = ["btop", "gtk3", "gtk4", "ghostty", "helix", "luciole", "niri", "umbriel"]
 community_ids = ["sonora", "pywalfox", "zed", "steam", "bat", "lazygit", "yazi"]
 enable_builtin_templates = true
 enable_community_templates = true
@@ -707,6 +699,9 @@ font_weight = 600
 format = "{:%H:%M}"
 tooltip_format = "{:%A, %d %B %Y}"
 
+[widget.clock.actions]
+left = "panel-toggle control-center calendar"
+
 [widget.control-center]
 capsule = false
 enabled = true
@@ -717,6 +712,9 @@ scale = 1.1500000000000001
 capsule = true
 scale = 0.80000000000000004
 show_glyph = false
+
+[widget.weather.actions]
+left = "panel-toggle control-center weather"
 
 [widget.launcher]
 capsule = false
@@ -766,7 +764,11 @@ icon_spacing = 9
 interactive = false
 
 [widget.ram]
-show_glyph = false
+type = "sysmon"
+stat = "ram_used"
+
+[widget.ram.actions]
+left = "panel-toggle control-center system"
 
 [widget.recorder]
 type = "noctalia/screen_recorder:recorder"
