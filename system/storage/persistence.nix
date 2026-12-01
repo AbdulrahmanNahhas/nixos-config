@@ -6,23 +6,43 @@
 }:
 let
   flatpakApps = import ../desktop/flatpak/apps.nix;
+
+  private = directory: {
+    inherit directory;
+    mode = "0700";
+  };
+
+  withTrash = directory: {
+    inherit directory;
+    mountOptions = [ "x-gvfs-trash" ];
+  };
 in
 {
   preservation = {
     enable = true;
 
     preserveAt."/saved" = {
+      # System files
       files = [
-        # System machine-id
         {
           file = "/etc/machine-id";
           inInitrd = true;
           how = "symlink";
           configureParent = true;
         }
+        {
+          file = "/var/lib/systemd/random-seed";
+          how = "symlink";
+          inInitrd = true;
+          configureParent = true;
+        }
+        {
+          file = "/home/${username}/.config/dconf/user";
+          how = "symlink";
+          configureParent = true;
+        }
       ]
       ++ lib.optionals config.services.openssh.enable [
-        # Preserve a stable host identity whenever the SSH server is enabled.
         {
           file = "/etc/ssh/ssh_host_ed25519_key";
           how = "symlink";
@@ -33,47 +53,26 @@ in
           how = "symlink";
           configureParent = true;
         }
-      ]
-      ++ [
-        # Systemd random seed
-        {
-          file = "/var/lib/systemd/random-seed";
-          how = "symlink";
-          inInitrd = true;
-          configureParent = true;
-        }
-        # GTK application settings
-        {
-          file = "/home/${username}/.config/dconf/user";
-          how = "symlink";
-          configureParent = true;
-        }
       ];
 
+      # System directories
       directories = [
+        # Core system state
         {
           directory = "/var/lib/nixos";
           inInitrd = true;
         }
-        "/var/lib/flatpak"
-        {
-          # Retain virus signatures instead of downloading them after every boot.
-          directory = "/var/lib/clamav";
-          user = "clamav";
-          group = "clamav";
-          mode = "0755";
-        }
+        "/var/lib/systemd/timers"
+        "/var/lib/btrfs"
+        "/var/lib/power-profiles-daemon"
+
+        # Hardware and firmware
         {
           directory = "/var/lib/bluetooth";
           user = "root";
           group = "root";
           mode = "0700";
         }
-
-        "/var/lib/systemd/timers"
-        # Retain scrub results and the selected power profile.
-        "/var/lib/btrfs"
-        "/var/lib/power-profiles-daemon"
         {
           directory = "/var/lib/smartmontools";
           user = "root";
@@ -81,36 +80,15 @@ in
           mode = "0700";
         }
         {
-          directory = "/var/log/journal";
-          user = "root";
-          group = "systemd-journal";
-          mode = "2755";
-        }
-        "/var/lib/bookorbit"
-        {
-          # Persist private state; systemd manages the public link and runtime owner.
-          directory = "/var/lib/private/dnscrypt-proxy";
-          user = "root";
-          group = "root";
-          mode = "0755";
-        }
-        {
-          # Stable network identity and internal state, separate from profiles.
-          directory = "/var/lib/NetworkManager";
-          user = "root";
-          group = "root";
-          mode = "0755";
-        }
-        {
-          # iwd stores Wi-Fi credentials separately from NetworkManager profiles.
-          directory = "/var/lib/iwd";
-          user = "root";
-          group = "root";
-          mode = "0700";
-        }
-        {
-          # Firmware-update history and pending-update bookkeeping.
           directory = "/var/lib/fwupd";
+          user = "root";
+          group = "root";
+          mode = "0755";
+        }
+
+        # Networking
+        {
+          directory = "/var/lib/NetworkManager";
           user = "root";
           group = "root";
           mode = "0755";
@@ -121,200 +99,157 @@ in
           group = "root";
           mode = "0700";
         }
+        {
+          directory = "/var/lib/iwd";
+          user = "root";
+          group = "root";
+          mode = "0700";
+        }
+        {
+          # Systemd manages the public link and runtime owner.
+          directory = "/var/lib/private/dnscrypt-proxy";
+          user = "root";
+          group = "root";
+          mode = "0755";
+        }
+
+        # Security
+        {
+          directory = "/var/lib/clamav";
+          user = "clamav";
+          group = "clamav";
+          mode = "0755";
+        }
+
+        # Applications and services
+        "/var/lib/flatpak"
+        "/var/lib/bookorbit"
+
+        # System logs
+        {
+          directory = "/var/log/journal";
+          user = "root";
+          group = "systemd-journal";
+          mode = "2755";
+        }
       ];
 
       users.${username} = {
         commonMountOptions = [ "x-gvfs-hide" ];
 
-        directories = [
-          # XDG User Directories
-          "Desktop"
-          "Documents"
-          "Music"
-          "Pictures"
-          "Projects"
-          "Public"
-          "Templates"
-          "Videos"
-          "Books"
+        directories =
+          map withTrash [
+            # Personal files
+            "Books"
+            "Desktop"
+            "Documents"
+            "Music"
+            "Pictures"
+            "Projects"
+            "Public"
+            "Templates"
+            "Videos"
+          ]
+          ++ [
+            # Application caches
+            # Keep large caches and extracted AppImages off the root tmpfs.
+            (private ".cache")
 
-          # Identity / Secrets
-          {
-            directory = ".ssh";
-            mode = "0700";
-          }
-          {
-            directory = ".gnupg";
-            mode = "0700";
-          }
-          {
-            # Private age identity for editing SOPS files.
-            directory = ".config/sops";
-            mode = "0700";
-          }
-          {
-            # Retain agent login, settings, sessions, plugins and skills.
-            directory = ".codex";
-            mode = "0700";
-          }
-          {
-            directory = ".config/orca";
-            mode = "0700";
-          }
+            # Identity and credentials
+            (private ".ssh")
+            (private ".gnupg")
+            (private ".config/sops")
+            (private ".config/gh")
+            (private ".local/share/keyrings")
 
-          # Git & Forge CLI Tools
-          {
-            directory = ".config/gh";
-            mode = "0700";
-          }
-          {
-            directory = ".local/share/keyrings";
-            mode = "0700";
-          }
+            # AI coding agents
+            (private ".codex")
+            (private ".config/Codex")
+            (private ".config/orca")
 
-          # Web Browser
-          {
-            directory = ".config/mozilla"; # not .mozilla
-            mode = "0700";
-          } # Firefox history, bookmarks, extensions, sessions, and cookies
-          # Native Firefox Web App desktop IDs; icons stay inside the profiles.
-          ".local/share/applications"
-        ]
-        # Flatpak Application Data
-        # Derive app data from the catalog; theme extensions have no app data.
-        ++ map (appId: {
-          directory = ".var/app/${appId}";
-          mode = "0700";
-        }) (builtins.attrNames (lib.filterAttrs (_: app: app.persist or true) flatpakApps))
-        ++ [
-          # VM library storage is selected separately in the application.
-          {
-            directory = ".config/vm-curator";
-            mode = "0700";
-          }
+            # Editors and IDEs
+            ".config/zed"
+            ".local/share/zed"
+            ".config/delta"
+            ".local/share/delta"
 
-          # Editor / IDE State
-          ".local/share/zed"
-          ".config/zed"
-          ".local/share/delta"
-          ".config/delta"
-          {
-            # Keep Java workspace indexes and build output off tmpfs.
-            directory = ".cache/jdtls";
-            mode = "0700";
-          }
+            # Development tools and package stores
+            ".local/state/nix"
+            ".local/share/pnpm"
+            ".cargo/registry"
+            ".cargo/git"
+            ".npm"
+            {
+              directory = ".local/share/direnv";
+              user = username;
+              group = "users";
+              mode = "0700";
+            }
+            {
+              directory = ".local/share/devenv";
+              user = username;
+              group = "users";
+              mode = "0700";
+            }
 
-          {
-            # Native Nahhasio client state; media files are stored separately.
-            directory = ".local/state/nahhasio";
-            mode = "0700";
-          }
+            # Shell and command history
+            (private ".local/share/fish")
+            (private ".config/atuin")
+            (private ".local/share/atuin")
 
-          # Shell History & State
-          ".local/state/nix"
-          {
-            directory = ".local/share/fish";
-            mode = "0700";
-          }
-          {
-            directory = ".config/atuin";
-            mode = "0700";
-          }
-          {
-            # Command history, sync identity and encryption key.
-            directory = ".local/share/atuin";
-            mode = "0700";
-          }
+            # Browser and web applications
+            (private ".config/mozilla")
+            ".local/share/applications"
 
-          {
-            # Avoid losing Nix fetch/evaluation metadata on every reboot.
-            directory = ".cache/nix";
-            mode = "0700";
-          }
-          {
-            # Retain direnv approvals across reboots.
-            directory = ".local/share/direnv";
-            user = username;
-            group = "users";
-            mode = "0700";
-          }
-          {
-            # Devenv trust metadata, cached keys, and explicit GC roots.
-            directory = ".local/share/devenv";
-            user = username;
-            group = "users";
-            mode = "0700";
-          }
+            # Desktop environment
+            ".config/cosmic"
+            ".local/state/cosmic"
+            ".config/luciole"
+            ".local/state/luciole"
+            {
+              directory = ".local/state/noctalia";
+              user = username;
+              group = "users";
+              mode = "0755";
+            }
+            ".local/share/noctalia"
 
-          # GNOME Calendar / Evolution Data Server
-          ".local/share/evolution"
-          ".config/evolution"
+            # Audio settings
+            ".local/state/wireplumber"
+            ".local/state/pipewire"
 
-          # COSMIC application preferences and recent state.
-          ".config/cosmic"
-          ".local/state/cosmic"
+            # Calendar and contacts
+            ".config/evolution"
+            ".local/share/evolution"
 
-          # Luciole's editable preferences, custom actions, and session state.
-          ".config/luciole"
-          ".local/state/luciole"
+            # Media applications
+            (private ".local/state/nahhasio")
+            (private ".config/sonora")
+            (private ".local/share/sonora")
 
-          # Desktop Session State
-          {
-            # Noctalia runtime state and setup wizard flags
-            directory = ".local/state/noctalia";
-            user = username;
-            group = "users";
-            mode = "0755";
-          }
-          ".local/share/noctalia" # Plugin files and downloads
+            # Productivity and education
+            ".config/obsidian"
+            ".local/share/Anki2"
 
-          # Codex Desktop
-          {
-            # Retain the desktop profile; session tokens live in the keyring.
-            directory = ".config/Codex";
-            mode = "0700";
-          }
-          # Retain downloaded document runtimes across reboots.
-          ".cache/codex-runtimes"
+            # Virtualization
+            (private ".config/vm-curator")
 
-          # Vulkan Shader Caches
-          # Retain driver shader caches alongside Steam’s per-game cache.
-          ".cache/mesa_shader_cache"
-          ".cache/radv_builtin_shaders"
-
-          # Audio Per-App State
-          ".local/state/wireplumber" # Audio volumes and default device selections
-          ".local/state/pipewire"
-
-          # Sonora settings, accounts and library state.
-          {
-            directory = ".config/sonora";
-            mode = "0700";
-          }
-          {
-            directory = ".local/share/sonora";
-            mode = "0700";
-          }
-
-          # Obsidian
-          ".config/obsidian" # App preferences. Note: Vaults live in ~/Documents
-
-          # Anki
-          ".local/share/Anki2" # Collection, media, add-ons, and prefs21.db
-
-          # Other
-          ".config/openrazer"
-          ".local/share/openrazer"
-          ".config/polychromatic"
-          ".local/share/polychromatic"
-        ];
+            # Peripheral management
+            ".config/openrazer"
+            ".local/share/openrazer"
+            ".config/polychromatic"
+            ".local/share/polychromatic"
+          ]
+          # Flatpak application data
+          ++ map (appId: private ".var/app/${appId}") (
+            builtins.attrNames (lib.filterAttrs (_: app: app.persist or true) flatpakApps)
+          );
       };
     };
   };
 
-  # Set up base directories with appropriate user ownership before app creation loops.
   systemd.tmpfiles.settings.preservation = {
-    # DynamicUser backing state must remain inaccessible to other users.
+    # Private systemd service state
     "/saved/var/lib/private".d = {
       user = "root";
       group = "root";
@@ -326,6 +261,7 @@ in
       mode = "0700";
     };
 
+    # Home directory structure
     "/home/${username}/.config".d = {
       user = username;
       group = "users";
@@ -352,7 +288,7 @@ in
       mode = "0755";
     };
 
-    # Create missing theme placeholders; keep Noctalia’s generated contents.
+    # Noctalia-generated theme files
     "/home/${username}/.config/niri".d = {
       user = username;
       group = "users";
@@ -379,7 +315,7 @@ in
       mode = "0644";
     };
 
-    # Create user-owned Flatpak parents before rootless bwrap can own them.
+    # Flatpak directory structure
     "/home/${username}/.var".d = {
       user = username;
       group = "users";
@@ -391,7 +327,7 @@ in
       mode = "0755";
     };
 
-    # Isolated secret runtime directory used by explicit out-of-store home configurations.
+    # Out-of-store secrets
     "/saved/secrets".d = {
       user = username;
       group = "users";
@@ -418,19 +354,19 @@ in
       mode = "0600";
     };
 
-    # NetworkManager profiles may contain Wi-Fi PSKs or VPN credentials.
+    # NetworkManager profile permissions
     "/saved/etc/NetworkManager/system-connections".d = {
       user = "root";
       group = "root";
       mode = lib.mkForce "0700";
     };
-    # Repair profile ownership; NetworkManager requires root-owned files.
     "/saved/etc/NetworkManager/system-connections".Z = {
       user = "root";
       group = "root";
       mode = "-";
     };
 
+    # SOPS identities
     "/saved/var/lib/sops-nix".d = {
       user = "root";
       group = "root";
@@ -447,12 +383,13 @@ in
       mode = "0444";
     };
 
-    # Protect the persistent host keys when SSH is enabled.
+    # SSH host key permissions
     "/saved/etc/ssh/ssh_host_ed25519_key".z = lib.mkIf config.services.openssh.enable {
       user = "root";
       group = "root";
       mode = "0600";
     };
+
     "/saved/etc/ssh/ssh_host_ed25519_key.pub".z = lib.mkIf config.services.openssh.enable {
       user = "root";
       group = "root";
@@ -460,7 +397,7 @@ in
     };
   };
 
-  # Commit the temporary machine-id to its persistent backing file.
+  # Commit the temporary machine ID to persistent storage.
   systemd.services.systemd-machine-id-commit = {
     unitConfig.ConditionPathIsMountPoint = [
       "/saved/etc/machine-id"
