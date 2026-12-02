@@ -23,7 +23,7 @@
     ./home/terminal/fastfetch
 
     ./home/apps/codex-desktop.nix
-    ./home/apps/orca
+    ./home/apps/opencode/rune.nix
     ./home/apps/environment.nix
     ./home/apps/firefox
     ./home/apps/zed

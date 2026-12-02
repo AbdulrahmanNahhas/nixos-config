@@ -165,7 +165,10 @@ in
             # AI coding agents
             (private ".codex")
             (private ".config/Codex")
-            (private ".config/orca")
+            (private ".config/opencode")
+            (private ".local/share/opencode")
+            (private ".local/state/opencode")
+            (private ".local/share/rune-opencode")
 
             # Editors and IDEs
             ".config/zed"
