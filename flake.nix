@@ -101,18 +101,29 @@
         ];
       };
 
-      checks.${system}.gitleaks =
-        pkgs.runCommand "gitleaks-check"
-          {
-            nativeBuildInputs = [ pkgs.gitleaks ];
-          }
-          ''
-            gitleaks dir \
-              --no-banner \
-              --redact \
-              ${self}
+      packages.${system}.amber-memory = pkgs.callPackage ./ai/memory/package.nix { };
 
-            touch $out
-          '';
+      checks.${system} = {
+        amber-atelier = import ./ai/tests/check.nix {
+          inherit pkgs;
+          src = self;
+          settings =
+            self.nixosConfigurations.shadow.config.home-manager.users.${host.username}.programs.opencode.settings;
+        };
+
+        gitleaks =
+          pkgs.runCommand "gitleaks-check"
+            {
+              nativeBuildInputs = [ pkgs.gitleaks ];
+            }
+            ''
+              gitleaks dir \
+                --no-banner \
+                --redact \
+                ${self}
+
+              touch $out
+            '';
+      };
     };
 }

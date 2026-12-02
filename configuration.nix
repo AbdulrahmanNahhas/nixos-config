@@ -60,6 +60,9 @@
     useUserPackages = true;
     backupFileExtension = "backup";
     extraSpecialArgs = { inherit inputs username; };
-    users.${username} = import ./home.nix;
+    users.${username} = {
+      imports = [ ./home.nix ];
+      amberAtelier.memory.database = "/saved/ai-memory/memory.sqlite3";
+    };
   };
 }

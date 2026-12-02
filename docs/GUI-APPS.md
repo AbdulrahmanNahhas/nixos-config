@@ -21,7 +21,7 @@ describe the checkout. Live acceptance is recorded only when verified.
 | [COSMIC Edit](https://github.com/pop-os/cosmic-edit)             | Text editor      | Rust · libcosmic/Iced                            | [Nix packages](../home/packages.nix) · text/Markdown default               |
 | [Ghostty](https://ghostty.org/)                                  | Terminal         | Zig core · GTK4 Linux integration · GPU renderer | [Home Manager](../home/terminal/ghostty/default.nix) · terminal default    |
 | [Codex Desktop](https://github.com/ilysenko/codex-desktop-linux) | AI coding client | Electron                                         | [Home Manager](../home/apps/codex-desktop.nix) · community Linux packaging |
-| [OpenCode Rune](https://github.com/anomalyco/opencode-rune)       | AI coding client | Native Rune desktop                              | [Home Manager](../home/apps/opencode/rune.nix) · local AppImage |
+| [OpenCode Rune](https://github.com/anomalyco/opencode-rune)       | AI coding client | Native Rune desktop                              | [Home Manager](../home/apps/opencode/rune.nix) · local AppImage; Atelier picker and memory await live acceptance |
 
 ## Files and system utilities
 

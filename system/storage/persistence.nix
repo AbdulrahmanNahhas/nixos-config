@@ -169,6 +169,7 @@ in
             (private ".local/share/opencode")
             (private ".local/state/opencode")
             (private ".local/share/rune-opencode")
+            (private ".local/share/amber-atelier")
 
             # Editors and IDEs
             ".config/zed"
@@ -252,6 +253,12 @@ in
   };
 
   systemd.tmpfiles.settings.preservation = {
+    "/saved/ai-memory".d = {
+      user = username;
+      group = "users";
+      mode = "0700";
+    };
+
     # Private systemd service state
     "/saved/var/lib/private".d = {
       user = "root";

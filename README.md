@@ -20,6 +20,7 @@ Ash's declarative NixOS and Home Manager configuration for a Razer Blade 14
 | [home/packages.nix](home/packages.nix)            | User packages without dedicated configuration                                                    |
 | [secrets/](secrets/)                              | SOPS ciphertext                                                                                  |
 | [AGENTS.md](AGENTS.md)                            | Repository working rules                                                                         |
+| [ai/](ai/)                                        | The Amber Atelier: instructions, skills, local knowledge, and agent integration                  |
 
 Start with the two root entry files. Related settings live together; scripts,
 styles and icons stay beside their feature. Disabled imports are drafts, not
