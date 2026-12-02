@@ -68,6 +68,7 @@
     wl-clipboard
 
     # Desktop apps without dedicated configuration
+    anomaly-hex # Local dictation; start manually for the trial.
     obsidian
     mullvad-browser
   ];

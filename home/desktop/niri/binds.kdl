@@ -13,9 +13,20 @@ binds {
         spawn "noctalia" "msg" "panel-toggle" "launcher" "/menu"
     }
 
-    // Copilot key sends Super+Shift+F23.
-    Mod+Shift+F23 repeat=false hotkey-overlay-title="Commands" {
-        spawn "noctalia" "msg" "panel-toggle" "launcher" "/menu"
+    // Copilot can appear as F23 or an assistant keysym depending on the keymap.
+    Super+Shift+F23 repeat=false hotkey-overlay-title="Toggle Hex Dictation (Copilot)" {
+        spawn "hex" "dictation" "toggle"
+    }
+
+    Super+F23 repeat=false hotkey-overlay-title=null { spawn "hex" "dictation" "toggle"; }
+    F23 repeat=false hotkey-overlay-title=null { spawn "hex" "dictation" "toggle"; }
+    Super+Shift+XF86Assistant repeat=false hotkey-overlay-title=null { spawn "hex" "dictation" "toggle"; }
+    Super+XF86Assistant repeat=false hotkey-overlay-title=null { spawn "hex" "dictation" "toggle"; }
+    XF86Assistant repeat=false hotkey-overlay-title=null { spawn "hex" "dictation" "toggle"; }
+    Super+Shift+XF86TouchpadOff repeat=false hotkey-overlay-title=null { spawn "hex" "dictation" "toggle"; }
+
+    Mod+Ctrl+D repeat=false hotkey-overlay-title="Toggle Hex Dictation" {
+        spawn "hex" "dictation" "toggle"
     }
 
     Mod+T repeat=false hotkey-overlay-title="Terminal" {
