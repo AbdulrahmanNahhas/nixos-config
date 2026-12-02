@@ -12,13 +12,14 @@ SKILLS = ROOT / "ai/skills"
 OPENCODE = ROOT / "home/apps/opencode"
 AGENTS = {
     "ruby": "#E65E79", "onyx": "#83848F", "quartz": "#A3C9D8",
-    "obsidian": "#7971A3", "opal": "#CE95D6", "celestine": "#87B8ED",
+    "obsidian": "#7971A3", "opal": "#CE95D6", "pearl": "#87B8ED",
 }
 COMMANDS = {
     "commit", "remember", "recall", "learn", "update", "review", "validate",
     "skill-review", "memory-review", "forget", "handoff", "improve",
     "quick", "plan", "build", "research", "architect", "team",
 }
+MEMORY_WRITES = {"amber_create", "amber_update", "amber_archive", "amber_library_write"}
 LINK = re.compile(r"(?<!!)\[[^\]\n]+\]\(([^\s()]+)\)")
 
 
@@ -75,6 +76,10 @@ def check_agent(path):
             if rule["action"] == "subagent" and rule["effect"] == "allow"
         }
         require(destinations == set(AGENTS) - {"ruby"}, "unexpected delegation graph")
+    if path.stem in {"opal", "obsidian", "quartz"}:
+        denied = {rule["action"] for rule in config["permissions"]
+                  if rule["resource"] == "*" and rule["effect"] == "deny"}
+        require(MEMORY_WRITES <= denied, "read-only sibling must deny every Amber write")
 
 
 def check_command(path):
@@ -83,6 +88,8 @@ def check_command(path):
     if path.stem == "plan":
         require(config.get("agent") == "plan" and config.get("subagent") is False,
                 "planning must use the read-only profile in the current session")
+    elif path.stem in {"recall", "remember"}:
+        require(set(config) == {"description"}, "memory command must inherit the current agent and model")
     else:
         require(config.get("agent", "ruby") in AGENTS, "unknown command agent")
     require(set(config) <= {"description", "agent", "model", "subagent"}, "unexpected command field")

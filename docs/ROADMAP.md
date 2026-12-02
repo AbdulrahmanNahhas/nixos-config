@@ -97,7 +97,7 @@ own checklist item when needed.
 
 - [x] Make host and user modules explicit, organize documentation under `docs/`, and move SOPS ciphertext to `secrets/`.
 - [x] Add repository-local agent skills and require review of each agent-created commit. [Repository guidelines](../AGENTS.md)
-- [ ] **The Amber Atelier** — six OpenCode profiles, portable skills and Amber Memory are configured. Accept Rune's agent picker, approval prompts, shared memory and persistence on Shadow before marking adoption complete. [Architecture and acceptance](../ai/docs/architecture.md)
+- [ ] **The Amber Atelier** — six OpenCode profiles, portable skills, Amber records, a shared personal library and an offline Bubblewrap runner are configured. Accept Rune's picker, prompt-free reads and offline checks, approval-gated writes, and persistence on Shadow before marking adoption complete. [Architecture and acceptance](../ai/docs/architecture.md)
 
 ## Parked
 

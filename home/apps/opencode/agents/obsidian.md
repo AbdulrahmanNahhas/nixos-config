@@ -12,6 +12,7 @@ permissions:
   - {action: amber_create, resource: "*", effect: deny}
   - {action: amber_update, resource: "*", effect: deny}
   - {action: amber_archive, resource: "*", effect: deny}
+  - {action: amber_library_write, resource: "*", effect: deny}
   - {action: skill, resource: "*", effect: deny}
   - {action: skill, resource: code-review, effect: allow}
   - {action: skill, resource: skill-engineering, effect: allow}

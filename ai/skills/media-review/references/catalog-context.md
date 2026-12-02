@@ -2,11 +2,11 @@
 
 ## Authority and discovery
 
-Nahhasio's PostgreSQL database on the homelab is canonical. The owner's Agents repository retains copies for offline reference; these are intentionally useful even when the server is unavailable. Reading the copies does not authorize a refresh or live access.
+Nahhasio's PostgreSQL database on the homelab is canonical. Offline copies are useful even when the server is unavailable. Reading the copies does not authorize a refresh or live access.
 
-When a workspace or the user provides `data/media/snapshots.yaml`, use it to locate the relevant copy and its source/profile contract. Do not assume the skill's install directory contains private data, search unrelated home directories, or depend on a particular agent's memory database. If copies aren't available, say so only when it affects the answer, then use supplied context and appropriate research.
+When the shared personal library tools are available on Shadow, use the relative paths `media/snapshots.yaml` for the offline copy contract and `games/games.yaml` for personal game status. Otherwise use a manifest supplied by the workspace or user (for example `data/media/snapshots.yaml`). Do not assume the skill's install directory contains private data or search unrelated directories. If copies aren't available, say so only when it affects the answer.
 
-In that repository, `python3 scripts/catalogs/media.py query --title "Frieren"` returns matching records as JSON. `--status not_watched` selects entries recorded as not watched; `--limit 5` bounds output. Commands require the project's declared Python environment. A host may instead read the relevant YAML/Markdown directly. Never require a terminal when the host lacks one.
+Read only the relevant YAML/Markdown or use a catalog query command if that workspace provides one. Never require a terminal when the host lacks one.
 
 ## Field meanings
 

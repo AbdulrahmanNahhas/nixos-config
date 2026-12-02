@@ -1,6 +1,6 @@
 ---
 description: Review durable knowledge for quality and retention
-agent: celestine
+agent: pearl
 subagent: false
 ---
 

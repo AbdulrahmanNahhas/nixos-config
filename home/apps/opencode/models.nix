@@ -8,5 +8,5 @@ in
   quartz = "${balanced}#high";
   obsidian = "${balanced}#high";
   opal = "${expressive}#low";
-  celestine = "${expressive}#medium";
+  pearl = "${expressive}#medium";
 }

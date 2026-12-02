@@ -12,6 +12,7 @@ The Atelier is a set of portable operating instructions and skills, six OpenCode
 | [OpenCode adapter](../home/apps/opencode/)         | Agent selection, permission rules, slash commands, MCP registration and Rune launcher     |
 | [Amber Memory](memory/)                            | SQLite schema, CLI, stdio MCP server, operations and retention                            |
 | [Architecture and decisions](docs/architecture.md) | Rationale, interoperability, verification and roadmap                                     |
+| [Visual guide](amber-atelier.html)                 | Standalone English/Arabic introduction to the six siblings and knowledge sources           |
 
 ## Everyday use
 
@@ -24,16 +25,20 @@ Ruby is the default in new OpenCode sessions. The picker offers the six siblings
 | Quartz — Scholar    | Investigate claims, scientific evidence and technology alternatives.                                | GPT-6.2 Sol · high     | `deep-research`, `linux-research`                                                   |
 | Obsidian — Guardian | Independently review correctness, security and verification.                                        | GPT-6.2 Sol · high     | `code-review`, `skill-engineering`                                                  |
 | Opal — Dreamer      | Media, creativity, spoiler-aware recommendations and relaxed conversation.                          | GPT-6.1 Terra · low    | `media-review`                                                                      |
-| Celestine — Sage    | Education, languages, philosophy and approved personal knowledge.                                   | GPT-6.1 Terra · medium | `memory-management`, `deep-research`                                                |
+| Pearl — Sage    | Memory stewardship first: notices durable updates, recalls context, and maintains approved records. Also helps with learning and languages. | GPT-6.1 Terra · medium | `memory-management`, `deep-research` |
 
 The [persona files](../home/apps/opencode/agents/) define identity and role. [Skills](skills/), commands, permissions and memory define capabilities. [models.nix](../home/apps/opencode/models.nix) defines the siblings' replaceable model preferences. Command-specific model overrides live in their Markdown frontmatter.
 
-To turn a document into memory, select **Celestine** in Rune, attach the file (or provide its path), and ask her to identify what she can read and propose specific records with their sources. Approve only the records you want saved, then check them with `/recall`. Celestine can open files by path but has no file editing, directory search, or shell access. Global protected-path rules and access prompts for files outside the workspace still apply. Opal can look up existing Amber records but cannot write them.
+All six siblings can look up relevant Amber records and read supported files in the personal library without a tool prompt. On Shadow, the library root is `/saved/ai-memory`. Ruby, Onyx and Pearl can write to both through the approval-gated tools; Opal, Quartz, Obsidian and Plan stay read-only for memory and library data. Talk to **Pearl** normally: she should notice useful preferences, decisions, or corrections and propose a precise change at the right source. If you already told her exactly what to save, she needn't ask you in chat again; the write tool still asks. She doesn't monitor other conversations.
+
+To turn a document into memory, attach it or give Pearl its path and ask her to identify durable records with sources. The attachment itself isn't permission to save. Pearl has no general editing, directory search, or shell access outside the dedicated library tools; protected-path rules and outside-workspace prompts still apply.
+
+The draft configuration gives all six siblings a prompt-free Bubblewrap runner for small offline checks on explicit text inputs, not paths into the live checkout. Use it for formatting, diffs, parsing and small synthetic tests. It is not designed to run untrusted programs; see the [resource limits](docs/architecture.md#client-and-privacy-boundary). The ordinary host shell still asks where permitted.
 
 | Intelligence tier | Starting model                                   | Workflow                                                 |
 | ----------------- | ------------------------------------------------ | -------------------------------------------------------- |
-| Fast              | GPT-6 Luna · low; DeepSeek V4.1 Flash Free · low | `/quick`, `/remember`, `/recall`; DeepSeek for `/commit` |
-| Expressive        | GPT-6.1 Terra                                    | Opal and Celestine                                       |
+| Fast              | GPT-6 Luna · low; DeepSeek V4.1 Flash Free · low | `/quick`; DeepSeek for `/commit` |
+| Expressive        | GPT-6.1 Terra                                    | Opal and Pearl                                       |
 | Balanced          | GPT-6.2 Sol                                      | Ruby, Onyx, Quartz, Obsidian, and `/improve`             |
 | Advanced          | GPT-6.2 Astra · high                             | Opt in with `/architect`                                 |
 
@@ -55,30 +60,25 @@ These are starting preferences, not benchmarks. An alternate model family for Ob
 | `/commit`        | Ask Ruby to propose the exact commit and wait for approval before making it.  |
 | `/handoff`       | Prepare a compact context transfer for review.                                |
 | `/learn`         | Research a subject and propose durable knowledge.                             |
-| `/remember`      | Ask Celestine to prepare and save specifically approved knowledge.            |
-| `/recall`        | Ask Celestine to retrieve relevant records read-only.                         |
+| `/remember`      | In the current session, route the update to an Amber record, a shared library file, or the owning app or repository. |
+| `/recall`        | Look up relevant Amber records without changing the current agent or model.    |
 | `/memory-review` | Find outdated, duplicate, contradictory or unsupported records.               |
 | `/forget`        | Resolve a record and prepare the operator-only hard-deletion command.         |
 | `/skill-review`  | Ask Obsidian to review a skill or capability without editing it.              |
 | `/improve`       | Ask Ruby for a bounded, evidence-backed Atelier improvement proposal.         |
 
-For complex work, Ruby can gather Quartz's research and relevant prior decisions from Celestine, hand off agreed implementation to Onyx, and ask Obsidian for an independent review before delivering the result. Simple requests can stay with one sibling. `/team` authorizes coordination within your request, not broader edits, commits, or durable writes.
+For complex work, Ruby can gather Quartz's research and relevant prior decisions from Pearl, hand off agreed implementation to Onyx, and ask Obsidian for an independent review before delivering the result. Simple requests can stay with one sibling. `/team` authorizes coordination within your request, not broader edits, commits, or durable writes.
 
 ## Shadow installation and checks
 
-The new declarative files must be visible to Git-backed flakes. Review them first. If the additions are still untracked, mark the new source files for inclusion and stage the reviewed directory-to-symlink replacement separately:
+Git-backed flakes omit untracked files. If a reviewed new file is needed by evaluation, mark just that file with `git add -N -- <path>`; do not stage directories wholesale. The visual guide isn't needed for evaluation.
 
 ```sh
 cd /saved/nixos-config
-git add -N -- ai home/apps/ai/memory.nix home/apps/opencode
-git add -- .agents/skills
-git diff --cached --stat
-nix flake check --no-build --no-write-lock-file
+nix flake check --no-build --no-update-lock-file --no-write-lock-file --option allow-import-from-derivation false
 nix build --no-link .#amber-memory
 nix build --no-link .#checks.x86_64-linux.amber-atelier
 ```
-
-`git add -N` records intent without staging the new file contents. The second `git add` stages the old skill paths' removals and the replacement symlink. Neither command commits. Do not stage unrelated changes or runtime databases.
 
 Use the [normal Shadow activation workflow](../README.md#change-and-validate). Home Manager is integrated into the NixOS configuration:
 

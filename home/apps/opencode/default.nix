@@ -7,6 +7,20 @@ let
   deny = action: resource: rule action resource "deny";
   ask = action: resource: rule action resource "ask";
   allow = action: resource: rule action resource "allow";
+  protectedPaths = [
+    "secrets/*"
+    "*/secrets/*"
+    "*.env"
+    "*.env.*"
+    "~/.ssh/*"
+    "~/.gnupg/*"
+    "~/.config/sops/age/*"
+    "~/.local/share/keyrings/*"
+    "~/.codex/auth.json"
+    "~/.local/share/opencode/*auth*"
+    "/run/secrets/*"
+    "${memory.database}*"
+  ];
 in
 {
   imports = [ ./rune.nix ];
@@ -38,6 +52,7 @@ in
             (deny "amber_create" "*")
             (deny "amber_update" "*")
             (deny "amber_archive" "*")
+            (deny "amber_library_write" "*")
             (deny "generate_image" "*")
             (deny "generate_video" "*")
             (deny "skill" "*")
@@ -56,8 +71,13 @@ in
           (lib.getExe' memory.package "amber-memory-mcp")
           "--database"
           memory.database
+          "--enable-sandbox"
         ]
-        ++ lib.optional memory.allowAgentWrites "--allow-writes";
+        ++ lib.optional memory.allowAgentWrites "--allow-writes"
+        ++ lib.optionals (memory.libraryRoot != null) [
+          "--library-root"
+          memory.libraryRoot
+        ];
       };
 
       permissions = [
@@ -68,6 +88,14 @@ in
         (ask "generate_image" "*")
         (ask "generate_video" "*")
         (ask "amber_*" "*")
+        # Recall is routine; new or mutating Amber tools still require approval.
+        (allow "amber_search" "*")
+        (allow "amber_get" "*")
+        (allow "amber_list_records" "*")
+        (allow "amber_history" "*")
+        (allow "amber_library_list" "*")
+        (allow "amber_library_read" "*")
+        (allow "amber_sandbox_run" "*")
         (deny "subagent" "*")
         (deny "shell" "sudo*")
         (deny "shell" "doas*")
@@ -75,21 +103,11 @@ in
         (deny "shell" "git push*")
         (deny "shell" "git reset --hard*")
         (deny "shell" "git clean*")
-        (deny "read" "secrets/*")
-        (deny "read" "*/secrets/*")
-        (deny "edit" "secrets/*")
-        (deny "edit" "*/secrets/*")
-        (deny "read" "*.env")
-        (deny "read" "*.env.*")
-        (deny "read" "~/.ssh/*")
-        (deny "read" "~/.gnupg/*")
-        (deny "read" "~/.codex/auth.json")
-        (deny "read" "~/.local/share/opencode/*auth*")
-        (deny "read" "/run/secrets/*")
-        (deny "edit" "/run/secrets/*")
-        (deny "read" "${memory.database}*")
-        (deny "edit" "${memory.database}*")
-      ];
+      ]
+      ++ lib.concatMap (path: [
+        (deny "read" path)
+        (deny "edit" path)
+      ]) protectedPaths;
     };
 
     context = ../../../ai/AGENTS.md;

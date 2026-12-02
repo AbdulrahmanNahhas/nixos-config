@@ -1,6 +1,6 @@
 ---
 description: Find the exact records to remove from Amber Memory
-agent: celestine
+agent: pearl
 subagent: false
 ---
 

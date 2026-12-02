@@ -63,6 +63,7 @@
     users.${username} = {
       imports = [ ./home.nix ];
       amberAtelier.memory.database = "/saved/ai-memory/memory.sqlite3";
+      amberAtelier.memory.libraryRoot = "/saved/ai-memory";
     };
   };
 }
