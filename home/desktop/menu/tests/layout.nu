@@ -143,7 +143,7 @@ def check-layouts [temporary: path] {
                 assert equal $config.bar.default.end [weather recorder tray privacy volume network battery control-center notifications clock session]
                 assert equal $config.bar.default.thickness 44
                 assert equal ($config | get -o bar.default.capsule_group) null
-                assert equal $config.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty codex-desktop whatsapp-web org.signal.Signal]
+                assert equal $config.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty whatsapp-web org.signal.Signal]
                 assert equal $config.widget.clock.format "{:%H:%M}\n{:%d/%m}"
                 assert equal $config.widget.clock.actions.left 'panel-toggle control-center calendar'
                 assert equal $config.widget.weather.actions.left 'panel-toggle control-center weather'
@@ -220,7 +220,7 @@ def check-native-pins [temporary: path] {
         let updated = (open --raw ($state | path join noctalia settings.toml) | from toml)
         assert equal $updated.bar.default.background_opacity 0.85
         if $name == 'traditional' {
-            assert equal $updated.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty codex-desktop $native org.signal.Signal]
+            assert equal $updated.widget.taskbar.pinned [firefox dev.noctalia.luciole dev.zed.Zed com.mitchellh.ghostty $native org.signal.Signal]
         } else {
             assert equal $updated.widget.taskbar.pinned $updated.dock.pinned
         }
