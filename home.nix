@@ -22,7 +22,6 @@
     ./home/terminal/yazi
     ./home/terminal/fastfetch
 
-    ./home/apps/codex-desktop.nix
     ./home/apps/opencode
     ./home/apps/environment.nix
     ./home/apps/firefox

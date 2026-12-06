@@ -32,12 +32,6 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Community wrapper for the signed Linux .deb; review wrapper changes on updates.
-    codex-desktop-linux = {
-      url = "github:ilysenko/codex-desktop-linux";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     # Keep upstream's dependency pins to match its prebuilt binary cache.
     sonora.url = "github:sonorahq/sonora/stable";
 
