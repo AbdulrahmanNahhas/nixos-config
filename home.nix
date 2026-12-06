@@ -30,7 +30,7 @@
     ./home/apps/delta.nix
     ./home/apps/sonora.nix
     ./home/apps/luciole.nix
-    ./home/apps/ai
+    ./home/apps/ai.nix
 
     ./home/apps/gaming.nix
     ./home/packages.nix

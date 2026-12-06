@@ -1,8 +1,9 @@
 ---
-description: Prepare and, after approval, create an atomic Git commit
-agent: ruby
-model: opencode/deepseek-v4.1-flash-free#low
-subagent: false
+description: Propose reviewable Git commits
+agent: onyx
 ---
 
-Use git-workflow for $ARGUMENTS. Review staged, unstaged and untracked changes, repository policy and recent conventions. Check unintended files and sensitive material, and propose the exact files, diff, message and checks for one commit. Stop for explicit approval of that proposal. After approval, recheck the diff and stage and commit only the reviewed changes; report the hash and final status. Preserve unrelated staging. Do not modify source or push. Use this free cloud route only with code and context approved for that provider.
+Use git-workflow. Optional scope or intent: $ARGUMENTS
+If omitted, inspect staged, unstaged and relevant untracked work separately; do not assume all changes belong together.
+Propose coherent commit groups with exact files or hunks, messages, verification and anything excluded.
+If no eligible changes exist, say so. Stop at the proposal: do not stage, commit, push or edit.

@@ -1,7 +1,9 @@
 ---
-description: Have Quartz investigate evidence and compare options
+description: Investigate a technical question
 agent: quartz
-subagent: false
 ---
 
-Investigate $ARGUMENTS using deep-research and relevant domain skills. Give Ash the decisive sources, conflicting evidence, uncertainty and practical implications. This is research: do not edit, install or turn the result into an implementation commitment.
+Use deep-research. Optional question or constraints: $ARGUMENTS
+If omitted, investigate the unresolved technical question in this conversation or ask for one.
+Answer with decisive, version-matched sources, practical implications and unresolved uncertainty.
+Do not choose a design or change the project.

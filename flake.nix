@@ -95,16 +95,7 @@
         ];
       };
 
-      packages.${system}.amber-memory = pkgs.callPackage ./ai/memory/package.nix { };
-
       checks.${system} = {
-        amber-atelier = import ./ai/tests/check.nix {
-          inherit pkgs;
-          src = self;
-          settings =
-            self.nixosConfigurations.shadow.config.home-manager.users.${host.username}.programs.opencode.settings;
-        };
-
         gitleaks =
           pkgs.runCommand "gitleaks-check"
             {

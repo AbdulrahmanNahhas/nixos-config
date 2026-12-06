@@ -91,13 +91,13 @@ own checklist item when needed.
 - [x] **Atuin, fzf and zoxide** — local history, fuzzy selection and directory jumping. [Shell integrations](../home/terminal/tools.nix)
 - [x] **Helix, Yazi and Fastfetch** — terminal editing, file navigation and a compact system summary with persistent storage usage. [Helix](../home/apps/helix.nix) · [Yazi](../home/terminal/yazi/default.nix) · [Fastfetch](../home/terminal/fastfetch/config.jsonc)
 - [x] **CLI utilities** — eza, bat, fd, ripgrep, chafa, dust, duf, procs, btop, xh, curl, ouch, zip/unzip, dig, nmap, ffmpeg, usbutils, pciutils and wl-clipboard. [User tools](../home/packages.nix) · [System tools](../system/base/packages.nix)
-- [x] **Codex CLI, ACP and Bubblewrap** — packaged coding agent, editor bridge and a non-setuid sandbox helper. [Agent wiring](../home/apps/ai/default.nix) · [User tools](../home/packages.nix)
+- [x] **Bubblewrap** — non-setuid sandbox helper for user tools. [User packages](../home/packages.nix)
 
 ### Repository milestones
 
 - [x] Make host and user modules explicit, organize documentation under `docs/`, and move SOPS ciphertext to `secrets/`.
 - [x] Add repository-local agent skills and require review of each agent-created commit. [Repository guidelines](../AGENTS.md)
-- [ ] **The Amber Atelier** — six OpenCode profiles, portable skills, Amber records, a shared personal library and an offline Bubblewrap runner are configured. Accept Rune's picker, prompt-free reads and offline checks, approval-gated writes, and persistence on Shadow before marking adoption complete. [Architecture and acceptance](../ai/docs/architecture.md)
+- [ ] **The Amber Atelier** — three OpenCode agents and five native custom command templates. Accept command routing and permission prompts in the TUI, Rune and mobile. Shadow deploys shared skills but does not package or register Amber Memory. [OpenCode configuration](../home/apps/opencode/default.nix)
 
 ## Parked
 
