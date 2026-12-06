@@ -1,6 +1,3 @@
-# Encrypted DNS using dnscrypt-proxy.
-# See https://wiki.nixos.org/wiki/Encrypted_DNS
-
 let
   hasIPv6Internet = true;
   stateDirectory = "dnscrypt-proxy";
@@ -32,12 +29,10 @@ in
         cache_file = "/var/lib/${stateDirectory}/public-resolvers.md";
       };
 
-      # IPv4 / IPv6
       ipv4_servers = true;
       ipv6_servers = hasIPv6Internet;
       block_ipv6 = !hasIPv6Internet;
 
-      # Protocols
       dnscrypt_servers = true;
       doh_servers = true;
       odoh_servers = false;
@@ -51,11 +46,10 @@ in
       block_unqualified = true;
       block_undelegated = true;
 
-      # Cache
       cache = true;
       cache_size = 4096;
 
-      # Avoid extending short-lived DNS records to 40 minutes.
+      # Keep the minimum TTL low so short-lived records expire promptly.
       cache_min_ttl = 60;
       cache_max_ttl = 86400;
 

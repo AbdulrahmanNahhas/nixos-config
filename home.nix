@@ -54,7 +54,7 @@
   xdg.configFile."git/config".source =
     config.lib.file.mkOutOfStoreSymlink "/saved/home/${username}/.gitconfig";
 
-  # Decrypted at activation by sops-nix; the link contains no secret material.
+  # Link to the runtime SOPS secret without copying it into the Nix store.
   home.file.".config/nix/nix.conf".source =
     config.lib.file.mkOutOfStoreSymlink "/run/secrets/nix-config";
 }

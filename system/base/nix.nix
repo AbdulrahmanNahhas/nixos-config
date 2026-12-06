@@ -36,7 +36,7 @@
   };
 
   systemd.oomd.enable = true;
-  # Leave memory for the desktop on this 16 GiB host.
+  # Reserve memory for the desktop by limiting the Nix daemon and its builders.
   systemd.slices.nix-build.sliceConfig = {
     MemoryHigh = "5G";
     MemoryMax = "6G";
@@ -63,7 +63,7 @@
     };
   };
 
-  # Defer store deduplication on battery; security updates stay scheduled.
+  # Run store deduplication only on AC power.
   systemd.services.nix-optimise = {
     unitConfig.ConditionACPower = true;
     serviceConfig = {
