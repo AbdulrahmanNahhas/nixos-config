@@ -2,7 +2,16 @@
 
 let
   appImage = "/saved/apps/OpenCode-Rune.AppImage";
-  runner = lib.getExe osConfig.programs.appimage.package;
+  runner = lib.getExe (
+    osConfig.programs.appimage.package.overrideAttrs (previous: {
+      # Rune rejects the unmapped owner of /home in the AppImage user namespace.
+      # Alias the same preserved cache without changing its backing storage.
+      extraBwrapArgs = (previous.extraBwrapArgs or [ ]) ++ [
+        ''--bind "''${XDG_CACHE_HOME:-$HOME/.cache}" /rune-cache''
+        "--setenv XDG_CACHE_HOME /rune-cache"
+      ];
+    })
+  );
 in
 {
   xdg.dataFile."icons/hicolor/512x512/apps/opencode-rune.png".source = ./opencode-rune.png;
@@ -23,7 +32,7 @@ in
 
     settings = {
       StartupWMClass = "opencode-rune";
-      TryExec = appImage;
+      TryExec = runner;
     };
   };
 }
