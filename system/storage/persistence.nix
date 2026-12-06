@@ -121,8 +121,11 @@ in
           mode = "0755";
         }
 
-        # Applications and services
+        # Flatpak installations, runtimes and remotes
         "/var/lib/flatpak"
+
+        # Parked BookOrbit: app data and PostgreSQL cluster. Keep until a verified
+        # encrypted restore; test the database with a compatible PostgreSQL version.
         "/var/lib/bookorbit"
 
         # System logs
@@ -166,13 +169,17 @@ in
             ".local/share/Steam"
             ".steam"
 
-            # AI coding agents
+            # Retired Codex CLI and desktop profiles can contain credentials.
+            # Keep both until an encrypted backup has been restored independently.
             (private ".codex")
             (private ".config/Codex")
+
+            # OpenCode and Rune profiles
             (private ".config/opencode")
             (private ".local/share/opencode")
             (private ".local/state/opencode")
             (private ".local/share/rune-opencode")
+            # Retain data from the old Amber default path for recovery.
             (private ".local/share/amber-atelier")
 
             # Editors and IDEs
@@ -209,7 +216,7 @@ in
             (private ".config/mozilla")
             ".local/share/applications"
 
-            # Desktop environment
+            # COSMIC application state, Luciole and Noctalia
             ".config/cosmic"
             ".local/state/cosmic"
             ".config/luciole"
@@ -226,7 +233,7 @@ in
             ".local/state/wireplumber"
             ".local/state/pipewire"
 
-            # Calendar and contacts
+            # Evolution profiles, local mail and calendars (not declared here)
             ".config/evolution"
             ".local/share/evolution"
 
@@ -235,14 +242,14 @@ in
             (private ".config/sonora")
             (private ".local/share/sonora")
 
-            # Productivity and education
+            # Obsidian configuration and Anki profiles (Anki is not declared here)
             ".config/obsidian"
             ".local/share/Anki2"
 
             # Virtualization
             (private ".config/vm-curator")
 
-            # Peripheral management
+            # OpenRazer (driver disabled) and Polychromatic user state
             ".config/openrazer"
             ".local/share/openrazer"
             ".config/polychromatic"
@@ -262,6 +269,7 @@ in
   ];
 
   systemd.tmpfiles.settings.preservation = {
+    # Retain the former Amber database and personal library for recovery.
     "/saved/ai-memory".d = {
       user = username;
       group = "users";

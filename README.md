@@ -79,7 +79,9 @@ survival across reboot. Flatpak profile selection comes from the
 persistent location. A per-user Flatpak installation can take precedence over a
 managed system copy; verify the intended installation before retiring a test copy.
 
-See [GUI applications](docs/GUI-APPS.md) for app-specific migrations.
+See [GUI applications](docs/GUI-APPS.md) for app-specific migrations. Keep
+retired Codex and parked BookOrbit state until an encrypted backup has been
+restored and checked independently; see [persistence ownership](system/storage/persistence.nix).
 
 Commit encrypted secrets only. The deployment age identity belongs at
 `/saved/var/lib/sops-nix/key.txt`; provision it independently before deploying
