@@ -42,7 +42,7 @@
     ./system/desktop/fonts.nix
     ./system/desktop/integration.nix
     ./system/desktop/appimage.nix
-    ./gaming/system.nix
+    ./system/desktop/gaming.nix
     ./system/desktop/flatpak
     ./system/desktop/flatpak/theming.nix
 

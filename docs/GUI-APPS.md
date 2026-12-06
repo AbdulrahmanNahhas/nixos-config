@@ -106,9 +106,9 @@ project files in persistent storage.
 
 | Application                                               | Role          | Technology                                    | Configuration and status                                 |
 | --------------------------------------------------------- | ------------- | --------------------------------------------- | -------------------------------------------------------- |
-| [Steam](https://store.steampowered.com/about/)            | Game launcher | Proprietary client with CEF web UI components | [NixOS](../gaming/system.nix) · expected XWayland client |
-| [Heroic Games Launcher](https://heroicgameslauncher.com/) | Game launcher | Electron                                      | [Flatpak](../gaming/flatpak-apps.nix)                    |
+| [Steam](https://store.steampowered.com/about/)            | Game launcher | Proprietary client with CEF web UI components | [NixOS](../system/desktop/gaming.nix) · expected XWayland client |
+| [Heroic Games Launcher](https://heroicgameslauncher.com/) | Game launcher | Electron                                      | [Flatpak](../system/desktop/flatpak/apps.nix)                    |
 
-The [gaming launch shortcuts](../gaming/home.nix) cover Hogwarts Legacy,
+The [gaming launch shortcuts](../home/apps/gaming.nix) cover Hogwarts Legacy,
 FF7 Remake Intergrade and Clair Obscur: Expedition 33. These are declared
 shortcuts. Game installations are managed by the launchers.

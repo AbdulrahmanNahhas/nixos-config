@@ -1,4 +1,9 @@
-{ config, username, ... }:
+{
+  config,
+  pkgs,
+  username,
+  ...
+}:
 let
   cursor = config.home-manager.users.${username}.home.pointerCursor;
 in
@@ -25,5 +30,10 @@ in
 
   security.pam.services.greetd.enableGnomeKeyring = true;
 
-  programs.niri.enable = true;
+  programs = {
+    niri.enable = true;
+    xwayland.enable = true;
+  };
+
+  environment.systemPackages = [ pkgs.xwayland-satellite ];
 }

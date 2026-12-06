@@ -33,7 +33,7 @@
     ./home/apps/luciole.nix
     ./home/apps/ai
 
-    ./gaming/home.nix
+    ./home/apps/gaming.nix
     ./home/packages.nix
     ./home/secrets.nix
   ];

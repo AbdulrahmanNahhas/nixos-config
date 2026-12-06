@@ -162,6 +162,10 @@ in
             (private ".config/gh")
             (private ".local/share/keyrings")
 
+            # Steam libraries and client state
+            ".local/share/Steam"
+            ".steam"
+
             # AI coding agents
             (private ".codex")
             (private ".config/Codex")
@@ -251,6 +255,10 @@ in
       };
     };
   };
+
+  systemd.tmpfiles.rules = [
+    "d /saved/games 0755 ${username} users -"
+  ];
 
   systemd.tmpfiles.settings.preservation = {
     "/saved/ai-memory".d = {

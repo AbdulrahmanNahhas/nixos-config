@@ -14,7 +14,6 @@ Apply Ash's global agent instructions. This file defines repository-specific arc
   - `home.nix`: user configuration composition.
   - `system/`: system, hardware, networking, security, storage and services.
   - `home/`: applications, desktop, terminal and user settings.
-  - `gaming/`: existing cross-layer gaming configuration.
   - `secrets/`: encrypted secret sources.
   - `docs/`: maintained project knowledge.
 - Keep imports explicit. Group multi-file features through their owning `default.nix` where appropriate.

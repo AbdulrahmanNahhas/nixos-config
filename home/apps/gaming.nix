@@ -1,8 +1,6 @@
 { pkgs, ... }:
 {
-  home.packages = with pkgs; [
-    vulkan-tools
-  ];
+  home.packages = [ pkgs.vulkan-tools ];
   # Enable the HUD per game instead of injecting it session-wide.
   programs.mangohud.enable = true;
 
@@ -43,5 +41,4 @@
       settings.Keywords = "Games;Gaming;Steam;Heroic;Epic;RPG;Fantasy;";
     };
   };
-
 }

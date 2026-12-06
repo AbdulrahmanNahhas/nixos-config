@@ -5,8 +5,7 @@ let
     gpu = false;
   };
 in
-(import ../../../gaming/flatpak-apps.nix)
-// (import ./craft.nix)
+(import ./craft.nix)
 // {
   "app.drey.EarTag".overrides.Context = {
     filesystems = [
@@ -20,6 +19,30 @@ in
   "com.github.johnfactotum.Foliate".overrides.Context.filesystems = [
     "xdg-run/speech-dispatcher:ro"
   ];
+
+  "com.heroicgameslauncher.hgl".overrides = {
+    Context = {
+      # Games may still need X11, shared IPC and controller devices.
+      sockets = [
+        "wayland"
+        "x11"
+        "pulseaudio"
+      ];
+      shared = [
+        "ipc"
+        "network"
+      ];
+      devices = [ "input" ];
+      filesystems = [
+        "/run/udev:ro"
+        "/saved/games/heroic"
+        "~/.steam"
+        "xdg-data/Steam"
+        "xdg-config/MangoHud:ro"
+      ];
+    };
+    "Session Bus Policy"."com.feralinteractive.GameMode" = "talk";
+  };
 
   "com.nuvio.media.desktop" = {
     origin = "flatpark";
@@ -67,6 +90,14 @@ in
       shared = [ "network" ];
       filesystems = [ "xdg-videos/nahhasio:create" ];
     };
+  };
+
+  "org.freedesktop.Platform.VulkanLayer.MangoHud" = {
+    origin = "flathub";
+    # Match Heroic's runtime; review when its runtime branch changes.
+    ref = "org.freedesktop.Platform.VulkanLayer.MangoHud//26.08";
+    persist = false;
+    gpu = false;
   };
 
   "org.gnome.Fractal" = { };

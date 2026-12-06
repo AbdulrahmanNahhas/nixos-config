@@ -74,7 +74,7 @@ own checklist item when needed.
 
 ### Desktop, packaging and gaming
 
-- [x] **Wayland, Niri, Umbriel and XWayland** — Niri is the configured default session. Umbriel is available and XWayland Satellite supports X11 clients. [Sessions](../system/desktop/session.nix) · [Umbriel](../system/desktop/umbriel.nix) · [XWayland](../gaming/system.nix)
+- [x] **Wayland, Niri, Umbriel and XWayland** — Niri is the configured default session. Umbriel is available and XWayland Satellite supports X11 clients. [Sessions](../system/desktop/session.nix) · [Umbriel](../system/desktop/umbriel.nix) · [XWayland](../system/desktop/session.nix)
 - [x] **Noctalia, Noctalia Greeter and greetd** — session login, a compact launcher, wallpaper-derived themes and two desktop presets. Main uses a top bar with RAM usage and a dock. Traditional puts the launcher and apps at the left of the bottom taskbar and keeps the wallpaper clear. Both bars expose screen recording. Use `Super+Ctrl+B` to toggle layouts or `Super+Ctrl+1/2` to pick one. [Greeter](../system/desktop/session.nix) · [Shell](../home/desktop/noctalia/config.toml) · [Layouts](../home/desktop/noctalia/layouts.toml)
 - [x] **Shadow Actions** — the native Noctalia plugin adds icon-bearing actions to app search and overview. Use `Super+D` or the launcher button's right-click to browse categories. Umbriel also binds Copilot to Shadow Actions; Niri uses it for the Hex trial. Type `/actions` to search just the actions. `Super+Space` opens pinned apps and normal search. [Plugin](../home/desktop/menu/plugins/shadow-actions/plugin.toml) · [Catalog](../home/desktop/menu/plugins/shadow-actions/catalog.json)
 - [x] **Noctalia calculator and pickers** — native math, currencies, units, confirmation prompts and display rollback. The `desktop-menu` command also opens the native menu. [Desktop commands](../home/desktop/menu/commands/shadow.nu)
@@ -83,7 +83,7 @@ own checklist item when needed.
 - [x] **Fontconfig, adw-gtk3, Papirus and Bibata** — English and Arabic fonts, GTK theme, shared icon theme and cursor. [Fonts](../system/desktop/fonts.nix) · [Appearance](../home/desktop/gtk.nix)
 - [x] **Flatpak, nix-flatpak, Flathub and FlatPark** — declarative remotes, permissions, updates and the FlatPark origin migration. [Manager](../system/desktop/flatpak/default.nix) · [Policy](../system/desktop/flatpak/policy.nix)
 - [x] **AppImage** — system support for opening AppImages directly. [AppImage module](../system/desktop/appimage.nix)
-- [x] **Proton GE, GameMode, MangoHud and Vulkan** — 32-bit graphics compatibility, game performance profiles, per-game overlay and diagnostics. [System gaming](../gaming/system.nix) · [User gaming](../gaming/home.nix)
+- [x] **Proton GE, GameMode, MangoHud and Vulkan** — 32-bit graphics compatibility, game performance profiles, per-game overlay and diagnostics. [Steam and GameMode](../system/desktop/gaming.nix) · [MangoHud and Vulkan tools](../home/apps/gaming.nix)
 
 ### Terminal and development tools
 
