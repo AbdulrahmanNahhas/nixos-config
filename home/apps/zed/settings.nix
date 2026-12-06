@@ -1,11 +1,6 @@
 { lib, ... }:
 let
   extensions = import ./extensions.nix;
-  chatgptModel = {
-    provider = "openai-subscribed";
-    model = "gpt-6.1-sol";
-    effort = "medium";
-  };
 in
 {
   programs.zed-editor.userSettings = {
@@ -259,11 +254,6 @@ in
       dock = "left";
       threads_sidebar.position = "right";
       default_profile = "ask";
-      default_model = chatgptModel;
-      # Override previously selected API models retained in mutable settings.
-      inline_assistant_model = chatgptModel;
-      commit_message_model = chatgptModel;
-      thread_summary_model = chatgptModel;
       auto_compact = {
         enabled = true;
         threshold = "90%";
