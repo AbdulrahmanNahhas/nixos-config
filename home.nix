@@ -27,7 +27,7 @@
     ./home/apps/environment.nix
     ./home/apps/firefox
     ./home/apps/zed
-    ./home/apps/helix
+    ./home/apps/helix.nix
     ./home/apps/delta.nix
     ./home/apps/sonora.nix
     ./home/apps/luciole.nix
