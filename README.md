@@ -34,12 +34,15 @@ git status --short
 git diff
 nix fmt
 git diff --check
-nix flake check
+git diff --cached --check
+nix flake check --no-build --no-update-lock-file --no-write-lock-file \
+  --option allow-import-from-derivation false
 nh os build /saved/nixos-config
 ```
 
-New files must be visible to Git for flake evaluation; use `git add -N <path>`
-when preparing an uncommitted change. Builds do not activate a configuration.
+The flake check catches broken imports and referenced files that Git cannot
+see. Use `git add -N -- <path>` for reviewed new source files. Add `--offline`
+to the flake check to use cached inputs only. Builds do not activate a configuration.
 
 After reviewing the diff and successful build, temporarily activate when ready:
 

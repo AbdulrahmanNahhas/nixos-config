@@ -1,5 +1,5 @@
 {
-  description = "Shadow - NixOS on Razer Blade 14";
+  description = "Shadow — NixOS on Razer Blade 14";
 
   inputs = {
     nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
@@ -9,8 +9,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    nix-index-database = {
-      url = "github:nix-community/nix-index-database";
+    nixos-hardware = {
+      url = "github:NixOS/nixos-hardware/master";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
@@ -20,20 +20,19 @@
     };
 
     preservation.url = "github:nix-community/preservation";
-    nix-flatpak.url = "github:gmodena/nix-flatpak";
-    x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
-    nixos-hardware = {
-      url = "github:NixOS/nixos-hardware/master";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
 
     sops-nix = {
       url = "github:Mic92/sops-nix";
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
-    # Keep upstream's dependency pins to match its prebuilt binary cache.
-    sonora.url = "github:sonorahq/sonora/stable";
+    nix-index-database = {
+      url = "github:nix-community/nix-index-database";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
+    nix-flatpak.url = "github:gmodena/nix-flatpak";
+    x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
 
     luciole = {
       url = "github:noctalia-dev/luciole";
@@ -49,6 +48,9 @@
       url = "gitlab:rycee/nur-expressions?dir=pkgs/firefox-addons";
       inputs.nixpkgs.follows = "nixpkgs";
     };
+
+    # Preserve upstream pins for binary cache compatibility.
+    sonora.url = "github:sonorahq/sonora/stable";
   };
 
   outputs =
@@ -59,41 +61,23 @@
     }:
     let
       system = "x86_64-linux";
+      hostname = "shadow";
+      username = "aqua";
 
-      host = {
-        hostname = "shadow";
-        username = "aqua";
-      };
-
-      pkgs = import nixpkgs {
-        inherit system;
-        config.allowUnfree = true;
-      };
+      pkgs = nixpkgs.legacyPackages.${system};
     in
     {
-      formatter.${system} = pkgs.writeShellApplication {
-        name = "nixfmt-all";
-        runtimeInputs = [
-          pkgs.fd
-          pkgs.nixfmt
-        ];
-        text = ''
-          fd --extension nix --exec nixfmt {}
-        '';
-      };
-
-      nixosConfigurations.${host.hostname} = nixpkgs.lib.nixosSystem {
+      nixosConfigurations.${hostname} = nixpkgs.lib.nixosSystem {
         inherit system;
 
         specialArgs = {
-          inherit inputs;
-          inherit (host) hostname username;
+          inherit inputs hostname username;
         };
 
-        modules = [
-          ./configuration.nix
-        ];
+        modules = [ ./configuration.nix ];
       };
+
+      formatter.${system} = pkgs.nixfmt-tree;
 
       checks.${system} = {
         gitleaks =
@@ -102,11 +86,7 @@
               nativeBuildInputs = [ pkgs.gitleaks ];
             }
             ''
-              gitleaks dir \
-                --no-banner \
-                --redact \
-                ${self}
-
+              gitleaks dir --no-banner --redact ${self}
               touch $out
             '';
       };
