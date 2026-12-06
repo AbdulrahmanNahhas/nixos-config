@@ -19,6 +19,11 @@ own checklist item when needed.
 - [ ] Choose the daily desktop session. Check shortcuts, displays, lock and suspend before retiring a session.
 - [ ] Evaluate Zoolander and Otter Shell for a secondary session. Review NixOS packaging and test the compositor and shell together in a VM.
 
+### Local AI
+
+- [ ] Accept the [manual llama.cpp CUDA router](GUI-APPS.md#local-ai): test both models, 120-second sleep and reload, VRAM headroom at 8K, and NVIDIA runtime power after sleep and stop. No llama-swap or separate frontend.
+- [ ] Trial Hermes separately. Use cloud for agent workflows until a local profile can meet its context and tool-calling requirements.
+
 ### Recovery and security
 
 - [ ] Back up persistent data to an encrypted USB drive with Restic or Borg. Set retention, store recovery keys independently, and prove a restore without Shadow.
@@ -102,5 +107,4 @@ own checklist item when needed.
 ## Parked
 
 - **BookOrbit** is a disabled container draft. [System entry point](../configuration.nix)
-- **llama.cpp CUDA and llama-swap** are parked with the local model configuration. [Agent module](../home/apps/ai/default.nix)
 - **OpenRazer and OpenSSH** are explicitly disabled. [OpenRazer](../system/hardware/openrazer.nix) · [SSH](../system/services/ssh.nix)

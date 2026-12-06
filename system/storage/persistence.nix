@@ -258,6 +258,7 @@ in
 
   systemd.tmpfiles.rules = [
     "d /saved/games 0755 ${username} users -"
+    "d /saved/models 0755 ${username} users -"
   ];
 
   systemd.tmpfiles.settings.preservation = {

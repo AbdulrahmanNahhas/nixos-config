@@ -22,6 +22,34 @@ describe the checkout. Live acceptance is recorded only when verified.
 | [Ghostty](https://ghostty.org/)                                  | Terminal         | Zig core · GTK4 Linux integration · GPU renderer | [Home Manager](../home/terminal/ghostty/default.nix) · terminal default    |
 | [OpenCode Rune](https://github.com/anomalyco/opencode-rune)       | AI coding client | Native Rune desktop                              | [Home Manager](../home/apps/opencode/rune.nix) · local AppImage; Atelier picker and commands await live acceptance |
 
+## Local AI
+
+[llama.cpp CUDA](../home/apps/local-ai.nix) serves its built-in chat UI at
+`http://127.0.0.1:8080` and an OpenAI-compatible API at
+`http://127.0.0.1:8080/v1`. It does not start at login. After applying the
+configuration, place these GGUF files in `/saved/models`:
+
+| API model ID | GGUF filename |
+| --- | --- |
+| `lfm3` | [LFM3-1.7B-Q4_K_M.gguf](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF) |
+| `mimo` | [MiMo-V2.6-Distill-Qwen-9B-Q4_K_M.gguf](https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF) |
+
+```sh
+systemctl --user start local-llm
+curl --fail http://127.0.0.1:8080/v1/models
+systemctl --user stop local-llm
+```
+
+Start with `lfm3` in the browser, then try `mimo`. Check that a second model
+replaces the first, that `/props?model=lfm3` reports sleep after 120 seconds
+without work, and that the next prompt reloads it. Compare idle GPU power
+with the service running asleep and fully stopped: unloading VRAM is not
+the same as PCI runtime suspend.
+
+The 8K context is for local chat trials. Hermes is not deployed; validate
+a separate local profile against [Hermes's documented context requirements](https://hermes-agent.nousresearch.com/docs/getting-started/quickstart)
+before connecting it. OpenCode/Rune and Hex are independent of this service.
+
 ## Files and system utilities
 
 | Application                                                     | Role                   | Technology                        | Configuration and status                                                                                                                                                                                |
