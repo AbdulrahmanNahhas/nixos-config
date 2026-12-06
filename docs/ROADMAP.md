@@ -45,10 +45,10 @@ own checklist item when needed.
 ### NixOS and configuration
 
 - [x] **NixOS, Nixpkgs unstable and flakes** — one pinned host with explicit [system](../configuration.nix) and [Home Manager](../home.nix) entry points.
-- [x] **Nix daemon, systemd and cgroups** — daemon resource controls, systemd-oomd, build slices, and scheduled store optimization. [Nix settings](../system/base/nix.nix)
+- [x] **Nix daemon, systemd and cgroups** — daemon resource controls, systemd-oomd, the Nix daemon build slice, and scheduled store optimization. [Nix settings](../system/base/nix.nix)
 - [x] **nh and Cachix** — build, test, switch and interactive cleanup. Configured binary cache trust includes nix-community and devenv. [Nix settings](../system/base/nix.nix)
 - [x] **Comma, nix-index database and Flake Checker** — prebuilt command index and a local lock-file checker with telemetry disabled. [Command discovery](../home/terminal/tools.nix) · [Tool packages](../home/packages.nix)
-- [x] **devenv, direnv and build-run** — project toolchains, editor environment loading and an opt-in scoped runner for large builds. [Development environment](../home/apps/environment.nix)
+- [x] **devenv and direnv** — project toolchains and editor environment loading. [Development environment](../home/apps/environment.nix)
 - [x] **nixfmt, nixd, statix, deadnix and Gitleaks** — formatting, language tooling, static checks and a flake secret scan. [Tool packages](../home/packages.nix) · [Flake checks](../flake.nix)
 - [x] **Git, GitHub CLI and Lazygit** — source control, forge commands and terminal Git UI. [System tools](../system/base/packages.nix) · [User tools](../home/packages.nix)
 

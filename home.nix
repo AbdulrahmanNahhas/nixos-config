@@ -54,13 +54,6 @@
   xdg.configFile."git/config".source =
     config.lib.file.mkOutOfStoreSymlink "/saved/home/${username}/.gitconfig";
 
-  # Together with the 6 GiB Nix budget, leave headroom on this 16 GiB host.
-  systemd.user.slices.build.Slice = {
-    MemoryHigh = "3G";
-    MemoryMax = "4G";
-    MemorySwapMax = "2G";
-  };
-
   # Decrypted at activation by sops-nix; the link contains no secret material.
   home.file.".config/nix/nix.conf".source =
     config.lib.file.mkOutOfStoreSymlink "/run/secrets/nix-config";
