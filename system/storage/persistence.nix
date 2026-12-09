@@ -182,6 +182,10 @@ in
             # Retain data from the old Amber default path for recovery.
             (private ".local/share/amber-atelier")
 
+            # Hex configuration, speech recognition models and application data
+            (private ".config/hex")
+            (private ".local/share/hex")
+
             # Editors and IDEs
             ".config/zed"
             ".local/share/zed"
