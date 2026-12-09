@@ -108,7 +108,7 @@ in
     genericName = "Media Web Browser";
     comment = "Firefox with the Kitsune media profile";
 
-    exec = "${pkgs.firefox}/bin/firefox -P kitsune --new-instance --class ${mediaClass} --name ${mediaClass} %U";
+    exec = "${config.programs.firefox.finalPackage}/bin/firefox -P kitsune --new-instance --class ${mediaClass} --name ${mediaClass} %U";
 
     icon = "${./icons/kitsune-firefox.png}";
 
