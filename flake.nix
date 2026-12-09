@@ -34,11 +34,6 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
 
-    luciole = {
-      url = "github:noctalia-dev/luciole";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     delta = {
       url = "github:zed-industries/delta-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -51,6 +46,7 @@
 
     # Preserve upstream pins for binary cache compatibility.
     sonora.url = "github:sonorahq/sonora/stable";
+    luciole.url = "github:noctalia-dev/luciole/cachix";
   };
 
   outputs =
