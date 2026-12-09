@@ -44,6 +44,17 @@ The flake check catches broken imports and referenced files that Git cannot
 see. Use `git add -N -- <path>` for reviewed new source files. Add `--offline`
 to the flake check to use cached inputs only. Builds do not activate a configuration.
 
+`--no-build` does not run the Gitleaks source scan. Before publishing, run the
+scan explicitly; it checks the Git-filtered source snapshot, not Git history:
+
+```sh
+nix build --no-link --no-update-lock-file --no-write-lock-file \
+  --option allow-import-from-derivation false .#checks.x86_64-linux.gitleaks
+```
+
+A remote with multiple push URLs sends a push to all of them; verify the
+destinations before publishing, and check both if one push fails.
+
 After reviewing the diff and successful build, temporarily activate when ready:
 
 ```sh

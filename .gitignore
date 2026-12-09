@@ -3,6 +3,11 @@
 
 /.cache/
 
+# Local credentials are not source; keep redacted templates trackable.
+.env
+.env.*
+!.env.example
+
 # Local validation and runtime data must stay out of version control.
 __pycache__/
 *.sqlite3

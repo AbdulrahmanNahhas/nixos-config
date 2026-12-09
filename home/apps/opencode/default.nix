@@ -38,44 +38,28 @@ let
     "webfetch"
   ]
   ++ map (deny "read") protectedPaths;
-  analyst = allow "subagent" "quartz";
 in
 {
   imports = [ ./rune.nix ];
 
   programs.opencode = {
     enable = true;
+    validateFiles.config = true;
 
     settings = {
       update = "disable";
       share = "disabled";
-      default_agent = "onyx";
-      model = sol + "#medium";
+      default_agent = "build";
+      model = sol;
       agents = {
-        ruby = {
-          model = sol + "#high";
-          permissions = readOnly ++ [ analyst ];
-        };
-        onyx = {
-          model = sol + "#medium";
-          permissions = [ analyst ];
-        };
-        quartz = {
-          model = sol + "#high";
-          permissions = readOnly;
-        };
-        # Retain old Build/Plan sessions without offering duplicate primary choices.
-        build.hidden = true;
-        plan = {
-          hidden = true;
-          permissions = readOnly;
-        };
+        # A session's selected model wins; the agent sets effort for new work.
+        build.model = sol + "#medium";
+        plan.permissions = readOnly;
         general.disabled = true;
         explore.disabled = true;
       };
 
       websearch.provider = "tinyfish";
-      instructions = [ "${../../../ai/SOUL.md}" ];
 
       permissions = [
         (ask "shell" "*")
@@ -99,7 +83,6 @@ in
     };
 
     context = ../../../ai/AGENTS.md;
-    agents = ./agents;
     commands = ./commands;
   };
 }

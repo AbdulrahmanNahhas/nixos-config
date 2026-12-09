@@ -14,7 +14,7 @@ own checklist item when needed.
 - [ ] Test the native launcher in Niri and Umbriel. Search for an app and an action through overview. Verify results and icons, category Back, Escape, confirmations and cancellation.
 - [ ] Verify the two Noctalia presets on Shadow. Open the launcher over a fullscreen window and test the recorder in both layouts. Check the Main RAM widget and corners, Traditional taskbar and flyouts, and the Luciole palette after a wallpaper change.
 - [ ] Test the native calculator and timed display picker on Shadow. Verify that an unconfirmed display change reverts after 15 seconds.
-- [ ] Trial Hex on Niri: verify the physical Copilot key and fallback toggle, check paste into OpenCode Rune and compare Auto/CPU latency before deciding on autostart and model persistence.
+- [ ] Trial Hex on Niri: verify the physical Copilot key and fallback toggle, check paste into OpenCode Rune, compare Auto/CPU latency before deciding on autostart, and confirm the model survives reboot.
 - [ ] Consolidate shortcuts shared by Niri, Umbriel and Noctalia. Give each action one owner and verify both sessions before dropping duplicate handlers.
 - [ ] Choose the daily desktop session. Check shortcuts, displays, lock and suspend before retiring a session.
 - [ ] Evaluate Zoolander and Otter Shell for a secondary session. Review NixOS packaging and test the compositor and shell together in a VM.
@@ -102,7 +102,7 @@ own checklist item when needed.
 
 - [x] Make host and user modules explicit, organize documentation under `docs/`, and move SOPS ciphertext to `secrets/`.
 - [x] Add repository-local agent skills and require review of each agent-created commit. [Repository guidelines](../AGENTS.md)
-- [ ] **The Amber Atelier** — three OpenCode agents and five native custom command templates. Accept command routing and permission prompts in the TUI, Rune and mobile. Shadow deploys shared skills but does not package or register Amber Memory. [OpenCode configuration](../home/apps/opencode/default.nix)
+- [ ] **OpenCode workflow** — built-in Build and read-only Plan; no delegation. Verify `/commit` stays in the current session, permission prompts work, and existing sessions can switch to Build in the TUI, Rune and mobile. Shared skills remain available. [OpenCode configuration](../home/apps/opencode/default.nix)
 
 ## Parked
 
