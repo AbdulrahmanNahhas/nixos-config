@@ -33,7 +33,7 @@ own checklist item when needed.
 - [ ] Evaluate Snapper for local Btrfs snapshots. Choose coverage and retention and prove file recovery.
 - [ ] Evaluate systemd boot counting. Test failed-boot fallback and compatibility with the Secure Boot plan.
 - [ ] Evaluate TPM-based LUKS unlock. Decide whether to require a PIN and verify independent recovery before enrollment.
-- [ ] Verify the [persistence inventory](../system/storage/persistence.nix) on Shadow. Start with retired Codex profiles and the parked BookOrbit app and PostgreSQL data: quiesce the writers, back up to independent encrypted storage, and restore to a separate destination. Check ownership and modes, SQLite consistency for any Codex databases, and a compatible PostgreSQL restore for BookOrbit. Keep the existing mounts and data until recovery is proven.
+- [ ] Verify the [persistence inventory](../system/storage/persistence.nix) on Shadow. Start with the parked BookOrbit app and PostgreSQL data: quiesce the writers, back up to independent encrypted storage, and restore to a separate destination. Check ownership and modes, and verify that the PostgreSQL data can be restored with a compatible version. Keep the existing mounts and data until recovery is proven.
 
 ### Maintenance and research
 

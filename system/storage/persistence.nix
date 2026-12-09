@@ -169,11 +169,6 @@ in
             ".local/share/Steam"
             ".steam"
 
-            # Retired Codex CLI and desktop profiles can contain credentials.
-            # Keep both until an encrypted backup has been restored independently.
-            (private ".codex")
-            (private ".config/Codex")
-
             # OpenCode and Rune profiles
             (private ".config/opencode")
             (private ".local/share/opencode")

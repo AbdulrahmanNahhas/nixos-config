@@ -15,7 +15,6 @@ let
     "~/.gnupg/*"
     "~/.config/sops/age/*"
     "~/.local/share/keyrings/*"
-    "~/.codex/auth.json"
     "~/.local/share/opencode/*auth*"
     "/run/secrets/*"
     "~/.local/share/amber-atelier/*"

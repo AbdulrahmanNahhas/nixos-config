@@ -13,13 +13,11 @@ let
     "!~/.gnupg"
     "!~/.aws"
     "!~/.kube"
-    "!~/.codex"
     "!xdg-config/sops"
     "!xdg-config/gh"
     "!xdg-config/BraveSoftware"
     "!xdg-config/mozilla"
     "!~/.mozilla"
-    "!xdg-config/Codex"
     "!xdg-data/keyrings"
     "!xdg-run/keyring"
   ];
