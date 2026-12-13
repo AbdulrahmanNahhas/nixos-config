@@ -108,15 +108,21 @@ in
     };
 
     # Font / typography
-    ui_font_family = "GeistMono Nerd Font Propo";
-    buffer_font_family = "GeistMono Nerd Font Propo";
+    # Interface
+    ui_font_family = "Geist";
     ui_font_size = 18;
+    ui_font_weight = 400;
+
+    # Editor
+    buffer_font_family = "OpenMono";
     buffer_font_size = 18;
     buffer_font_weight = 400;
     buffer_line_height = "comfortable";
+
     buffer_font_features = {
       calt = true;
       liga = true;
+      zero = true;
     };
 
     # Editor behavior
@@ -230,7 +236,7 @@ in
     terminal = {
       dock = "bottom";
       font_size = 18;
-      font_family = "GeistMono Nerd Font Propo";
+      font_family = "OpenMono Nerd";
       env = {
         TERM_PROGRAM = "zed";
       };

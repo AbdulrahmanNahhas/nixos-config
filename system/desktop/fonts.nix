@@ -1,54 +1,56 @@
-{ pkgs, ... }:
+{ pkgs, inputs, ... }:
+
+let
+  openmono = pkgs.runCommand "openmono-fonts" { } ''
+    mkdir -p $out/share/fonts/truetype
+
+    cp ${inputs.openmono}/fonts/OpenMono/ttf/*.ttf \
+      $out/share/fonts/truetype/
+
+    cp ${inputs.openmono}/fonts/OpenMonoNerd/ttf/*.ttf \
+      $out/share/fonts/truetype/
+
+    mkdir -p $out/share/licenses/openmono
+    cp ${inputs.openmono}/OFL.txt $out/share/licenses/openmono/
+    cp -r ${inputs.openmono}/fonts/OpenMonoNerd/licenses \
+      $out/share/licenses/openmono/
+  '';
+in
 {
-  fonts.packages = with pkgs; [
-    # Match the desktop font names without fallback substitution.
-    adwaita-fonts
+  fonts = {
+    packages = with pkgs; [
+      openmono
+      geist-font
+      ibm-plex
+      noto-fonts
+      noto-fonts-color-emoji
+    ];
 
-    # Monospace / developer
-    nerd-fonts.geist-mono
-    nerd-fonts.jetbrains-mono
+    fontconfig = {
+      enable = true;
 
-    # English sans-serif
-    inter
-    geist-font
+      defaultFonts = {
+        sansSerif = [
+          "Geist"
+          "IBM Plex Sans Arabic"
+          "Noto Sans"
+          "Noto Sans Arabic"
+        ];
 
-    # Arabic & multilingual sans-serif
-    vazirmatn
-    ibm-plex # Includes IBM Plex Sans Arabic & IBM Plex Serif
+        monospace = [
+          "OpenMono Nerd"
+          "IBM Plex Sans Arabic"
+          "Noto Sans Mono"
+        ];
 
-    # Arabic & English serif
-    amiri
-    noto-fonts # Noto Sans/Naskh Arabic as Unicode fallback
+        serif = [
+          "Geist Serif"
+          "Noto Serif"
+          "Noto Naskh Arabic"
+        ];
 
-    # Emoji
-    noto-fonts-color-emoji
-  ];
-
-  fonts.fontconfig = {
-    enable = true;
-    defaultFonts = {
-      sansSerif = [
-        "Adwaita Sans"
-        "Inter"
-        "Vazirmatn"
-        "IBM Plex Sans Arabic"
-        "Noto Sans Arabic"
-        "Noto Sans"
-      ];
-      monospace = [
-        "GeistMono Nerd Font"
-        "JetBrainsMono Nerd Font"
-        "Vazirmatn Code"
-        "Noto Sans Arabic"
-      ];
-      serif = [
-        "Amiri"
-        "IBM Plex Serif"
-        "Noto Serif"
-      ];
-      emoji = [
-        "Noto Color Emoji"
-      ];
+        emoji = [ "Noto Color Emoji" ];
+      };
     };
   };
 }

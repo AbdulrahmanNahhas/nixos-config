@@ -44,6 +44,11 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    openmono = {
+      url = "github:anomalyco/openmono";
+      flake = false;
+    };
+
     # Preserve upstream pins for binary cache compatibility.
     sonora.url = "github:sonorahq/sonora/stable";
     luciole.url = "github:noctalia-dev/luciole/cachix";

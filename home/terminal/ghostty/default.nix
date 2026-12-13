@@ -8,9 +8,9 @@
       command = lib.getExe config.programs.fish.package;
       shell-integration = "fish";
 
-      font-family = "GeistMono Nerd Font";
+      font-family = "OpenMono Nerd";
       font-size = 16;
-      font-feature = "calt liga zero";
+      font-feature = "calt, liga, zero";
       font-variation = "wght=400";
 
       window-padding-x = 8;

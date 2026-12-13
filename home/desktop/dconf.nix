@@ -5,10 +5,11 @@
     "org/gnome/desktop/interface" = {
       color-scheme = "prefer-dark";
       icon-theme = config.gtk.iconTheme.name;
-      font-name = "Adwaita Sans 12";
-      document-font-name = "Adwaita Sans 12";
-      monospace-font-name = "GeistMono Nerd Font Mono 12";
+      font-name = "Geist 12";
+      document-font-name = "Geist 12";
+      monospace-font-name = "OpenMono Nerd 12";
       font-hinting = "slight";
+      font-antialiasing = "rgba";
       enable-animations = true;
       show-battery-percentage = true;
     };
