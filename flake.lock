@@ -217,6 +217,22 @@
         "type": "github"
       }
     },
+    "openmono": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1796156896,
+        "narHash": "sha256-A4OO6h5pHNBwSmIjZ7Fvl+c3TISQkKGnIvGdrzlZx4E=",
+        "owner": "anomalyco",
+        "repo": "openmono",
+        "rev": "cef5e350b758c1118013e67a68dde0717c37c79d",
+        "type": "github"
+      },
+      "original": {
+        "owner": "anomalyco",
+        "repo": "openmono",
+        "type": "github"
+      }
+    },
     "preservation": {
       "locked": {
         "lastModified": 1792953443,
@@ -243,6 +259,7 @@
         "nix-index-database": "nix-index-database",
         "nixos-hardware": "nixos-hardware",
         "nixpkgs": "nixpkgs_2",
+        "openmono": "openmono",
         "preservation": "preservation",
         "sonora": "sonora",
         "sops-nix": "sops-nix",
