@@ -169,6 +169,15 @@ in
             ".local/share/Steam"
             ".steam"
 
+            # UMU runtime
+            ".local/share/umu"
+
+            # Heronite settings, library and store sessions
+            (private ".config/heronite")
+            (private ".local/share/heronite")
+
+            (private ".config/ludusavi")
+
             # OpenCode and Rune profiles
             (private ".config/opencode")
             (private ".local/share/opencode")

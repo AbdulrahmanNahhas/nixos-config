@@ -28,6 +28,8 @@ OpenCode/Rune and Hex are independent of this service. Hermes is not deployed.
 - **Raider:** SSD and copy-on-write storage may retain prior data.
 - **Nuvio:** X11, audio, network and Downloads access are declared.
 - **Gaming:** [Launch shortcuts](../home/apps/gaming.nix) for Hogwarts Legacy, FF7 Remake Intergrade and Clair Obscur: Expedition 33. Launchers manage game installations.
+- **Heronite:** [Persistence](../system/storage/persistence.nix) retains settings, library and store sessions. Back up the game's saves, then opt in under **Settings → Other launchers → Heroic**. Imported games can share game files and Wine prefixes with Heroic; use one launcher at a time for updates.
+- Heronite can use **GE-Proton-NixOS** from its compatibility settings. MangoHud and gamescope are available per game; test gamescope under Niri before enabling it for a game you rely on.
 
 ### ArtCraft
 

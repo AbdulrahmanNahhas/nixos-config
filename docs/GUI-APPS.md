@@ -20,6 +20,7 @@ HM = Home Manager. Defaults and trial status describe the configuration, not ver
 | [Zed](https://github.com/zed-industries/zed)         | Code editor              | [HM](../home/apps/zed/default.nix)                                 |
 | [Delta](https://github.com/zed-industries/delta-nix) | AI development           | [HM](../home/apps/delta.nix)                                       |
 | [Sonora](https://github.com/sonorahq/sonora)         | Music player / streaming | [Nix](../home/apps/sonora.nix) · stable trial · embedded WebKitGTK |
+| [Heronite](https://heronite.app/)                    | Gaming                   | [HM](../home/apps/gaming.nix) · [upstream flake](../flake.nix), built from source · trial alongside Heroic |
 
 ### Rune
 

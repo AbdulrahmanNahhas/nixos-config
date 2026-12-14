@@ -34,6 +34,11 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
 
+    heronite = {
+      url = "github:RafaelGoulartB/Heronite/v2.2.0";
+      inputs.nixpkgs.follows = "nixpkgs";
+    };
+
     delta = {
       url = "github:zed-industries/delta-nix";
       inputs.nixpkgs.follows = "nixpkgs";

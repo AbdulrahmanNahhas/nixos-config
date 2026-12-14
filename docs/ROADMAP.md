@@ -11,6 +11,7 @@ own checklist item when needed.
 
 ### Desktop
 
+- [ ] Trial Heronite alongside Heroic on Niri. Import Clair Obscur, verify the existing save, cloud sync and an update, and test a separate Heronite Steam shortcut before changing the current one.
 - [ ] Test the native launcher in Niri and Umbriel. Search for an app and an action through overview. Verify results and icons, category Back, Escape, confirmations and cancellation.
 - [ ] Verify the two Noctalia presets on Shadow. Open the launcher over a fullscreen window and test the recorder in both layouts. Check the Main RAM widget and corners, Traditional taskbar and flyouts, and the Luciole palette after a wallpaper change.
 - [ ] Test the native calculator and timed display picker on Shadow. Verify that an unconfirmed display change reverts after 15 seconds.
