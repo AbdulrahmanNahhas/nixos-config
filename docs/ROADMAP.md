@@ -99,12 +99,6 @@ own checklist item when needed.
 - [x] **CLI utilities** — eza, bat, fd, ripgrep, chafa, dust, duf, procs, btop, xh, curl, ouch, zip/unzip, dig, nmap, ffmpeg, usbutils, pciutils and wl-clipboard. [User tools](../home/packages.nix) · [System tools](../system/base/packages.nix)
 - [x] **Bubblewrap** — non-setuid sandbox helper for user tools. [User packages](../home/packages.nix)
 
-### Repository milestones
-
-- [x] Make host and user modules explicit, organize documentation under `docs/`, and move SOPS ciphertext to `secrets/`.
-- [x] Add repository-local agent skills and require review of each agent-created commit. [Repository guidelines](../AGENTS.md)
-- [ ] **OpenCode workflow** — built-in Build and read-only Plan; no delegation. Verify `/commit` stays in the current session, permission prompts work, and existing sessions can switch to Build in the TUI, Rune and mobile. Shared skills remain available. [OpenCode configuration](../home/apps/opencode/default.nix)
-
 ## Parked
 
 - **BookOrbit** is a disabled container draft. [System entry point](../configuration.nix)
