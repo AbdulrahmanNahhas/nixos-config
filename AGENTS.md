@@ -35,8 +35,8 @@ Apply Ash's global agent instructions. This file defines repository-specific arc
 
 Use the relevant repository skills:
 
-- [nixos-engineering](ai/skills/nixos-engineering/SKILL.md): development, integration, migration, security, builds, troubleshooting and validation.
-- [linux-research](ai/skills/linux-research/SKILL.md): technology discovery, upstream research, project credibility, package availability and adoption decisions.
+- [nixos-engineering](/saved/AI/skills/nixos-engineering/SKILL.md): development, integration, migration, security, builds, troubleshooting and validation.
+- [linux-research](/saved/AI/skills/linux-research/SKILL.md): technology discovery, upstream research, project credibility, package availability and adoption decisions.
 
 Load supporting references only when relevant. Do not duplicate their procedures here.
 
@@ -97,7 +97,7 @@ Maintain facts in their authoritative location:
 
 ## Continuous Improvement
 
-Skill sources live in `ai/skills/`. Edit those sources, then validate the change.
+Skill sources live in `/saved/AI/skills/`. Edit those sources, then validate the change.
 
 - Automatically maintain repository skills and project documentation when verified discoveries, recurring failures or user corrections establish durable improvements.
 - Update the narrowest authoritative source. Keep project policy here, specialized procedures in skills and current technology information in documentation.

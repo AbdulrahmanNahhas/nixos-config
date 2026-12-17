@@ -1,4 +1,4 @@
-{ lib, ... }:
+{ config, lib, ... }:
 
 let
   sol = "openai/gpt-6.2-sol";
@@ -82,7 +82,9 @@ in
       ]) protectedPaths;
     };
 
-    context = ../../../ai/AGENTS.md;
     commands = ./commands;
   };
+
+  xdg.configFile."opencode/AGENTS.md".source =
+    config.lib.file.mkOutOfStoreSymlink "/saved/AI/context/AGENTS.md";
 }
