@@ -74,6 +74,10 @@ activation does not establish boot, suspend/resume or recovery acceptance.
 For dependency updates, select inputs deliberately, inspect `flake.lock`, and
 repeat validation. Flatpak applications follow their declared remotes separately;
 their versions are not pinned or rolled back by the NixOS generation.
+To add an app or change its permissions, edit the
+[Flatpak catalog](system/desktop/flatpak/apps.nix). Shared sandbox rules live in
+[policy.nix](system/desktop/flatpak/policy.nix), and remotes and update scheduling
+live in [default.nix](system/desktop/flatpak/default.nix).
 
 ## Persistence and secrets
 

@@ -224,6 +224,9 @@ in
             (private ".config/mozilla")
             ".local/share/applications"
 
+            # Nod
+            ".nod-desktop"
+
             # COSMIC application state, Luciole and Noctalia
             ".config/cosmic"
             ".local/state/cosmic"

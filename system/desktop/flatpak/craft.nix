@@ -1,3 +1,5 @@
+# The Craft suite shares one offline, Wayland-only sandbox. Entries below
+# specify only what differs between apps.
 let
   mkCraftApp =
     {
@@ -28,6 +30,7 @@ let
           inherit filesystems;
         };
 
+        # Block host command spawning and LAN discovery.
         "Session Bus Policy"."org.freedesktop.Flatpak" = "none";
         "System Bus Policy"."org.freedesktop.Avahi" = "none";
       };
@@ -39,11 +42,13 @@ in
     waylandVariable = "DECKCRAFT_WAYLAND";
     audio = true;
   };
+
   "ai.storyteller.filmcraft" = mkCraftApp {
     waylandVariable = "FILMCRAFT_WAYLAND";
     audio = true;
     filesystems = [ "xdg-videos" ];
   };
+
   "ai.storyteller.gridcraft" = mkCraftApp { waylandVariable = "GRIDCRAFT_WAYLAND"; };
   "ai.storyteller.pdfcraft" = mkCraftApp { };
   "ai.storyteller.photocraft" = mkCraftApp { };

@@ -44,7 +44,6 @@
     ./system/desktop/appimage.nix
     ./system/desktop/gaming.nix
     ./system/desktop/flatpak
-    ./system/desktop/flatpak/theming.nix
 
     ./system/services/audio.nix
     ./system/services/power.nix

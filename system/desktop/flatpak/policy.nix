@@ -1,11 +1,13 @@
 { lib }:
 let
+  # Per-app filesystem resets also clear the global grants and denials.
+  # Keep the paths common to both policies here.
   themePaths = [
     "xdg-config/gtk-3.0:ro"
     "xdg-config/gtk-4.0:ro"
   ];
 
-  # Protect credentials even when broader filesystem access is granted.
+  # Deny broad access to private data; an app may grant a specific child path.
   privatePaths = [
     "!/saved"
     "!/run/secrets"
@@ -23,22 +25,18 @@ let
   ];
 in
 {
+  # Start from an explicit filesystem allowlist, not the upstream manifest.
   appOverrides =
     app:
     let
       overrides = app.overrides or { };
+      context = overrides.Context or { };
     in
-    lib.recursiveUpdate overrides {
-      Context = {
-        devices = lib.unique (lib.optional (app.gpu or true) "dri" ++ (overrides.Context.devices or [ ]));
-
-        # Replace manifest filesystem permissions with reviewed paths.
-        filesystems = [
-          "!host:reset"
-        ]
-        ++ themePaths
-        ++ (overrides.Context.filesystems or [ ])
-        ++ privatePaths;
+    overrides
+    // {
+      Context = context // {
+        devices = lib.unique (lib.optional (app.gpu or true) "dri" ++ (context.devices or [ ]));
+        filesystems = [ "!host:reset" ] ++ themePaths ++ (context.filesystems or [ ]) ++ privatePaths;
       };
     };
 
