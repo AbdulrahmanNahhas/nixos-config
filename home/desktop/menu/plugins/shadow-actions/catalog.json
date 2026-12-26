@@ -162,16 +162,6 @@
       "glyph": "droplet"
     },
     {
-      "id": "bar-layout",
-      "group": "appearance",
-      "label": "Desktop layout",
-      "description": "Main: attached panels · Traditional: bottom taskbar and centered panels",
-      "kind": "layout",
-      "args": [],
-      "glyph": "layout-dashboard",
-      "aliases": "bar desktop layout"
-    },
-    {
       "id": "theme",
       "group": "appearance",
       "label": "Toggle light / dark",
@@ -202,10 +192,10 @@
     {
       "id": "bar",
       "group": "appearance",
-      "label": "Toggle bar",
-      "description": "Show or hide the desktop bar",
-      "kind": "exec",
-      "args": ["noctalia", "msg", "bar-toggle"],
+      "label": "Toggle bar and dock",
+      "description": "Show or hide both desktop surfaces",
+      "kind": "panels",
+      "args": [],
       "glyph": "layout-navbar"
     },
     {

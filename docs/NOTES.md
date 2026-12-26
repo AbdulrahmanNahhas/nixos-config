@@ -23,7 +23,7 @@ OpenCode/Rune and Hex are independent of this service. Hermes is not deployed.
 - **Luciole:** Grid view, hidden files off, shared [bookmarks](../home/desktop/bookmarks.nix).
 - **Polychromatic:** Autostart off; open manually. Device control depends on the disabled driver.
 - **Signal:** Verify key-storage migration; preserve the profile and keyring before changing the backend.
-- **WhatsApp:** Main profile and default container, hidden toolbar. Verify shared sign-in and generated launcher. For existing Firefox Web Apps, migrate generated desktop launchers to the saved applications directory before enabling the mount. Traditional layout uses the native WhatsApp launcher ID once created.
+- **WhatsApp:** Main profile and default container, hidden toolbar. Verify shared sign-in and generated launcher. For existing Firefox Web Apps, migrate generated desktop launchers to the saved applications directory before enabling the mount.
 - **Reflection:** Keep an independent copy of important notes during beta testing.
 - **Raider:** SSD and copy-on-write storage may retain prior data.
 - **Nuvio:** X11, audio, network and Downloads access are declared.

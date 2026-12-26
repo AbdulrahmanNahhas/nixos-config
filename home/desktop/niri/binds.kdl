@@ -53,16 +53,8 @@ binds {
         spawn "noctalia" "msg" "panel-toggle" "clipboard"
     }
 
-    Mod+Ctrl+B repeat=false hotkey-overlay-title="Toggle Main / Traditional Layout" {
-        spawn "shadow" "layout" "cycle"
-    }
-
-    Mod+Ctrl+1 repeat=false hotkey-overlay-title="Main Layout" {
-        spawn "shadow" "layout" "main"
-    }
-
-    Mod+Ctrl+2 repeat=false hotkey-overlay-title="Traditional Layout" {
-        spawn "shadow" "layout" "traditional"
+    Mod+Ctrl+B repeat=false hotkey-overlay-title="Toggle Bar and Dock" {
+        spawn "shadow" "panels"
     }
 
     Mod+Ctrl+W repeat=false hotkey-overlay-title="Wallhaven Browser" {
@@ -170,10 +162,6 @@ binds {
 
     Mod+Shift+F repeat=false hotkey-overlay-title="Fullscreen Window" {
         fullscreen-window
-    }
-
-    Mod+Shift+B repeat=false hotkey-overlay-title="Toggle Bar" {
-        spawn "noctalia" "msg" "bar-toggle"
     }
 
     Mod+Shift+T repeat=false hotkey-overlay-title="Toggle Floating" {

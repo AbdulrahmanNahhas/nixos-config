@@ -42,9 +42,7 @@ vrr = "always"
 
 [keybinds]
 # Shell
-"Mod+Ctrl+B" = { action = "spawn shadow layout cycle", repeat = false }
-"Mod+Ctrl+1" = { action = "spawn shadow layout main", repeat = false }
-"Mod+Ctrl+2" = { action = "spawn shadow layout traditional", repeat = false }
+"Mod+Ctrl+B" = { action = "spawn shadow panels", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
@@ -93,7 +91,6 @@ vrr = "always"
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
-"Mod+Shift+B" = { action = "spawn noctalia msg bar-toggle", repeat = false }
 "Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
 "Mod+Shift+W" = { action = "column-toggle-tabbed", repeat = false }

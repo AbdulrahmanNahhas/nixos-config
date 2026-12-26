@@ -13,7 +13,7 @@ own checklist item when needed.
 
 - [ ] Trial Heronite alongside Heroic on Niri. Import Clair Obscur, verify the existing save, cloud sync and an update, and test a separate Heronite Steam shortcut before changing the current one.
 - [ ] Test the native launcher in Niri and Umbriel. Search for an app and an action through overview. Verify results and icons, category Back, Escape, confirmations and cancellation.
-- [ ] Verify the two Noctalia presets on Shadow. Open the launcher over a fullscreen window and test the recorder in both layouts. Check the Main RAM widget and corners, Traditional taskbar and flyouts, and the Luciole palette after a wallpaper change.
+- [ ] Verify the Noctalia bar and dock toggle on Niri and Umbriel, including launcher access with both hidden. Check the recorder and the Luciole and OpenCode palettes after a wallpaper change.
 - [ ] Test the native calculator and timed display picker on Shadow. Verify that an unconfirmed display change reverts after 15 seconds.
 - [ ] Trial Hex on Niri: verify the physical Copilot key and fallback toggle, check paste into OpenCode Rune, compare Auto/CPU latency before deciding on autostart, and confirm the model survives reboot.
 - [ ] Consolidate shortcuts shared by Niri, Umbriel and Noctalia. Give each action one owner and verify both sessions before dropping duplicate handlers.
@@ -82,9 +82,9 @@ own checklist item when needed.
 ### Desktop, packaging and gaming
 
 - [x] **Wayland, Niri, Umbriel and XWayland** — Niri is the configured default session. Umbriel is available and XWayland Satellite supports X11 clients. [Sessions](../system/desktop/session.nix) · [Umbriel](../system/desktop/umbriel.nix) · [XWayland](../system/desktop/session.nix)
-- [x] **Noctalia, Noctalia Greeter and greetd** — session login, a compact launcher, wallpaper-derived themes and two desktop presets. Main uses a top bar with RAM usage and a dock. Traditional puts the launcher and apps at the left of the bottom taskbar and keeps the wallpaper clear. Both bars expose screen recording. Use `Super+Ctrl+B` to toggle layouts or `Super+Ctrl+1/2` to pick one. [Greeter](../system/desktop/session.nix) · [Shell](../home/desktop/noctalia/config.toml) · [Layouts](../home/desktop/noctalia/layouts.toml)
+- [x] **Noctalia, Noctalia Greeter and greetd** — session login, a compact launcher, wallpaper-derived themes, a top bar with RAM usage and screen recording, and a bottom dock. `Super+Ctrl+B` hides or restores both surfaces together. [Greeter](../system/desktop/session.nix) · [Shell](../home/desktop/noctalia/config.toml)
 - [x] **Shadow Actions** — the native Noctalia plugin adds icon-bearing actions to app search and overview. Use `Super+D` or the launcher button's right-click to browse categories. Umbriel also binds Copilot to Shadow Actions; Niri uses it for the Hex trial. Type `/actions` to search just the actions. `Super+Space` opens pinned apps and normal search. [Plugin](../home/desktop/menu/plugins/shadow-actions/plugin.toml) · [Catalog](../home/desktop/menu/plugins/shadow-actions/catalog.json)
-- [x] **Noctalia calculator and pickers** — native math, currencies, units, confirmation prompts and display rollback. The `desktop-menu` command also opens the native menu. [Desktop commands](../home/desktop/menu/commands/shadow.nu)
+- [x] **Noctalia calculator and pickers** — native math, currencies, units, confirmation prompts and display rollback. The `desktop-menu` command also opens the native menu. [Desktop commands](../home/desktop/menu/commands/main.fish)
 - [x] **Noctalia plugins, GPU Screen Recorder and slurp** — wallpapers, capture and recording, Nix monitoring, prayer times and Umbriel integration. `Super+W` opens local wallpapers and `Super+Ctrl+W` opens Wallhaven. [Plugin configuration](../home/desktop/noctalia/config.toml) · [Capture tools](../home/desktop/noctalia/default.nix)
 - [x] **XDG portals, GVfs, dconf and MIME defaults** — file chooser, GTK fallback, screen sharing, file services and desktop associations. [System integration](../system/desktop/integration.nix) · [Associations](../home/desktop/xdg.nix)
 - [x] **Fontconfig, adw-gtk3, Papirus and Bibata** — English and Arabic fonts, GTK theme, shared icon theme and cursor. [Fonts](../system/desktop/fonts.nix) · [Appearance](../home/desktop/gtk.nix)
@@ -94,7 +94,7 @@ own checklist item when needed.
 
 ### Terminal and development tools
 
-- [x] **Fish, Nushell and Starship** — Fish is the login shell, Nushell runs desktop actions, and Starship supplies the prompt. [User shell](../system/base/users.nix) · [Menu runtime](../home/desktop/menu/default.nix) · [Prompt](../home/terminal/starship.nix)
+- [x] **Fish and Starship** — Fish is the login shell and runs desktop actions. Starship supplies the prompt. [User shell](../system/base/users.nix) · [Menu runtime](../home/desktop/menu/default.nix) · [Prompt](../home/terminal/starship.nix)
 - [x] **Atuin, fzf and zoxide** — local history, fuzzy selection and directory jumping. [Shell integrations](../home/terminal/tools.nix)
 - [x] **Helix, Yazi and Fastfetch** — terminal editing, file navigation and a compact system summary with persistent storage usage. [Helix](../home/apps/helix.nix) · [Yazi](../home/terminal/yazi/default.nix) · [Fastfetch](../home/terminal/fastfetch/config.jsonc)
 - [x] **CLI utilities** — eza, bat, fd, ripgrep, chafa, dust, duf, procs, btop, xh, curl, ouch, zip/unzip, dig, nmap, ffmpeg, usbutils, pciutils and wl-clipboard. [User tools](../home/packages.nix) · [System tools](../system/base/packages.nix)

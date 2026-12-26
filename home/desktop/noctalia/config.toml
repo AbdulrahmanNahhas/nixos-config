@@ -30,7 +30,7 @@ center = ["nix-monitor", "bar", "umbriel_companion"]
 concave_edge_corners = true
 contact_shadow = false
 enabled = true
-end = ["tray", "notifications", "privacy", "recorder", "bluetooth", "volume", "network", "proton-vpn", "battery", "clock", "control-center", "session"]
+end = ["tray", "notifications", "privacy", "recorder", "bluetooth", "volume", "network", "proton-vpn", "battery", "control-center", "session"]
 font_family = ""  # An empty bar font family inherits the global shell font.
 font_weight = 500
 hover_highlight = true
@@ -51,8 +51,21 @@ scale = 1.10
 shadow = false
 show_on_workspace_switch = true
 smart_auto_hide = false
-start = ["launcher", "workspaces", "active_window", "ram"]
+start = ["group:main-app", "workspaces", "ram"]
 thickness = 32
+widget_spacing = 8
+
+[[bar.default.capsule_group]]
+id = "main-app"
+members = ["launcher", "active_window"]
+enabled = true
+accordion = false
+fill = "surface_container"
+foreground = "on_surface"
+opacity = 0.0
+border_width = 0.0
+padding = 0.0
+radius = 8.0
 widget_spacing = 8
 
 [battery]
@@ -72,12 +85,12 @@ width = 800
 [desktop_widgets]
 enabled = true
 schema_version = 2
-widget_order = ["desktop-widget-0000000000000001", "desktop-widget-0000000000000002", "desktop-widget-0000000000000004"]
+widget_order = ["desktop-widget-0000000000000002", "desktop-widget-0000000000000004"]
 
 [desktop_widgets.grid]
-cell_size = 32
+cell_size = 24
 major_interval = 4
-visible = true
+visible = false
 
 [desktop_widgets.widget.desktop-widget-0000000000000001]
 box_height = 192.0
@@ -103,10 +116,10 @@ visualization_mode = "all"
 wave_thickness = 1.0
 
 [desktop_widgets.widget.desktop-widget-0000000000000002]
-box_height = 96.0
-box_width = 288.0
-cx = 1280.0
-cy = 802.0
+box_height = 64.0
+box_width = 224.0
+cx = 1304.0
+cy = 848.0
 output = "eDP-1"
 placement_height = 900.0
 placement_width = 1440.0
@@ -121,10 +134,10 @@ format = "{:%I:%M %p}"
 shadow = true
 
 [desktop_widgets.widget.desktop-widget-0000000000000004]
-box_height = 128.0
-box_width = 352.0
-cx = 192.0
-cy = 786.0
+box_height = 256.0
+box_width = 160.0
+cx = 96.0
+cy = 754.0
 output = "eDP-1"
 placement_height = 900.0
 placement_width = 1440.0
@@ -135,16 +148,41 @@ type = "media_player"
 album_art_background = true
 album_art_blur = 24
 audio_visualizer = true
-background = false
-background_opacity = 0.0
-background_padding = 0
-background_radius = 32
+background = true
+background_opacity = 1.0
+background_padding = 10
+background_radius = 15
 hide_when_no_media = true
 layout = "vertical"
 shadow = true
 
 [dock]
-enabled = false
+enabled = true
+position = "bottom"
+layer = "overlay"
+icon_size = 44
+show_running = true
+show_dots = true
+launcher_position = "none"
+pinned = ["firefox", "dev.zed.Zed", "com.mitchellh.ghostty", "org.signal.Signal"]
+main_axis_padding = 8
+cross_axis_padding = 4
+item_spacing = 8
+margin_edge = 0
+margin_ends = 0
+radius = 20
+radius_top_left = 20
+radius_top_right = 20
+radius_bottom_left = 0
+radius_bottom_right = 0
+shadow = false
+concave_edge_corners = false
+reserve_space = false
+inactive_opacity = 0.65
+magnification = true
+magnification_scale = 1.25
+auto_hide = false
+smart_auto_hide = true
 
 [hot_corners]
 delay_ms = 120
@@ -508,10 +546,12 @@ prefix = "win"
 [shell.panel]
 borders = false
 clipboard_placement = "attached"
+clipboard_position = "auto"
 control_center_placement = "attached"
+control_center_position = "auto"
 floating_layer = "overlay"
 launcher_placement = "attached"
-launcher_position = "center"
+launcher_position = "auto"
 list_item_background = true
 open_near_click_clipboard = false
 open_near_click_control_center = false
@@ -519,12 +559,13 @@ open_near_click_launcher = false
 open_near_click_session = false
 open_near_click_wallpaper = false
 polkit_placement = "attached"
+polkit_position = "auto"
 session_placement = "attached"
-session_position = "center"
+session_position = "auto"
 shadow = true
 transparency_mode = "solid"
 wallpaper_placement = "attached"
-wallpaper_position = "center"
+wallpaper_position = "auto"
 
 [shell.screen_corners]
 enabled = true
@@ -647,9 +688,10 @@ path = "/home/aqua/Pictures/Wallpapers/NixOS - 001.png"
 
 [widget.active_window]
 display = "icon_only"
-icon_size = 15
+icon_size = 18
 max_length = 40
 min_length = 0
+show_empty_label = false
 
 [widget.audio_visualizer]
 bands = 25
@@ -697,7 +739,7 @@ capsule_foreground = "on_surface"
 capsule_opacity = 0.71999999999999997
 capsule_padding = 6
 capsule_radius = 13
-enabled = true
+enabled = false
 font_weight = 600
 format = "{:%H:%M}"
 tooltip_format = "{:%A, %d %B %Y}"
@@ -725,8 +767,11 @@ capsule_fill = "primary"
 capsule_foreground = "on_primary"
 capsule_padding = 4
 capsule_radius = 70
+custom_image = "/home/aqua/Pictures/NixOS.png"
+custom_image_colorize = true
 enabled = true
 glyph = "command"
+scale = 1.0
 
 [widget.launcher.actions]
 left = "exec noctalia msg panel-toggle launcher"

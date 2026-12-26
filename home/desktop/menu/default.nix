@@ -5,10 +5,12 @@
   ...
 }:
 let
+  tomlPython = pkgs.python3.withPackages (ps: [ ps.tomli-w ]);
   runtime = lib.makeBinPath [
     pkgs.fastfetch
-    pkgs.nushell
     pkgs.coreutils
+    pkgs.jq
+    pkgs.util-linux
     pkgs.git
     pkgs.nh
     pkgs.nix
@@ -29,17 +31,13 @@ let
     destination = "/bin/shadow";
     executable = true;
     text = ''
-      #!${lib.getExe pkgs.nushell} --no-config-file
-      use ${./commands}/shadow.nu
-
-      def --wrapped main [...args: string] {
-        $env.PATH = ($env.PATH | prepend (${builtins.toJSON runtime} | split row ':'))
-        $env.SHADOW_ACTION_CATALOG = '${./plugins/shadow-actions/catalog.json}'
-        $env.SHADOW_NOCTALIA_PLUGIN_SOURCE = '${./plugins}'
-        $env.SHADOW_NOCTALIA_BASE = '${../noctalia/config.toml}'
-        $env.SHADOW_NOCTALIA_LAYOUTS = '${../noctalia/layouts.toml}'
-        shadow ...$args
-      }
+      #!${lib.getExe pkgs.fish} --no-config
+      set -gx PATH (string split : -- '${runtime}') $PATH
+      set -gx SHADOW_ACTION_CATALOG '${./plugins/shadow-actions/catalog.json}'
+      set -gx SHADOW_NOCTALIA_PLUGIN_SOURCE '${./plugins}'
+      set -gx SHADOW_NOCTALIA_BASE '${../noctalia/config.toml}'
+      set -gx SHADOW_TOML_PYTHON '${lib.getExe tomlPython}'
+      exec ${lib.getExe pkgs.fish} --no-config ${./commands}/main.fish $argv
     '';
   };
   compatibility =
@@ -49,8 +47,8 @@ let
       destination = "/bin/${name}";
       executable = true;
       text = ''
-        #!${lib.getExe pkgs.nushell} --no-config-file
-        def --wrapped main [...args: string] { ^${shadow}/bin/shadow ${command} ...$args }
+        #!${lib.getExe pkgs.fish} --no-config
+        exec ${shadow}/bin/shadow ${command} $argv
       '';
     };
 in
@@ -68,7 +66,7 @@ in
       ]
       (builtins.readFile ./commands/shadow.fish);
   # Retire obsolete GUI overrides when this Home Manager generation is activated.
-  home.activation.noctaliaBarLayout = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
-    run ${shadow}/bin/shadow layout migrate
+  home.activation.noctaliaSettings = lib.hm.dag.entryAfter [ "writeBoundary" ] ''
+    run ${shadow}/bin/shadow noctalia-migrate
   '';
 }
