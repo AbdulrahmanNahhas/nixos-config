@@ -595,7 +595,7 @@ wallpaper_scheme = "m3-tonal-spot"
 
 [theme.templates]
 builtin_ids = ["btop", "gtk3", "gtk4", "ghostty", "helix", "luciole", "niri", "umbriel"]
-community_ids = ["sonora", "pywalfox", "zed", "steam", "bat", "lazygit", "yazi"]
+community_ids = ["sonora", "pywalfox", "zed", "steam", "bat", "lazygit", "yazi", "opencode"]
 enable_builtin_templates = true
 enable_community_templates = true
 
