@@ -21,6 +21,7 @@
       allow id 13d3:3604 name "Wireless_Device"
       allow id 30c9:0104 name "Integrated Camera"
       allow id 046d:c52f name "USB Receiver"                          # LOGITECH MOUSE
+      allow id 1a86:55d3 name "USB Single Serial" serial "5970066842" # ESP32-C6
     '';
   };
 

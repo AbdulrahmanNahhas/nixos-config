@@ -21,6 +21,7 @@
         extraGroups = [
           "wheel"
           "networkmanager"
+          "dialout"
         ]
         ++ lib.optional config.programs.gamemode.enable "gamemode";
         shell = pkgs.fish;

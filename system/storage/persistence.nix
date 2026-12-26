@@ -204,6 +204,7 @@ in
             ".local/share/pnpm"
             ".cargo/registry"
             ".cargo/git"
+            ".config/espflash"
             ".npm"
             {
               directory = ".local/share/direnv";
