@@ -17,7 +17,7 @@ let
 
     "dev.noctalia.luciole.desktop" = [ "inode/directory" ];
 
-    "com.system76.CosmicEdit.desktop" = [
+    "org.gnome.TextEditor.desktop" = [
       "text/plain"
       "text/markdown"
       "application/json"

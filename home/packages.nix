@@ -57,9 +57,8 @@
     qemu
 
     # Desktop utilities
-    cosmic-edit
-    cosmic-monitor
-    cosmic-viewer # Review alongside Loupe before changing the image default
+    gnome-text-editor
+    resources
     loupe
     papers
     gnome-disk-utility

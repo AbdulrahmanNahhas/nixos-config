@@ -154,7 +154,7 @@ window-rule {
 }
 
 window-rule {
-    match app-id="com.system76.CosmicMonitor"
+    match app-id="net.nokyan.Resources"
 
     default-column-width { proportion 1.0; }
 }

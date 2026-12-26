@@ -29,14 +29,6 @@ HM = Home Manager. Defaults and trial status describe the configuration, not ver
 | [OpenCode Rune](https://github.com/anomalyco/opencode-rune) | AI coding             | [HM](../home/apps/opencode/rune.nix) · local AppImage |
 | [Hex](https://anoma.ly/hex/)                                | Local voice dictation | [Nix][nix] · trial · Rust, Vulkan/CPU                 |
 
-### libcosmic / Iced · Rust
-
-| Application                                                | Purpose               | Source / status                          |
-| ---------------------------------------------------------- | --------------------- | ---------------------------------------- |
-| [COSMIC Edit](https://github.com/pop-os/cosmic-edit)       | Text editor           | [Nix][nix] · **default** (text/Markdown) |
-| [COSMIC Monitor](https://github.com/pop-os/cosmic-monitor) | System monitor        | [Nix][nix]                               |
-| [COSMIC Viewer](https://github.com/pop-os/cosmic-viewer)   | Image viewer / editor | [Nix][nix] · trial                       |
-
 ### egui / eframe · Rust / wgpu
 
 The [ArtCraft collection](https://flatpark.org/collections/artcraft/) shares one [Flatpak configuration](../system/desktop/flatpak/craft.nix). All apps are experimental.
@@ -71,7 +63,9 @@ The [ArtCraft collection](https://flatpark.org/collections/artcraft/) shares one
 | ----------------------------------------------------- | --------------------- | ---------- | ----------------------------------------------------------------------------------------- |
 | [Ghostty](https://ghostty.org/)                       | Terminal              | Zig        | [HM](../home/terminal/ghostty/default.nix) · **default** · GTK4 integration, GPU renderer |
 | [Papers](https://apps.gnome.org/Papers/)              | PDF / documents / CBR | Rust/C     | [Nix][nix] · **default**                                                                  |
-| [Loupe](https://apps.gnome.org/Loupe/)                | Image viewer          | Rust       | [Nix][nix] · **default** · under review                                                   |
+| [Loupe](https://apps.gnome.org/Loupe/)                | Image viewer          | Rust       | [Nix][nix] · **default**                                                                  |
+| [GNOME Text Editor](https://apps.gnome.org/TextEditor/) | Text editor         | C          | [Nix][nix] · **default** (text/Markdown)                                                   |
+| [Resources](https://github.com/nokyan/resources)      | System monitor        | Rust       | [Nix][nix]                                                                                |
 | [Fractal](https://apps.gnome.org/Fractal/)            | Matrix messaging      | Rust       | [Flatpak][flatpak]                                                                        |
 | [NewsFlash](https://apps.gnome.org/NewsFlash/)        | RSS reader            | Rust       | [Flatpak][flatpak]                                                                        |
 | [Impression](https://apps.gnome.org/Impression/)      | Disk-image writer     | Rust       | [Flatpak][flatpak]                                                                        |
