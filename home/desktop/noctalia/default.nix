@@ -15,9 +15,13 @@
     systemd.enable = true;
   };
 
-  # jq for Sonora's theme hook.
   systemd.user.services.noctalia.Service.Environment = [
-    "PATH=${lib.makeBinPath [ pkgs.jq ]}:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin"
+    "PATH=${
+      lib.makeBinPath [
+        pkgs.jq # jq for Sonora's theme hook.
+        pkgs.imagemagick # Temporary fix: Wallhaven #183
+      ]
+    }:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin"
   ];
 
   # Read the runtime configuration rendered by sops-nix.
