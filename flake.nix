@@ -57,6 +57,7 @@
     # Preserve upstream pins for binary cache compatibility.
     sonora.url = "github:sonorahq/sonora/stable";
     luciole.url = "github:noctalia-dev/luciole/cachix";
+    singularity-desktop.url = "github:mateoalfaro/singularity-flake";
   };
 
   outputs =

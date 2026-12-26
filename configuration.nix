@@ -12,6 +12,7 @@
     inputs.home-manager.nixosModules.home-manager
     inputs.nix-flatpak.nixosModules.nix-flatpak
     inputs.sops-nix.nixosModules.sops
+    inputs.singularity-desktop.nixosModules.default
 
     ./system/base/nix.nix
     ./system/base/users.nix
@@ -38,6 +39,7 @@
     ./system/security/secrets.nix
 
     ./system/desktop/umbriel.nix
+    ./system/desktop/sinty.nix
     ./system/desktop/session.nix
     ./system/desktop/fonts.nix
     ./system/desktop/integration.nix
