@@ -1,7 +1,12 @@
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
-  sol = "openai/gpt-6.2-sol";
+  main = "openai/gpt-6.2-sol";
   rule = action: resource: effect: { inherit action resource effect; };
   deny = action: resource: rule action resource "deny";
   ask = action: resource: rule action resource "ask";
@@ -40,7 +45,7 @@ let
   ++ map (deny "read") protectedPaths;
 in
 {
-  imports = [ ./rune.nix ];
+  home.packages = [ pkgs.opencode-desktop ];
 
   programs.opencode = {
     enable = true;
@@ -50,10 +55,9 @@ in
       update = "disable";
       share = "disabled";
       default_agent = "build";
-      model = sol;
+      model = main;
       agents = {
-        # A session's selected model wins; the agent sets effort for new work.
-        build.model = sol + "#medium";
+        build.model = main + "#medium";
         plan.permissions = readOnly;
         general.disabled = true;
         explore.disabled = true;
@@ -81,8 +85,6 @@ in
         (deny "edit" path)
       ]) protectedPaths;
     };
-
-    commands = ./commands;
   };
 
   xdg.configFile."opencode/AGENTS.md".source =

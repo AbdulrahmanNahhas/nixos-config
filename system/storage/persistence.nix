@@ -185,6 +185,8 @@ in
             (private ".config/opencode")
             (private ".local/share/opencode")
             (private ".local/state/opencode")
+            (private ".config/rune-opencode.stable")
+            (private ".local/share/rune-opencode.stable")
             (private ".local/share/rune-opencode")
             # Retain data from the old Amber default path for recovery.
             (private ".local/share/amber-atelier")

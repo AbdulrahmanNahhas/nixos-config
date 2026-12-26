@@ -8,7 +8,7 @@
 - `lfm3` — [LFM3-1.7B-Q4_K_M.gguf](https://huggingface.co/LiquidAI/LFM3-1.7B-GGUF)
 - `mimo` — [MiMo-V2.6-Distill-Qwen-9B-Q4_K_M.gguf](https://huggingface.co/bartowski/MiMo-V2.6-Distill-Qwen-9B-GGUF)
 
-OpenCode/Rune and Hex are independent of this service. Hermes is not deployed.
+OpenCode and Hex are independent of this service. Hermes is not deployed.
 
 ## Operational notes
 
@@ -17,7 +17,7 @@ OpenCode/Rune and Hex are independent of this service. Hermes is not deployed.
 
 ### Application checks
 
-- **OpenCode Rune:** Built-in agent selection and `/commit` await live acceptance.
+- **OpenCode:** Nixpkgs Desktop replaces the Rune AppImage launcher. Use `opencode` for the terminal. The desktop keeps its UI data in the persistent `rune-opencode.stable` profile; the older Rune data is retained. The optional downloaded Chromium/CEF browser pane and Office previews require `nix-ld`, which is disabled.
 - **Hex:** Download a model manually. Use Copilot or `Super+Ctrl+D` in [Niri](../home/desktop/niri/binds.kdl) to toggle dictation. The [persistence configuration](../system/storage/persistence.nix) retains the settings and model data directories; verify they survive a reboot before relying on them.
 - **Sonora:** Retain upstream cache pins; verify playback on the host.
 - **Luciole:** Grid view, hidden files off, shared [bookmarks](../home/desktop/bookmarks.nix).

@@ -15,7 +15,8 @@ own checklist item when needed.
 - [ ] Test the native launcher in Niri and Umbriel. Search for an app and an action through overview. Verify results and icons, category Back, Escape, confirmations and cancellation.
 - [ ] Verify the Noctalia bar and dock toggle on Niri and Umbriel, including launcher access with both hidden. Check the recorder and the Luciole and OpenCode palettes after a wallpaper change.
 - [ ] Test the native calculator and timed display picker on Shadow. Verify that an unconfirmed display change reverts after 15 seconds.
-- [ ] Trial Hex on Niri: verify the physical Copilot key and fallback toggle, check paste into OpenCode Rune, compare Auto/CPU latency before deciding on autostart, and confirm the model survives reboot.
+- [ ] Trial Hex on Niri: verify the physical Copilot key and fallback toggle, check paste into OpenCode Desktop, compare Auto/CPU latency before deciding on autostart, and confirm the model survives reboot.
+- [ ] Verify OpenCode Desktop and the CLI share sessions on Shadow. Check the embedded terminal and built-in agent selection.
 - [ ] Consolidate shortcuts shared by Niri, Umbriel and Noctalia. Give each action one owner and verify both sessions before dropping duplicate handlers.
 - [ ] Choose the daily desktop session. Check shortcuts, displays, lock and suspend before retiring a session.
 - [ ] Evaluate Zoolander and Otter Shell for a secondary session. Review NixOS packaging and test the compositor and shell together in a VM.

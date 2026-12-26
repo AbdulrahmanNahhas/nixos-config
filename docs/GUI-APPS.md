@@ -26,7 +26,7 @@ HM = Home Manager. Defaults and trial status describe the configuration, not ver
 
 | Application                                                 | Purpose               | Source / status                                       |
 | ----------------------------------------------------------- | --------------------- | ----------------------------------------------------- |
-| [OpenCode Rune](https://github.com/anomalyco/opencode-rune) | AI coding             | [HM](../home/apps/opencode/rune.nix) · local AppImage |
+| [OpenCode Desktop](https://opencode.ai/)                   | AI coding             | [HM](../home/apps/opencode.nix) · Nixpkgs · Rust/Rune, embedded Ghostty VT |
 | [Hex](https://anoma.ly/hex/)                                | Local voice dictation | [Nix][nix] · trial · Rust, Vulkan/CPU                 |
 
 ### egui / eframe · Rust / wgpu

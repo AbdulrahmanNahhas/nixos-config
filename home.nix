@@ -22,7 +22,7 @@
     ./home/terminal/yazi
     ./home/terminal/fastfetch
 
-    ./home/apps/opencode
+    ./home/apps/opencode.nix
     ./home/apps/environment.nix
     ./home/apps/firefox
     ./home/apps/zed
