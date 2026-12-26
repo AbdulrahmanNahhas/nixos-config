@@ -30,7 +30,7 @@ center = ["nix-monitor", "bar", "umbriel_companion"]
 concave_edge_corners = true
 contact_shadow = false
 enabled = true
-end = ["tray", "notifications", "privacy", "recorder", "bluetooth", "volume", "network", "battery", "clock", "control-center", "session"]
+end = ["tray", "notifications", "privacy", "recorder", "bluetooth", "volume", "network", "proton-vpn", "battery", "clock", "control-center", "session"]
 font_family = ""  # An empty bar font family inherits the global shell font.
 font_weight = 500
 hover_highlight = true
@@ -359,6 +359,9 @@ directory = "/home/aqua/Videos/Recordings"
 video_qp = 35
 audio_source = "default_input"
 
+[plugin_settings."gitgxldf1sh/proton-wireguard"]
+hidden_connections = ["Shadow-BG-20"]
+
 [plugin_settings."noctalia/wallhaven"]
 api_key = ""
 browser_placement = "attached"
@@ -376,7 +379,7 @@ playAzan = true
 twelveHourFormat = true
 
 [plugins]
-enabled = ["avivbintangaringga/nix-monitor", "ycf/mawaqit", "noctalia/screen_recorder", "noctalia/wallhaven", "alexander/screen-toolkit", "noctalia/umbriel-companion", "shadow/actions"]
+enabled = ["avivbintangaringga/nix-monitor", "ycf/mawaqit", "noctalia/screen_recorder", "noctalia/wallhaven", "alexander/screen-toolkit", "noctalia/umbriel-companion", "shadow/actions", "gitgxldf1sh/proton-wireguard"]
 
 [[plugins.source]]
 kind = "git"
@@ -747,7 +750,7 @@ capsule = false
 enabled = true
 show_label = false
 show_vpn_label = false
-vpn_status = "replace"
+vpn_status = "hidden"
 
 [widget.nix-monitor]
 colorize_glyph = false
@@ -762,6 +765,9 @@ hide_when_no_unread = true
 [widget.privacy]
 icon_spacing = 9
 interactive = false
+
+[widget.proton-vpn]
+type = "gitgxldf1sh/proton-wireguard:bar"
 
 [widget.ram]
 type = "sysmon"

@@ -27,6 +27,7 @@ own checklist item when needed.
 
 ### Recovery and security
 
+- [ ] Verify Proton VPN after activation: exercise connect, disconnect and status from the bar, verify settings survive reboot, and check DNS and kill-switch behavior. NetworkManager currently leaves DNS to DNSCrypt, so Proton NetShield does not control the system resolver.
 - [ ] Back up persistent data to an encrypted USB drive with Restic or Borg. Set retention, store recovery keys independently, and prove a restore without Shadow.
 - [ ] Make and boot an independent NixOS recovery ISO. Verify that it can unlock and mount the disks and load a known-good system closure offline.
 - [ ] Rehearse SOPS recipient changes, key rotation and recovery using a test secret.
@@ -76,7 +77,7 @@ own checklist item when needed.
 - [x] **GNOME Keyring and GnuPG** — login keyring and user signing/encryption tooling. [Desktop integration](../system/desktop/integration.nix) · [User tools](../home/packages.nix)
 - [x] **ClamAV** — on-demand scanning and signature updates. [Scan configuration](../system/security/clamav.nix)
 - [x] **NetworkManager, DNSCrypt and the NixOS firewall** — managed connections, Wi-Fi MAC privacy, encrypted DNS and inbound policy. [Network](../system/networking/networkmanager.nix) · [DNS](../system/networking/dns.nix) · [Firewall](../system/networking/firewall.nix)
-- [x] **WireGuard provisioning** — declare an encrypted NetworkManager import file. [Runtime secret](../system/security/secrets.nix)
+- [x] **Proton VPN CLI** — official client with the Proton VPN + WireGuard Noctalia widget. Proton preferences are persisted in `.config/Proton`; GNOME Keyring retains sign-in state. The old manual WireGuard import is no longer provisioned. [Client](../home/packages.nix) · [Widget](../home/desktop/noctalia/config.toml)
 
 ### Desktop, packaging and gaming
 

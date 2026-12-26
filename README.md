@@ -94,6 +94,12 @@ survival across reboot. Flatpak profile selection comes from the
 persistent location. A per-user Flatpak installation can take precedence over a
 managed system copy; verify the intended installation before retiring a test copy.
 
+Before first activating Proton VPN persistence, disconnect Proton VPN and copy
+`~/.config/Proton/` into `/saved/home/aqua/.config/Proton/` with user ownership
+and mode `0700` on the destination directory. The old `Shadow-BG-20` connection
+was imported into NetworkManager separately; remove that saved connection after
+checking Proton with `protonvpn status`.
+
 See [GUI applications](docs/GUI-APPS.md) for app-specific migrations. Before
 activating a change that removes a persistence mount, verify that the retained
 data can be restored from an independent encrypted backup. Keep parked

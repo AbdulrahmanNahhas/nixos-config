@@ -71,6 +71,9 @@
     anomaly-hex # Local dictation; start manually for the trial.
     obsidian
     mullvad-browser
+
+    # VPN
+    proton-vpn-cli
   ];
 
   # Override the package's XDG autostart entry; keep manual device control available.

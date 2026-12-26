@@ -165,6 +165,9 @@ in
             (private ".config/gh")
             (private ".local/share/keyrings")
 
+            # Proton VPN CLI preferences; credentials live in the keyring.
+            (private ".config/Proton")
+
             # Steam libraries and client state
             ".local/share/Steam"
             ".steam"
@@ -372,11 +375,6 @@ in
       mode = "0700";
     };
     "/saved/secrets/nix.conf".z = {
-      user = username;
-      group = "users";
-      mode = "0600";
-    };
-    "/saved/secrets/Shadow-BG-20-VPN.conf".z = {
       user = username;
       group = "users";
       mode = "0600";

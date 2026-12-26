@@ -23,14 +23,6 @@ in
         neededForUsers = true;
       };
 
-      # Runtime import file; NetworkManager owns the active connection.
-      vpn-shadow = {
-        sopsFile = secretRoot + /wireguard-shadow.conf.enc;
-        format = "binary";
-        path = "/run/secrets/Shadow-BG-20.conf";
-        mode = "0400";
-      };
-
       nix-config = {
         sopsFile = secretRoot + /nix.conf.enc;
         format = "binary";
