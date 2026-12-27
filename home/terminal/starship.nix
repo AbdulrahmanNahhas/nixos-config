@@ -6,7 +6,9 @@ _: {
       "$schema" = "https://starship.rs/config-schema.json";
       add_newline = false;
       palette = "moonlit";
-      format = "$username$hostname$directory($git_branch$git_commit$git_status$git_state[](fg:git_bg) )$nix_shell$container$fill$rust$nodejs$bun$deno$python$java$golang$package$cmd_duration$jobs$sudo$status$time$line_break$character";
+      format = "$hostname$directory($git_branch$git_commit[](fg:git_bg) )$character";
+      # Fish hides the right prompt when it would overlap the input.
+      right_format = "$username$git_status$git_state$nix_shell$container$rust$nodejs$bun$deno$python$java$golang$package$cmd_duration$jobs$sudo$status$time";
       # ANSI colors already follow Ghostty/Noctalia; do not rewrite this Nix-owned file.
       palettes = {
         moonlit = {
@@ -47,7 +49,7 @@ _: {
         format = "[](fg:path_bg)[󰉋 $path]($style)[$read_only](fg:red bg:path_bg)[](fg:path_bg) ";
         home_symbol = "~";
         read_only = " ";
-        truncation_length = 3;
+        truncation_length = 1;
         truncation_symbol = "…/";
         truncate_to_repo = true;
         fish_style_pwd_dir_length = 1;
@@ -56,7 +58,7 @@ _: {
         symbol = "";
         style = "fg:ink bg:git_bg";
         format = "[](fg:git_bg)[$symbol $branch]($style)";
-        truncation_length = 22;
+        truncation_length = 16;
         truncation_symbol = "…";
       };
       git_commit = {
@@ -66,8 +68,8 @@ _: {
         format = "[ @$hash]($style)";
       };
       git_status = {
-        style = "fg:ink bg:git_bg";
-        format = "([ $all_status$ahead_behind]($style))";
+        style = "fg:mint";
+        format = "([$all_status$ahead_behind]($style))";
         conflicted = "=$count ";
         stashed = "*$count ";
         staged = "+$count ";
@@ -80,8 +82,8 @@ _: {
         diverged = "↑$ahead_count ↓$behind_count ";
       };
       git_state = {
-        style = "bold fg:ink bg:git_bg";
-        format = "[ $state( $progress_current/$progress_total)]($style)";
+        style = "bold fg:mint";
+        format = "[$state( $progress_current/$progress_total)]($style) ";
       };
       nix_shell = {
         disabled = false;
@@ -108,9 +110,6 @@ _: {
         symbol = " ";
         style = "fg:blue";
         format = "[\${symbol}\${version}( $virtualenv)]($style) ";
-      };
-      fill = {
-        symbol = " ";
       };
       cmd_duration = {
         min_time = 2000;
