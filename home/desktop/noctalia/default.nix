@@ -15,14 +15,22 @@
     systemd.enable = true;
   };
 
-  systemd.user.services.noctalia.Service.Environment = [
-    "PATH=${
-      lib.makeBinPath [
-        pkgs.jq # jq for Sonora's theme hook.
-        pkgs.imagemagick # Temporary fix: Wallhaven #183
-      ]
-    }:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin"
-  ];
+  systemd.user.services.noctalia = {
+    # Sinty starts the shared graphical-session.target and provides its own shell.
+    Install.WantedBy = lib.mkForce [
+      "niri.service"
+      "umbriel.service"
+    ];
+
+    Service.Environment = [
+      "PATH=${
+        lib.makeBinPath [
+          pkgs.jq # jq for Sonora's theme hook.
+          pkgs.imagemagick # Temporary fix: Wallhaven #183
+        ]
+      }:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin"
+    ];
+  };
 
   # Read the runtime configuration rendered by sops-nix.
   xdg.configFile."noctalia/config.toml".source =

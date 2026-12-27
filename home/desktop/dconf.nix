@@ -14,6 +14,9 @@
       show-battery-percentage = true;
     };
 
+    # Sinty's Settings portal uses its own theme mode.
+    "dev/sinty/desktop".theme-mode = "dark";
+
     # Values the wallpaper helper and GTK tools read.
     "org/gnome/desktop/background" = {
       picture-uri = "file://${config.home.homeDirectory}/Pictures/Wallpapers/my-neighbor-totoro-sunflowers.png";
