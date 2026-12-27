@@ -21,6 +21,7 @@
       window-theme = "auto";
       gtk-titlebar = true;
       background-opacity = 0.90;
+      background-opacity-cells = true;
       background-blur-radius = 20;
 
       theme = "noctalia";
