@@ -22,6 +22,9 @@
       "umbriel.service"
     ];
 
+    # Umbriel exports its desktop and IPC environment before signalling readiness.
+    Unit.After = [ "umbriel.service" ];
+
     Service.Environment = [
       "PATH=${
         lib.makeBinPath [
