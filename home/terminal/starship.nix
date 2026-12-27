@@ -6,66 +6,52 @@ _: {
       "$schema" = "https://starship.rs/config-schema.json";
       add_newline = false;
       palette = "moonlit";
-      format = "$hostname$directory($git_branch$git_commit[](fg:git_bg) )$character";
+      format = "$username$hostname$directory$git_branch$git_commit$character";
       # Fish hides the right prompt when it would overlap the input.
-      right_format = "$username$git_status$git_state$nix_shell$container$rust$nodejs$bun$deno$python$java$golang$package$cmd_duration$jobs$sudo$status$time";
-      # ANSI colors already follow Ghostty/Noctalia; do not rewrite this Nix-owned file.
+      right_format = "$git_status$git_state$nix_shell$container$rust$nodejs$bun$deno$python$java$golang$package$cmd_duration$jobs$sudo$status";
+      # ANSI colors follow the active Ghostty/Noctalia palette.
       palettes = {
         moonlit = {
-          # Terminal / Ghostty ANSI colors
-
-          ink = "black";
-          text = "white";
-          muted = "bright-black";
-
-          # Surfaces / Backgrounds
-          surface = "black";
-          path_bg = "blue";
-          git_bg = "green";
-
-          # Accents
           lavender = "bright-purple";
           blue = "bright-blue";
           mint = "bright-green";
           amber = "bright-yellow";
           red = "bright-red";
-
+          muted = "bright-black";
         };
       };
       username = {
-        show_always = true;
-        style_user = "bold fg:ink bg:lavender";
-        style_root = "bold fg:ink bg:red";
-        format = "[](fg:lavender)[ $user]($style)[](fg:lavender) ";
+        style_user = "fg:amber";
+        style_root = "bold fg:red";
+        format = "[$user]($style) ";
       };
       hostname = {
         ssh_only = true;
-        ssh_symbol = "󰣀 ";
-        style = "fg:amber bg:surface";
-        format = "[](fg:surface)[$ssh_symbol$hostname]($style)[](fg:surface) ";
+        style = "fg:amber";
+        format = "[@$hostname]($style) ";
       };
       directory = {
-        style = "bold fg:ink bg:path_bg";
-        format = "[](fg:path_bg)[󰉋 $path]($style)[$read_only](fg:red bg:path_bg)[](fg:path_bg) ";
+        style = "bold fg:blue";
+        format = "[󰉋 $path]($style)[$read_only](fg:red) ";
         home_symbol = "~";
         read_only = " ";
-        truncation_length = 1;
+        truncation_length = 3;
         truncation_symbol = "…/";
         truncate_to_repo = true;
-        fish_style_pwd_dir_length = 1;
       };
       git_branch = {
         symbol = "";
-        style = "fg:ink bg:git_bg";
-        format = "[](fg:git_bg)[$symbol $branch]($style)";
+        style = "fg:lavender";
+        format = "[$symbol $branch]($style) ";
+        only_attached = true;
         truncation_length = 16;
         truncation_symbol = "…";
       };
       git_commit = {
         only_detached = true;
         tag_disabled = true;
-        style = "fg:mint bg:git_bg";
-        format = "[ @$hash]($style)";
+        style = "fg:lavender";
+        format = "[@$hash]($style) ";
       };
       git_status = {
         style = "fg:mint";
@@ -88,13 +74,13 @@ _: {
       nix_shell = {
         disabled = false;
         symbol = "";
-        style = "fg:lavender bg:surface";
-        format = "[](fg:surface)[$symbol dev]($style)[](fg:surface) ";
+        style = "fg:lavender";
+        format = "[$symbol dev]($style) ";
       };
       container = {
         symbol = "";
-        style = "fg:blue bg:surface";
-        format = "[](fg:surface)[$symbol $name]($style)[](fg:surface) ";
+        style = "fg:blue";
+        format = "[$symbol $name]($style) ";
       };
       rust = {
         symbol = " ";
@@ -134,14 +120,8 @@ _: {
         style = "fg:red";
         format = "[$symbol $status]($style) ";
       };
-      time = {
-        disabled = false;
-        time_format = "%I:%M%P";
-        style = "fg:text bg:surface";
-        format = "[](fg:surface)[󰥔 $time]($style)[](fg:surface)";
-      };
       character = {
-        success_symbol = "[❯](bold fg:lavender)";
+        success_symbol = "[❯](bold fg:mint)";
         error_symbol = "[❯](bold fg:red)";
         vimcmd_symbol = "[❮](bold fg:mint)";
         vimcmd_replace_one_symbol = "[❮](bold fg:amber)";
