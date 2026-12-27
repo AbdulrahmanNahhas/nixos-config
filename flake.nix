@@ -34,11 +34,6 @@
     nix-flatpak.url = "github:gmodena/nix-flatpak";
     x-plymouth.url = "github:x-tech-laboratories/X-Plymouth";
 
-    heronite = {
-      url = "github:RafaelGoulartB/Heronite/v2.2.0";
-      inputs.nixpkgs.follows = "nixpkgs";
-    };
-
     delta = {
       url = "github:zed-industries/delta-nix";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -57,6 +52,7 @@
     # Preserve upstream pins for binary cache compatibility.
     sonora.url = "github:sonorahq/sonora/stable";
     luciole.url = "github:noctalia-dev/luciole/cachix";
+    heronite.url = "github:RafaelGoulartB/Heronite";
     singularity-desktop.url = "github:mateoalfaro/singularity-flake";
   };
 
