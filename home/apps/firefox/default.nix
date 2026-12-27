@@ -1,4 +1,9 @@
-{ config, pkgs, ... }:
+{
+  config,
+  lib,
+  pkgs,
+  ...
+}:
 
 let
   # Shared browser settings
@@ -47,7 +52,20 @@ in
 
   programs.firefox = {
     enable = true;
-    package = pkgs.firefox;
+    package = pkgs.firefox.override {
+      # Ship Noctalia's built-in host in Firefox's system manifest directory.
+      nativeMessagingHosts = [
+        (pkgs.writeTextDir "lib/mozilla/native-messaging-hosts/pywalfox.json" (
+          builtins.toJSON {
+            name = "pywalfox";
+            description = "Noctalia Firefox theme native messaging host";
+            path = lib.getExe config.programs.noctalia.package;
+            type = "stdio";
+            allowed_extensions = [ "pywalfox@frewacom.org" ];
+          }
+        ))
+      ];
+    };
 
     policies = {
       DisableTelemetry = true;
