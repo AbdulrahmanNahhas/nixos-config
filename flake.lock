@@ -237,11 +237,11 @@
     },
     "nixpkgs_4": {
       "locked": {
-        "lastModified": 1793726008,
-        "narHash": "sha256-jQp1wKvbwWdLBASTXkSi/VYmDJ5AbBi1WvcMt9HWJC8=",
+        "lastModified": 1798271609,
+        "narHash": "sha256-RyqXT19cGiIB62mtaHsO+FqelbvC+LbF0q211xQyCxY=",
         "owner": "nixos",
         "repo": "nixpkgs",
-        "rev": "1d060086d60cb76a40cf37109f979d88a5bd6396",
+        "rev": "08188e72276848880a783b2a36619fe3766f3173",
         "type": "github"
       },
       "original": {
@@ -345,11 +345,11 @@
         "singularity-desktop-src": "singularity-desktop-src"
       },
       "locked": {
-        "lastModified": 1793834855,
-        "narHash": "sha256-bSqzifAzhoJXBEl5lQ3mQakHWETX+UyaiZ5yhSJ8Gsw=",
+        "lastModified": 1798353373,
+        "narHash": "sha256-11hWjDNZ0Q1dPB4PT64C30uPlGJVjA6hxcwm93sRWVc=",
         "owner": "mateoalfaro",
         "repo": "singularity-flake",
-        "rev": "e0c4ef6f2d6b910860e35f16ea62a50e0edf18c6",
+        "rev": "bef30bc9fc9d11953a23d7d93c5aeac2fc81d711",
         "type": "github"
       },
       "original": {
@@ -361,11 +361,11 @@
     "singularity-desktop-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1793188703,
-        "narHash": "sha256-nHO3rzNMrfA5zKP+jfDOTsj3ZMzXI1TqeRIiS0hTsBg=",
+        "lastModified": 1798302508,
+        "narHash": "sha256-tUMZSHQCpJfG8ESXpwobBA162tZ0s/u+UuzDaJxMdn4=",
         "ref": "refs/heads/master",
-        "rev": "6427e9c4754325c99c98bfda2060008156b8e1de",
-        "revCount": 415,
+        "rev": "b0670dbb43684d51c6b2760105982e4492271f97",
+        "revCount": 433,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/singularityos-lab/singularity-desktop.git"

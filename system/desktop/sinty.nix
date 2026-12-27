@@ -1,5 +1,7 @@
 { pkgs, ... }:
 {
+  singularity-flake.cache.enable = true;
+
   programs.singularity-desktop = {
     enable = true;
 
