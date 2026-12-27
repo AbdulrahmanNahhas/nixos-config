@@ -1,52 +1,45 @@
 # Roadmap
 
-[GUI applications](GUI-APPS.md) · [Reference links](REFERENCES.md)
+Checked items are milestones already configured in Shadow. Trials and pending
+host checks stay open until accepted. Individual GUI apps live in [GUI Apps](GUI-APPS.md).
 
-**To do** contains unfinished work and evaluations. **Done** contains technologies
-declared in the current configuration and completed repository milestones. A
-checked configuration item records what is declared. Live acceptance has its
-own checklist item when needed.
+## Trials
+
+- [ ] **Umbriel** — alternate Wayland session. Compare shortcuts, displays, lock and suspend with Niri.
+- [ ] **Sinty / Singularity** — experimental desktop with bundled apps; greeter disabled. Test session login and everyday workflows before considering it for daily use.
+- [ ] **Local AI** — parked llama.cpp CUDA profile. If resumed, test model switching, sleep/reload and GPU idle power before trying a local agent.
+- [ ] **Zoolander + Otter Shell** — evaluate packaging and try together in a VM.
 
 ## To do
 
-### Desktop
+### Desktop and terminal
 
-- [ ] Trial Heronite alongside Heroic on Niri. Import Clair Obscur, verify the existing save, cloud sync and an update, and test a separate Heronite Steam shortcut before changing the current one.
-- [ ] Test the native launcher in Niri and Umbriel. Search for an app and an action through overview. Verify results and icons, category Back, Escape, confirmations and cancellation.
-- [ ] Verify the Noctalia bar and dock toggle on Niri and Umbriel, including launcher access with both hidden. Check the recorder and the Luciole and OpenCode palettes after a wallpaper change.
-- [ ] Test the native calculator and timed display picker on Shadow. Verify that an unconfirmed display change reverts after 15 seconds.
-- [ ] Trial Hex on Niri: verify the physical Copilot key and fallback toggle, check paste into OpenCode Desktop, compare Auto/CPU latency before deciding on autostart, and confirm the model survives reboot.
-- [ ] Verify OpenCode Desktop and the CLI share sessions on Shadow. Check the embedded terminal and built-in agent selection.
-- [ ] Consolidate shortcuts shared by Niri, Umbriel and Noctalia. Give each action one owner and verify both sessions before dropping duplicate handlers.
-- [ ] Choose the daily desktop session. Check shortcuts, displays, lock and suspend before retiring a session.
-- [ ] Evaluate Zoolander and Otter Shell for a secondary session. Review NixOS packaging and test the compositor and shell together in a VM.
-
-### Local AI
-
-- [ ] Accept the [manual llama.cpp CUDA router](GUI-APPS.md#local-ai): test both models, 120-second sleep and reload, VRAM headroom at 8K, and NVIDIA runtime power after sleep and stop. No llama-swap or separate frontend.
-- [ ] Trial Hermes separately. Use cloud for agent workflows until a local profile can meet its context and tool-calling requirements.
+- [ ] Verify Ghostty transparency and Starship rendering when toggling Niri between half and full width. Check an empty prompt, a long path and a dirty Git repo.
+- [ ] Give shared Niri, Umbriel and Noctalia shortcuts one owner. Verify both sessions and choose the daily session.
+- [ ] Verify Noctalia search, action confirmations, bar/dock toggle, recording, and wallpaper-driven app palettes. Check calculator and 15-second display rollback.
 
 ### Recovery and security
 
-- [ ] Verify Proton VPN after activation: exercise connect, disconnect and status from the bar, verify settings survive reboot, and check DNS and kill-switch behavior. NetworkManager currently leaves DNS to DNSCrypt, so Proton NetShield does not control the system resolver.
-- [ ] Back up persistent data to an encrypted USB drive with Restic or Borg. Set retention, store recovery keys independently, and prove a restore without Shadow.
-- [ ] Make and boot an independent NixOS recovery ISO. Verify that it can unlock and mount the disks and load a known-good system closure offline.
-- [ ] Rehearse SOPS recipient changes, key rotation and recovery using a test secret.
-- [ ] Evaluate Lanzaboote for Secure Boot after recovery is ready. Verify graphics drivers, rollback and recovery keys before enrollment.
-- [ ] Evaluate Snapper for local Btrfs snapshots. Choose coverage and retention and prove file recovery.
-- [ ] Evaluate systemd boot counting. Test failed-boot fallback and compatibility with the Secure Boot plan.
-- [ ] Evaluate TPM-based LUKS unlock. Decide whether to require a PIN and verify independent recovery before enrollment.
-- [ ] Verify the [persistence inventory](../system/storage/persistence.nix) on Shadow. Start with the parked BookOrbit app and PostgreSQL data: quiesce the writers, back up to independent encrypted storage, and restore to a separate destination. Check ownership and modes, and verify that the PostgreSQL data can be restored with a compatible version. Keep the existing mounts and data until recovery is proven.
+- [ ] Back up persistent data to encrypted USB storage with Restic or Borg. Set retention and prove a restore without Shadow.
+- [ ] Boot an independent recovery ISO and verify disk unlock, mounts and access to a known-good closure offline.
+- [ ] Audit retained state, starting with parked BookOrbit and PostgreSQL. Restore to a separate destination and verify ownership, modes and database version compatibility before removing mounts.
+- [ ] Rehearse SOPS recipient changes, key rotation and recovery with a test secret.
+- [ ] **Secure Boot** — evaluate Lanzaboote after recovery is proven. Verify GPU drivers, recovery keys and rollback before enrollment.
+- [ ] **Boot counting** — test automatic fallback and Secure Boot compatibility.
+- [ ] **TPM unlock** — decide whether to require a PIN and prove independent LUKS recovery first.
+- [ ] **Btrfs snapshots** — evaluate Snapper, choose coverage and retention, and prove file recovery.
+- [ ] Verify VPN connect/disconnect, settings after reboot, DNS and kill switch. DNSCrypt remains the system resolver.
 
 ### Maintenance and research
 
-- [ ] Verify the indexed command workflow on Shadow. Find a package with `nix-locate` and run a command with Comma.
-- [ ] Add GitHub Actions for formatting, no-build flake evaluation and Flake Checker. Confirm a pull request runs the checks with telemetry disabled.
-- [ ] Evaluate treefmt-nix, nix-inspect and nix-tree for routine formatting and diagnosis. Adopt them only where they improve the workflow.
-- [ ] Evaluate Userborn, overlay-backed `/etc` and nixos-init together. Check UID continuity, SOPS password provisioning, Preservation and activation hooks before migrating.
-- [ ] Compare Lix with the current Nix workflow. Track Tvix and Snix as research.
-- [ ] Review Flatpak v2 changes before proposing any migration or policy changes.
-- [ ] Revisit bcachefs only after verifying supported kernels and independent recovery.
+- [ ] Simplify the module layout feature by feature and compare affected options before and after each move.
+- [ ] Verify the installed command index using `nix-locate` and Comma.
+- [ ] Add PR checks for formatting, no-build flake evaluation and Flake Checker with telemetry disabled.
+- [ ] Evaluate treefmt-nix, nix-inspect and nix-tree for recurring maintenance tasks.
+- [ ] Review Userborn, overlay-backed `/etc` and nixos-init together: UID continuity, SOPS passwords, Preservation and activation hooks.
+- [ ] Compare Lix with the current Nix workflow; track Tvix and Snix.
+- [ ] Review Flatpak v2 before proposing a migration.
+- [ ] Revisit bcachefs once kernel support and independent recovery are verified.
 
 ## Done
 
@@ -82,9 +75,9 @@ own checklist item when needed.
 
 ### Desktop, packaging and gaming
 
-- [x] **Wayland, Niri, Umbriel and XWayland** — Niri is the configured default session. Umbriel is available and XWayland Satellite supports X11 clients. [Sessions](../system/desktop/session.nix) · [Umbriel](../system/desktop/umbriel.nix) · [XWayland](../system/desktop/session.nix)
+- [x] **Wayland, Niri and XWayland** — Niri is the default session; XWayland Satellite supports X11 clients. [Sessions](../system/desktop/session.nix)
 - [x] **Noctalia, Noctalia Greeter and greetd** — session login, a compact launcher, wallpaper-derived themes, a top bar with RAM usage and screen recording, and a bottom dock. `Super+Ctrl+B` hides or restores both surfaces together. [Greeter](../system/desktop/session.nix) · [Shell](../home/desktop/noctalia/config.toml)
-- [x] **Shadow Actions** — the native Noctalia plugin adds icon-bearing actions to app search and overview. Use `Super+D` or the launcher button's right-click to browse categories. Umbriel also binds Copilot to Shadow Actions; Niri uses it for the Hex trial. Type `/actions` to search just the actions. `Super+Space` opens pinned apps and normal search. [Plugin](../home/desktop/menu/plugins/shadow-actions/plugin.toml) · [Catalog](../home/desktop/menu/plugins/shadow-actions/catalog.json)
+- [x] **Shadow Actions** — the native Noctalia plugin adds icon-bearing actions to app search and overview. Use `Super+D` or the launcher button's right-click to browse categories. Type `/actions` to search just the actions. `Super+Space` opens pinned apps and normal search. [Plugin](../home/desktop/menu/plugins/shadow-actions/plugin.toml) · [Catalog](../home/desktop/menu/plugins/shadow-actions/catalog.json)
 - [x] **Noctalia calculator and pickers** — native math, currencies, units, confirmation prompts and display rollback. The `desktop-menu` command also opens the native menu. [Desktop commands](../home/desktop/menu/commands/main.fish)
 - [x] **Noctalia plugins, GPU Screen Recorder and slurp** — wallpapers, capture and recording, Nix monitoring, prayer times and Umbriel integration. `Super+W` opens local wallpapers and `Super+Ctrl+W` opens Wallhaven. [Plugin configuration](../home/desktop/noctalia/config.toml) · [Capture tools](../home/desktop/noctalia/default.nix)
 - [x] **XDG portals, GVfs, dconf and MIME defaults** — file chooser, GTK fallback, screen sharing, file services and desktop associations. [System integration](../system/desktop/integration.nix) · [Associations](../home/desktop/xdg.nix)
@@ -96,12 +89,13 @@ own checklist item when needed.
 ### Terminal and development tools
 
 - [x] **Fish and Starship** — Fish is the login shell and runs desktop actions. Starship supplies the prompt. [User shell](../system/base/users.nix) · [Menu runtime](../home/desktop/menu/default.nix) · [Prompt](../home/terminal/starship.nix)
+- [x] **Ghostty** — GPU-rendered terminal with Fish integration and Noctalia theming. [Terminal](../home/terminal/ghostty/default.nix)
 - [x] **Atuin, fzf and zoxide** — local history, fuzzy selection and directory jumping. [Shell integrations](../home/terminal/tools.nix)
 - [x] **Helix, Yazi and Fastfetch** — terminal editing, file navigation and a compact system summary with persistent storage usage. [Helix](../home/apps/helix.nix) · [Yazi](../home/terminal/yazi/default.nix) · [Fastfetch](../home/terminal/fastfetch/config.jsonc)
 - [x] **CLI utilities** — eza, bat, fd, ripgrep, chafa, dust, duf, procs, btop, xh, curl, ouch, zip/unzip, dig, nmap, ffmpeg, usbutils, pciutils and wl-clipboard. [User tools](../home/packages.nix) · [System tools](../system/base/packages.nix)
 - [x] **Bubblewrap** — non-setuid sandbox helper for user tools. [User packages](../home/packages.nix)
 
-## Parked
+## Parked · disabled by design
 
-- **BookOrbit** is a disabled container draft. [System entry point](../configuration.nix)
-- **OpenRazer and OpenSSH** are explicitly disabled. [OpenRazer](../system/hardware/openrazer.nix) · [SSH](../system/services/ssh.nix)
+- [ ] **BookOrbit** is a disabled container draft. [System entry point](../configuration.nix)
+- [ ] **OpenRazer and OpenSSH** are explicitly disabled. [OpenRazer](../system/hardware/openrazer.nix) · [SSH](../system/services/ssh.nix)
