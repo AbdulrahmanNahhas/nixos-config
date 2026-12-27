@@ -35,6 +35,26 @@ optimized = true
 passes = 2
 radius = 5
 
+[animation.windows_in]
+scale = 0.85
+
+[animation.windows_out]
+scale = 0.9
+
+# Match move and resize timing so tiled reflows settle together.
+[animation.windows_move]
+curve = "spring:1,1050"
+
+[animation.windows_resize]
+curve = "spring:1,1050"
+
+[animation.workspaces]
+curve = "spring:1,1100"
+
+[animation.overview]
+curve = "spring:1,1100"
+workspace_curve = "spring:1,1100"
+
 [output.eDP-1]
 mode = "2880x1800@120"
 scale = 2.0
@@ -90,6 +110,7 @@ vrr = "always"
 # Window state
 "Mod+Q" = { action = "window-close", repeat = false }
 "Mod+F" = { action = "window-toggle-maximize", repeat = false }
+"Mod+M" = { action = "window-toggle-maximize-to-edges", repeat = false }
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
@@ -184,8 +205,8 @@ vrr = "always"
 "Alt+XF86Launch1" = { action = "spawn noctalia msg screenshot-window", repeat = false }
 
 # Umbriel-specific controls
-"Alt+Tab" = { action = "window-focus-last", repeat = false }
-"Mod+Ctrl+Space" = { action = "workspace-set-layout toggle", repeat = false }
+"Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
+"Mod+Ctrl+Space" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+grave" = { action = "scratchpad-toggle", repeat = false }
 "Mod+Shift+grave" = { action = "window-toggle-scratchpad", repeat = false }
