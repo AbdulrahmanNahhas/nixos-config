@@ -17,7 +17,7 @@ let
 
     "dev.noctalia.luciole.desktop" = [ "inode/directory" ];
 
-    "org.gnome.TextEditor.desktop" = [
+    "dev.duxlabs.edit.desktop" = [
       "text/plain"
       "text/markdown"
       "application/json"

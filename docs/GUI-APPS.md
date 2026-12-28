@@ -22,15 +22,12 @@ evaluation; alternatives are listed where a comparison is already underway.
 ## Files, documents and notes
 
 - **Luciole** — default file manager and file chooser; native Wayland.
-- **GNOME Text Editor** — default for text and Markdown; GTK4.
+- **Dux Edit** — default for text and Markdown; Qt; **trial**.
 - **Papers** — default PDF/CBR viewer; GTK4.
+- **PDF Arranger** — split, merge and rearrange PDF pages; Flathub.
 - **Foliate** — default EPUB/CBZ reader; GTK4 with WebKitGTK.
-- **Obsidian** — notes; Electron.
 - **Reflection** — collaborative notes; GTK4; **beta trial**.
-- **WordCraft** — documents; egui/wgpu; **alpha trial**.
-- **GridCraft** — spreadsheets; egui/wgpu; **alpha trial**.
-- **DeckCraft** — presentations; egui/wgpu; **alpha trial**.
-- **PdfCraft** — PDF editing; egui, optional OpenGL; **alpha trial** replacing PDF Arranger.
+- **Dux Calendar** — standalone calendar; Qt; **trial** via Flathub.
 
 ## Media and creative tools
 
@@ -42,9 +39,6 @@ evaluation; alternatives are listed where a comparison is already underway.
 - **Ear Tag** — audio metadata; GTK4.
 - **Upscaler** — image upscaling; GTK4.
 - **Video Trimmer** — video trimming; GTK4.
-- **PhotoCraft** — layered image editing; egui/wgpu; **early alpha trial**.
-- **FilmCraft** — video editing; egui/wgpu; **alpha trial**.
-- **CADCraft** — CAD; egui/wgpu; **pre-alpha trial**.
 
 ## Communication and reading
 
@@ -69,7 +63,7 @@ evaluation; alternatives are listed where a comparison is already underway.
 - **Raider** — file shredding; GTK4; SSDs and copy-on-write can retain old blocks.
 - **Secrets** — password manager; GTK4.
 - **Polychromatic** — Razer controls; Qt/WebEngine; OpenRazer is disabled.
-- **NVIDIA Settings** — GPU controls; vendor utility.
+- **LACT** — GPU monitoring and tuning; Flathub GUI with a NixOS-managed daemon.
 
 ## Sinty bundled apps · desktop trial
 

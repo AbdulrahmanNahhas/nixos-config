@@ -15,6 +15,22 @@
         "type": "github"
       }
     },
+    "dank-qml-common": {
+      "flake": false,
+      "locked": {
+        "lastModified": 1797621214,
+        "narHash": "sha256-83b/9FNZjseoJp8Ova+v8dOrYs/T1B1F62QPe3VaFnE=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "rev": "e34fbea8972dfa64049ffc4cfd009d94cde0ee9e",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qml-common",
+        "type": "github"
+      }
+    },
     "delta": {
       "inputs": {
         "nixpkgs": [
@@ -52,6 +68,50 @@
       "original": {
         "owner": "nix-community",
         "repo": "disko",
+        "type": "github"
+      }
+    },
+    "dux-edit": {
+      "inputs": {
+        "dank-qml-common": "dank-qml-common",
+        "dux-qt-runtime": "dux-qt-runtime",
+        "nixpkgs": [
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797623707,
+        "narHash": "sha256-zGQ1bnhZlsr/PDV45XCKvLSvMdF24YUiWNbdOHlhcbc=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-edit",
+        "rev": "c2c5f6f812a30a3a7b7cf3292fa105dc8b774530",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "ref": "v2.2.1",
+        "repo": "dux-edit",
+        "type": "github"
+      }
+    },
+    "dux-qt-runtime": {
+      "inputs": {
+        "nixpkgs": [
+          "dux-edit",
+          "nixpkgs"
+        ]
+      },
+      "locked": {
+        "lastModified": 1797619750,
+        "narHash": "sha256-w+eztNcsSCuPS1Zor888fNmAzJFiDrggnbywvWqXKis=",
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
+        "rev": "9883f70c5fd83c87b28cca1fe8d2cac20cf876e6",
+        "type": "github"
+      },
+      "original": {
+        "owner": "duxlabs-dev",
+        "repo": "dux-qt-runtime",
         "type": "github"
       }
     },
@@ -302,6 +362,7 @@
       "inputs": {
         "delta": "delta",
         "disko": "disko",
+        "dux-edit": "dux-edit",
         "firefox-addons": "firefox-addons",
         "heronite": "heronite",
         "home-manager": "home-manager",

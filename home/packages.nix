@@ -1,4 +1,4 @@
-{ pkgs, ... }:
+{ inputs, pkgs, ... }:
 {
   home.packages = with pkgs; [
     # Modern CLI
@@ -57,7 +57,6 @@
     qemu
 
     # Desktop utilities
-    gnome-text-editor
     resources
     loupe
     papers
@@ -68,7 +67,7 @@
 
     # Desktop apps without dedicated configuration
     anomaly-hex # Local dictation; start manually for the trial.
-    obsidian
+    inputs.dux-edit.packages.${pkgs.stdenv.hostPlatform.system}.default
     mullvad-browser
 
     # VPN

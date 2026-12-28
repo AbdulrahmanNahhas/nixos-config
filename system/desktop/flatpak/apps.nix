@@ -1,5 +1,5 @@
 # Entries use Flathub Verified unless a source is specified. GPU access and
-# profile persistence are opt-out. Craft apps are declared in craft.nix.
+# profile persistence are opt-out.
 let
   runtimeExtension = {
     origin = "flathub";
@@ -7,8 +7,7 @@ let
     gpu = false;
   };
 in
-(import ./craft.nix)
-// {
+{
   # AI & productivity
 
   # Update the release URL and hash together; Nod does not follow the timer.
@@ -40,6 +39,8 @@ in
   };
 
   "cx.modal.Reflection".origin = "flathub-beta";
+  "com.danklinux.dankcalendar" = { };
+  "com.github.jeromerobert.pdfarranger" = { };
 
   # Reading & web
 
@@ -170,6 +171,12 @@ in
   # Utilities & privacy
 
   "com.github.ADBeveridge.Raider" = { };
+  "io.github.ilya_zlobintsev.LACT".overrides = {
+    Context.filesystems = [ "/run/lactd.sock" ];
+    # NixOS provides lactd; disallow launching the bundled host installer.
+    "Session Bus Policy"."org.freedesktop.Flatpak" = "none";
+    "System Bus Policy"."org.freedesktop.systemd1" = "none";
+  };
   "io.gitlab.adhami3310.Impression".overrides.Context.filesystems = [ "xdg-pictures" ];
   "org.gnome.World.Secrets" = { };
 

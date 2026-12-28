@@ -63,6 +63,10 @@ in
 
         # Hardware and firmware
         {
+          directory = "/etc/lact";
+          mode = "0700";
+        }
+        {
           directory = "/var/lib/bluetooth";
           user = "root";
           group = "root";
@@ -261,9 +265,13 @@ in
             (private ".config/sonora")
             (private ".local/share/sonora")
 
-            # Obsidian configuration and Anki profiles (Anki is not declared here)
+            # Retain profiles for apps no longer declared.
             ".config/obsidian"
             ".local/share/Anki2"
+
+            # Dux Edit settings, session and unsaved drafts.
+            (private ".config/dux/edit")
+            (private ".local/state/dux/edit")
 
             # Virtualization
             (private ".config/vm-curator")
