@@ -641,6 +641,10 @@ community_ids = ["sonora", "pywalfox", "zed", "steam", "bat", "lazygit", "yazi",
 enable_builtin_templates = true
 enable_community_templates = true
 
+[theme.templates.user.shadow_colloid]
+post_hook = "shadow-color-folders '{{ colors.primary.default.hex }}'"
+hook_async = false
+
 [wallpaper]
 directory = "/home/aqua/Pictures/Wallpapers"
 edge_smoothness = 0.050000000000000003

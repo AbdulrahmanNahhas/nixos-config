@@ -7,6 +7,6 @@
     adwaita-icon-theme
     bibata-cursors
     hicolor-icon-theme
-    papirus-icon-theme
+    (callPackage ../icon-theme.nix { })
   ];
 }

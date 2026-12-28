@@ -8,6 +8,10 @@
   home.packages = [
     pkgs.gpu-screen-recorder
     pkgs.slurp
+    (pkgs.writeShellScriptBin "shadow-color-folders" ''
+      exec ${lib.getExe pkgs.python3} ${./color-folders.py} \
+        ${config.gtk.iconTheme.package}/share/icons/${config.gtk.iconTheme.name} "$@"
+    '')
   ];
 
   programs.noctalia = {

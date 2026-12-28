@@ -8,8 +8,8 @@
       package = pkgs.adw-gtk3;
     };
     iconTheme = {
-      name = "Papirus-Dark";
-      package = pkgs.papirus-icon-theme;
+      name = "Shadow-Colloid";
+      package = pkgs.callPackage ../../system/desktop/icon-theme.nix { };
     };
   };
 
