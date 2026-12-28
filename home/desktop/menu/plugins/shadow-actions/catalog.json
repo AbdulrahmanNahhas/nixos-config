@@ -72,7 +72,7 @@
       "id": "wallpaper-picker",
       "group": "wallpapers",
       "label": "Wallpaper picker",
-      "description": "Open the existing Noctalia image browser",
+      "description": "Pick an individual image in Noctalia",
       "kind": "exec",
       "args": ["noctalia", "msg", "panel-open", "wallpaper"],
       "glyph": "photo"
@@ -80,8 +80,8 @@
     {
       "id": "wallpaper-tag",
       "group": "wallpapers",
-      "label": "Filter by tag",
-      "description": "Choose a filename tag for cycling",
+      "label": "Wallpaper filter by tag",
+      "description": "Shuffle a saved tag, such as anime or blue",
       "kind": "wallpaper",
       "args": ["select", "tag"],
       "glyph": "tag",
@@ -90,8 +90,8 @@
     {
       "id": "wallpaper-name",
       "group": "wallpapers",
-      "label": "Filter by name",
-      "description": "Choose a work or collection name",
+      "label": "Wallpaper filter by name",
+      "description": "Shuffle a saved work or collection",
       "kind": "wallpaper",
       "args": ["select", "name"],
       "glyph": "list-search",
@@ -101,7 +101,7 @@
       "id": "wallpaper-all",
       "group": "wallpapers",
       "label": "Clear wallpaper filter",
-      "description": "Cycle the entire library",
+      "description": "Resume shuffling the entire library",
       "kind": "wallpaper",
       "args": ["all"],
       "glyph": "filter-off"
@@ -110,29 +110,20 @@
       "id": "wallpaper-next",
       "group": "wallpapers",
       "label": "Next wallpaper",
-      "description": "Next image in the active filter",
+      "description": "Advance the shuffle for the saved filter",
       "kind": "wallpaper",
       "args": ["next"],
-      "glyph": "arrow-right"
+      "glyph": "arrow-right",
+      "aliases": "shuffle random background"
     },
     {
       "id": "wallpaper-previous",
       "group": "wallpapers",
       "label": "Previous wallpaper",
-      "description": "Previous image in the active filter",
+      "description": "Go back by filename within the saved filter",
       "kind": "wallpaper",
       "args": ["previous"],
       "glyph": "arrow-left"
-    },
-    {
-      "id": "wallpaper-random",
-      "group": "wallpapers",
-      "label": "Shuffle wallpaper",
-      "description": "Use a shuffled bag without repeats",
-      "kind": "wallpaper",
-      "args": ["random"],
-      "glyph": "arrows-shuffle",
-      "aliases": "random wallpaper background"
     },
     {
       "id": "wallpaper-history",

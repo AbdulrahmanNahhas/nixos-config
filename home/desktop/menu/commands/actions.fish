@@ -68,7 +68,7 @@ function run_action --argument-names action
     if test $result -ne 0
         return $result
     end
-    if contains -- "$id" travel restore focus presentation focus-restore wallpaper-next wallpaper-previous wallpaper-random saver balanced performance
+    if contains -- "$id" travel restore focus presentation focus-restore saver balanced performance
         notify-send --app-name Shadow --expire-time 2500 Desktop (printf '%s' "$action" | jq -r .label)
     end
     return 0

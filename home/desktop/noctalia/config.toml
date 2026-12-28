@@ -195,13 +195,14 @@ command = "noctalia msg panel-open launcher"
 [hot_corners.bottom_right]
 action = "control_center"
 
+# Umbriel handles the top corners natively; avoid firing the same action twice.
 [hot_corners.top_left]
 action = "command"
-command = "wallpaper-tag next"
+command = 'if [ "$XDG_CURRENT_DESKTOP" != umbriel ]; then exec shadow wallpaper next; fi'
 
 [hot_corners.top_right]
 action = "command"
-command = "noctalia msg panel-open launcher /menu"
+command = 'if [ "$XDG_CURRENT_DESKTOP" != umbriel ]; then exec noctalia msg panel-open launcher /menu; fi'
 
 [idle]
 behavior_order = ["lock", "screen-off", "lock-and-suspend"]
@@ -657,31 +658,28 @@ order = "random"
 recursive = false
 
 [wallpaper.default]
-path = "/home/aqua/Pictures/Wallpapers/Tress of the Emerald Sea - 01 - Scene - Novel.webp"
+path = "/home/aqua/Pictures/Wallpapers/Tress of the Emerald Sea - 001 - novel - scene - sky - fantasy - red.webp"
 
 [wallpaper.last]
-path = "/home/aqua/Pictures/Wallpapers/Tress of the Emerald Sea - 01 - Scene - Novel.webp"
+path = "/home/aqua/Pictures/Wallpapers/Tress of the Emerald Sea - 001 - novel - scene - sky - fantasy - red.webp"
 
 [wallpaper.monitors.HDMI-A-1]
 path = "/home/aqua/Pictures/Wallpapers/Scene - 152.png"
 
 [wallpaper.monitors.eDP-1]
-path = "/home/aqua/Pictures/Wallpapers/Tress of the Emerald Sea - 01 - Scene - Novel.webp"
-
-[wallpaper.monitors.eDP-2]
-path = "/home/aqua/Pictures/Wallpapers/wallhaven-5ymjz9.png"
+path = "/home/aqua/Pictures/Wallpapers/Tress of the Emerald Sea - 001 - novel - scene - sky - fantasy - red.webp"
 
 [[wallpaper.favorite]]
-path = "/home/aqua/Pictures/Wallpapers/Scene - 017.jpg"
+path = "/home/aqua/Pictures/Wallpapers/Scene - 017 - field - sunset.jpg"
 
 [[wallpaper.favorite]]
 palette_source = "wallpaper"
-path = "/home/aqua/Pictures/Wallpapers/Scene - 075.png"
+path = "/home/aqua/Pictures/Wallpapers/Scene - 075 - planet - space - grayscale - black.png"
 theme_mode = "dark"
 wallpaper_scheme = "m3-content"
 
 [[wallpaper.favorite]]
-path = "/home/aqua/Pictures/Wallpapers/Scene - 103.png"
+path = "/home/aqua/Pictures/Wallpapers/Scene - 103 - forest - fog.png"
 
 [[wallpaper.favorite]]
 path = "/home/aqua/Pictures/Wallpapers/NixOS - 001.png"

@@ -82,6 +82,8 @@ function shadow_main
             update_noctalia_locked $argv[2..-1]
         case wallpaper
             wallpaper_action (default_arg status $argv[2]) (default_arg tag $argv[3])
+        case wallpaper-change-locked
+            wallpaper_change_locked $argv[2..-1]
         case run menu-run terminal
             dispatch_action "$argv[1]" "$argv[2]"
         case '*'

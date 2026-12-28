@@ -58,6 +58,35 @@ in
     (compatibility "desktop-menu" "toggle")
     (compatibility "wallpaper-tag" "wallpaper")
   ];
+
+  systemd.user.services.shadow-wallpaper = {
+    Unit = {
+      Description = "Advance the saved wallpaper shuffle";
+      After = [ "noctalia.service" ];
+      Requisite = [ "noctalia.service" ];
+      PartOf = [ "noctalia.service" ];
+    };
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${shadow}/bin/shadow wallpaper next";
+    };
+  };
+
+  systemd.user.timers.shadow-wallpaper = {
+    Unit = {
+      Description = "Rotate the wallpaper in Noctalia sessions";
+      After = [ "noctalia.service" ];
+      PartOf = [ "noctalia.service" ];
+    };
+    Timer = {
+      # The shell's IPC socket is initialized after its Type=simple service starts.
+      OnActiveSec = "5s";
+      OnUnitActiveSec = "30min";
+      AccuracySec = "1s";
+    };
+    Install.WantedBy = [ "noctalia.service" ];
+  };
+
   xdg.configFile."fish/completions/shadow.fish".text =
     builtins.replaceStrings
       [ "@jq@" ]

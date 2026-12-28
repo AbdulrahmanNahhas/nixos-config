@@ -60,6 +60,17 @@ mode = "2880x1800@120"
 scale = 2.0
 vrr = "always"
 
+# The compositor can detect these corners even when the top bar receives pointer input.
+[hot_corners.top_left]
+enabled = true
+delay_ms = 120
+action = "spawn shadow wallpaper next"
+
+[hot_corners.top_right]
+enabled = true
+delay_ms = 120
+action = "spawn noctalia msg panel-open launcher /menu"
+
 [keybinds]
 # Shell
 "Mod+Ctrl+B" = { action = "spawn shadow panels", repeat = false }
@@ -76,7 +87,7 @@ vrr = "always"
 "XF86Assistant" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
 "Mod+T" = { action = "spawn ghostty", repeat = false }
 "Mod+Return" = { action = "spawn ghostty", repeat = false }
-"Mod+E" = { action = "spawn ghostty -e yazi", repeat = false }
+"Mod+E" = { action = "spawn luciole", repeat = false }
 "Mod+Z" = { action = "spawn zeditor", repeat = false }
 "Mod+B" = { action = "spawn firefox", repeat = false }
 "Mod+V" = { action = "spawn noctalia msg panel-toggle clipboard", repeat = false }

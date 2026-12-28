@@ -69,6 +69,11 @@ def desktop_config:
     | .widget.clock.actions.left = $base.widget.clock.actions.left
     | .widget.weather.actions.left = $base.widget.weather.actions.left
     | .hot_corners.bottom_left = $base.hot_corners.bottom_left
+    | .hot_corners.enabled = $base.hot_corners.enabled
+    | .hot_corners.top_left = $base.hot_corners.top_left
+    | .hot_corners.top_right = $base.hot_corners.top_right
+    | if .wallpaper.automation.enabled == true then .wallpaper.automation.enabled = false else . end
+    | if .wallpaper.transition_duration == 2500 then .wallpaper.transition_duration = $base.wallpaper.transition_duration else . end
     | .plugin_settings["avivbintangaringga/nix-monitor"] += $base.plugin_settings["avivbintangaringga/nix-monitor"]
     | .plugin_settings *= attached_plugin_panels
     | .dock += $base.dock;
