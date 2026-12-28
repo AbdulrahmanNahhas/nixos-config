@@ -345,11 +345,11 @@
         "singularity-desktop-src": "singularity-desktop-src"
       },
       "locked": {
-        "lastModified": 1798353373,
-        "narHash": "sha256-11hWjDNZ0Q1dPB4PT64C30uPlGJVjA6hxcwm93sRWVc=",
+        "lastModified": 1798380672,
+        "narHash": "sha256-2LLT56UibnD7OTUhr2UCkzOaKr4YGKlxgKA/gdXMOi4=",
         "owner": "mateoalfaro",
         "repo": "singularity-flake",
-        "rev": "bef30bc9fc9d11953a23d7d93c5aeac2fc81d711",
+        "rev": "acfb2e8eab8d49fb46d164f3753cc35b59ff9d1b",
         "type": "github"
       },
       "original": {
@@ -361,11 +361,11 @@
     "singularity-desktop-src": {
       "flake": false,
       "locked": {
-        "lastModified": 1798302508,
-        "narHash": "sha256-tUMZSHQCpJfG8ESXpwobBA162tZ0s/u+UuzDaJxMdn4=",
+        "lastModified": 1798371012,
+        "narHash": "sha256-ZJ6MAaEM1jQWDdabh7NbiYyUuovqGA9tRwW9CfcHJJs=",
         "ref": "refs/heads/master",
-        "rev": "b0670dbb43684d51c6b2760105982e4492271f97",
-        "revCount": 433,
+        "rev": "c4d48e720a2949f72404c7955999ca6a7926176e",
+        "revCount": 434,
         "submodules": true,
         "type": "git",
         "url": "https://github.com/singularityos-lab/singularity-desktop.git"

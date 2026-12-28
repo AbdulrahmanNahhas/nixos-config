@@ -36,11 +36,6 @@ in
           inInitrd = true;
           configureParent = true;
         }
-        {
-          file = "/home/${username}/.config/dconf/user";
-          how = "symlink";
-          configureParent = true;
-        }
       ]
       ++ lib.optionals config.services.openssh.enable [
         {
@@ -229,6 +224,13 @@ in
             # Browser and web applications
             (private ".config/mozilla")
             ".local/share/applications"
+
+            # dconf replaces its database atomically; persist the directory.
+            ".config/dconf"
+
+            # Sinty display profiles, desktop preferences and application data.
+            (private ".config/singularity")
+            (private ".local/share/singularity")
 
             # Nod
             ".nod-desktop"

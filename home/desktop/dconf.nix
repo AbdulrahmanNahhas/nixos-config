@@ -14,8 +14,16 @@
       show-battery-percentage = true;
     };
 
-    # Sinty's Settings portal uses its own theme mode.
-    "dev/sinty/desktop".theme-mode = "dark";
+    "dev/sinty/desktop" = {
+      theme-mode = "dark";
+      stage-manager = false;
+      tiling-enabled = false;
+      tiling-layout = "grid";
+      window-border-width = 0;
+      wallpaper-lighting = false;
+      touchpad-scroll-speed = 0.8;
+      motion-duration-scale = 0.8;
+    };
 
     # Values the wallpaper helper and GTK tools read.
     "org/gnome/desktop/background" = {
