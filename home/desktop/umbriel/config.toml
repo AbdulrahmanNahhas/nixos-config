@@ -1,3 +1,7 @@
+[input]
+tiled_edge_resize = true
+window_drag_toggle = "floating"
+
 [input.keyboard]
 layout = "us,ara"
 options = "grp:alt_shift_toggle"
@@ -10,9 +14,16 @@ scroll_method = "two_finger"
 tap = true
 tap_button_map = "left_right_middle"
 
+[input.touchpad.gestures.four_finger]
+up = "overview"
+down = "overview_spread"
+left = "none"
+right = "none"
+
 [input.cursor]
 size = 26
 theme = "Bibata-Modern-Ice"
+hide_when_typing = true
 
 [layout]
 extent_presets = [0.33333, 0.5, 0.66667]
@@ -20,9 +31,15 @@ gap = 8
 mode = "scrolling"
 
 [layout.scrolling]
-center_focused = "never"
+center_focused = "on_overflow"
 center_underfull_strip = false
 default_extent_fraction = 0.5
+
+[layout.stacking.drop_zone_actions]
+top = "maximize"
+
+[workspaces]
+back_and_forth = true
 
 [appearance]
 border_width = 2
@@ -34,6 +51,20 @@ enabled = true
 optimized = true
 passes = 2
 radius = 5
+
+[appearance.shadow]
+softness = 20
+
+[appearance.title_bar]
+button_glyph = "always"
+
+[overview]
+zoom = 0.65
+shortcuts = true
+
+[overview.spread]
+all_workspaces = false
+workspace_strip = true
 
 [animation.windows_in]
 scale = 0.85
@@ -55,6 +86,18 @@ curve = "spring:1,1100"
 curve = "spring:1,1100"
 workspace_curve = "spring:1,1100"
 
+[animation.windows_drag]
+physics = true
+max_displacement_px = 40.0
+
+[animation.scratchpad]
+dim = 0.4
+blur = true
+# TODO: Restore blur_strength = 0.6 when the pinned Umbriel supports it.
+
+[animation.dim_unfocused]
+dim = 0.08
+
 [output.eDP-1]
 mode = "2880x1800@120"
 scale = 2.0
@@ -75,6 +118,7 @@ action = "spawn noctalia msg panel-open launcher /menu"
 # Shell
 "Mod+Ctrl+B" = { action = "spawn shadow panels", repeat = false }
 "Mod+Tab" = { action = "overview-toggle", repeat = false }
+"Mod+O" = { action = "overview-toggle spread", repeat = false }
 "Mod+Space" = { action = "spawn noctalia msg panel-toggle launcher", repeat = false }
 "Mod+D" = { action = "spawn noctalia msg panel-toggle launcher /menu", repeat = false }
 # Copilot may arrive as the modifier chord, a consumed-Shift chord, or F23.
@@ -95,28 +139,29 @@ action = "spawn noctalia msg panel-open launcher /menu"
 "Mod+Ctrl+W" = { action = "spawn noctalia msg panel-toggle noctalia/wallhaven:browser", repeat = false }
 "Mod+Comma" = { action = "spawn noctalia msg settings-toggle", repeat = false }
 "Mod+N" = { action = "spawn noctalia msg panel-toggle control-center notifications", repeat = false }
+"Mod+A" = { action = "spawn noctalia msg panel-toggle control-center", repeat = false }
 "Mod+X" = { action = "spawn noctalia msg panel-toggle session", repeat = false }
 "Mod+Shift+Slash" = { action = "cheatsheet-toggle", repeat = false }
 
 # Session and security
-"Mod+Alt+L" = { action = "spawn noctalia msg session lock", repeat = false, allow_when_inhibited = true }
+"Mod+L" = { action = "spawn noctalia msg session lock", repeat = false, allow_when_inhibited = true }
 "Mod+Shift+E" = { action = "session-quit", repeat = false }
 "Mod+Escape" = { action = "shortcuts-inhibit-toggle", repeat = false, allow_when_inhibited = true }
 "Mod+Shift+P" = { action = "dpms-off", repeat = false }
 
 # Audio and media
-"XF86AudioRaiseVolume" = { action = "spawn wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 3%+", allow_when_locked = true }
-"XF86AudioLowerVolume" = { action = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 3%-", allow_when_locked = true }
-"XF86AudioMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", allow_when_locked = true }
-"XF86AudioMicMute" = { action = "spawn wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle", allow_when_locked = true }
+"XF86AudioRaiseVolume" = { action = "spawn noctalia msg volume-up 3", allow_when_locked = true }
+"XF86AudioLowerVolume" = { action = "spawn noctalia msg volume-down 3", allow_when_locked = true }
+"XF86AudioMute" = { action = "spawn noctalia msg volume-mute", allow_when_locked = true }
+"XF86AudioMicMute" = { action = "spawn noctalia msg mic-mute", allow_when_locked = true }
 "XF86AudioPause" = { action = "spawn playerctl play-pause", allow_when_locked = true }
 "XF86AudioPlay" = { action = "spawn playerctl play-pause", allow_when_locked = true }
 "XF86AudioPrev" = { action = "spawn playerctl previous", allow_when_locked = true }
 "XF86AudioNext" = { action = "spawn playerctl next", allow_when_locked = true }
 
 # Brightness
-"XF86MonBrightnessUp" = { action = "spawn brightnessctl --device amdgpu_bl1 set 5%+", allow_when_locked = true }
-"XF86MonBrightnessDown" = { action = "spawn brightnessctl --device amdgpu_bl1 set 5%-", allow_when_locked = true }
+"XF86MonBrightnessUp" = { action = "spawn noctalia msg brightness-up eDP-1 5%", allow_when_locked = true }
+"XF86MonBrightnessDown" = { action = "spawn noctalia msg brightness-down eDP-1 5%", allow_when_locked = true }
 
 # Window state
 "Mod+Q" = { action = "window-close", repeat = false }
@@ -125,7 +170,12 @@ action = "spawn noctalia msg panel-open launcher /menu"
 "Mod+Shift+F" = { action = "window-toggle-fullscreen", repeat = false }
 "Mod+Shift+T" = { action = "window-toggle-floating", repeat = false }
 "Mod+Shift+V" = { action = "window-focus-switch-floating", repeat = false }
-"Mod+Shift+W" = { action = "column-toggle-tabbed", repeat = false }
+
+# Floating and in-window fullscreen controls
+"Mod+Alt+F" = { action = "window-toggle-windowed-fullscreen", repeat = false }
+"Mod+Shift+M" = { action = "window-minimize", repeat = false }
+"Mod+Ctrl+M" = { action = "window-restore-minimized", repeat = false }
+"Mod+Shift+D" = { action = "workspace-toggle-show-desktop", repeat = false }
 
 # Window focus
 "Mod+Left" = "window-focus-left"
@@ -152,32 +202,31 @@ action = "spawn noctalia msg panel-open launcher /menu"
 "Mod+Shift+Page_Up" = "workspace-move-up"
 
 # Numbered workspaces
-"Mod+1" = "workspace-switch 1"
-"Mod+2" = "workspace-switch 2"
-"Mod+3" = "workspace-switch 3"
-"Mod+4" = "workspace-switch 4"
-"Mod+5" = "workspace-switch 5"
-"Mod+6" = "workspace-switch 6"
-"Mod+7" = "workspace-switch 7"
-"Mod+8" = "workspace-switch 8"
-"Mod+9" = "workspace-switch 9"
-"Mod+Shift+1" = "column-move-to-workspace 1"
-"Mod+Shift+2" = "column-move-to-workspace 2"
-"Mod+Shift+3" = "column-move-to-workspace 3"
-"Mod+Shift+4" = "column-move-to-workspace 4"
-"Mod+Shift+5" = "column-move-to-workspace 5"
-"Mod+Shift+6" = "column-move-to-workspace 6"
-"Mod+Shift+7" = "column-move-to-workspace 7"
-"Mod+Shift+8" = "column-move-to-workspace 8"
-"Mod+Shift+9" = "column-move-to-workspace 9"
+"Mod+0" = { action = "workspace-focus-last", repeat = false }
+"Mod+1" = "workspace-switch --index 1"
+"Mod+2" = "workspace-switch --index 2"
+"Mod+3" = "workspace-switch --index 3"
+"Mod+4" = "workspace-switch --index 4"
+"Mod+5" = "workspace-switch --index 5"
+"Mod+6" = "workspace-switch --index 6"
+"Mod+7" = "workspace-switch --index 7"
+"Mod+8" = "workspace-switch --index 8"
+"Mod+9" = "workspace-switch --index 9"
+"Mod+Shift+1" = "column-move-to-workspace --index 1"
+"Mod+Shift+2" = "column-move-to-workspace --index 2"
+"Mod+Shift+3" = "column-move-to-workspace --index 3"
+"Mod+Shift+4" = "column-move-to-workspace --index 4"
+"Mod+Shift+5" = "column-move-to-workspace --index 5"
+"Mod+Shift+6" = "column-move-to-workspace --index 6"
+"Mod+Shift+7" = "column-move-to-workspace --index 7"
+"Mod+Shift+8" = "column-move-to-workspace --index 8"
+"Mod+Shift+9" = "column-move-to-workspace --index 9"
 
-# Column grouping and tabs
+# Column grouping and vertical focus
 "Mod+Alt+Left" = "window-consume-or-expel-left"
 "Mod+Alt+Right" = "window-consume-or-expel-right"
 "Mod+Alt+Down" = "window-focus-down"
 "Mod+Alt+Up" = "window-focus-up"
-"Mod+Ctrl+Tab" = "column-focus-tab-next"
-"Mod+Ctrl+Shift+Tab" = "column-focus-tab-previous"
 
 # Size and positioning
 "Mod+R" = "window-cycle-primary-extent"
@@ -207,7 +256,13 @@ action = "spawn noctalia msg panel-open launcher /menu"
 "Mod+WheelRight" = { action = "window-focus-right", cooldown_ms = 150 }
 "Mod+Shift+WheelRight" = { action = "column-move-right", cooldown_ms = 150 }
 
+# Screen zoom
+"Mod+Ctrl+WheelUp" = "zoom-in"
+"Mod+Ctrl+WheelDown" = "zoom-out"
+"Mod+Ctrl+0" = { action = "zoom-reset", repeat = false }
+
 # Screenshots
+"Mod+Shift+A" = { action = "spawn noctalia msg screenshot-annotate", repeat = false }
 "Print" = { action = "spawn noctalia msg screenshot-region", repeat = false }
 "Ctrl+Print" = { action = "spawn noctalia msg screenshot-fullscreen", repeat = false }
 "Alt+Print" = { action = "spawn noctalia msg screenshot-window", repeat = false }
@@ -217,7 +272,8 @@ action = "spawn noctalia msg panel-open launcher /menu"
 
 # Umbriel-specific controls
 "Alt+Tab" = { action = "spawn noctalia msg window-switcher hold", repeat = false }
-"Mod+Ctrl+Space" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
+"Alt+Shift+Tab" = { action = "spawn noctalia msg window-switcher hold reverse", repeat = false }
+"Mod+S" = { action = "workspace-set-layout toggle scrolling stacking", repeat = false }
 "Mod+P" = { action = "window-toggle-pinned", repeat = false }
 "Mod+grave" = { action = "scratchpad-toggle", repeat = false }
 "Mod+Shift+grave" = { action = "window-toggle-scratchpad", repeat = false }
@@ -230,6 +286,28 @@ blur_optimized = true
 
 [window_rule.match]
 app_id = '^com\.mitchellh\.ghostty$'
+
+# Conventional controls only in stacking workspaces.
+[[window_rule]]
+match.layout = "stacking"
+title_bar = "on"
+
+# Open Firefox in a wider scrolling column.
+[[window_rule]]
+match.app_id = "^(firefox|org[.]mozilla[.]firefox)$"
+default_scrolling_extent = 0.66667
+
+# Exclude Secrets from captures without changing window placement.
+[[window_rule]]
+match.app_id = "^org[.]gnome[.](World[.]Secrets|PasswordSafe)$"
+block_capture = true
+
+# Noctalia publishes a blur region for its translucent dock.
+[[layer_rule]]
+match.namespace = "^noctalia-dock$"
+blur = true
+blur_ignore_alpha = 0.6
+blur_optimized = false
 
 # Optional until Noctalia generates the theme.
 [include.optional]

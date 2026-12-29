@@ -31,20 +31,23 @@ in
       "umbriel.service"
     ];
 
-    # Umbriel exports its desktop and IPC environment before signalling readiness.
-    Unit.After = [ "umbriel.service" ];
+    # Wait for the selected compositor to export its Wayland/IPC environment.
+    Unit.After = lib.mkAfter [
+      "niri.service"
+      "umbriel.service"
+    ];
 
     Service.Environment = [
       "PATH=${
         lib.makeBinPath [
-          pkgs.jq # jq for Sonora's theme hook.
-          pkgs.imagemagick # Temporary fix: Wallhaven #183
+          pkgs.jq # Sonora theme hook.
+          pkgs.imagemagick # TODO: TEMPORARY FIX — Wallhaven #183
         ]
       }:${config.home.profileDirectory}/bin:/run/wrappers/bin:/run/current-system/sw/bin"
     ];
   };
 
-  # Read the runtime configuration rendered by sops-nix.
+  # Preserve the existing sops-nix integration; never render secrets into the Nix store.
   xdg.configFile."noctalia/config.toml".source =
     config.lib.file.mkOutOfStoreSymlink "/run/secrets/rendered/noctalia-config.toml";
 
