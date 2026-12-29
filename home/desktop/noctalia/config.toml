@@ -642,6 +642,8 @@ enable_builtin_templates = true
 enable_community_templates = true
 
 [theme.templates.user.shadow_colloid]
+# Noctalia requires an input path even for a hook with no rendered output.
+input_path = "/dev/null"
 post_hook = "shadow-color-folders '{{ colors.primary.default.hex }}'"
 hook_async = false
 

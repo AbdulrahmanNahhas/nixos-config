@@ -4,13 +4,18 @@
   pkgs,
   ...
 }:
+let
+  colloidSource = "${pkgs.colloid-icon-theme}/share/icons/Colloid-Dark";
+in
 {
   home.packages = [
     pkgs.gpu-screen-recorder
     pkgs.slurp
+    pkgs.adwaita-icon-theme
+    pkgs.hicolor-icon-theme
     (pkgs.writeShellScriptBin "shadow-color-folders" ''
-      exec ${lib.getExe pkgs.python3} ${./color-folders.py} \
-        ${config.gtk.iconTheme.package}/share/icons/${config.gtk.iconTheme.name} "$@"
+      exec "${lib.getExe pkgs.python3}" "${./color-folders.py}" \
+        ${lib.escapeShellArg colloidSource} "$@"
     '')
   ];
 

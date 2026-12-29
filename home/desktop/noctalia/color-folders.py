@@ -22,11 +22,17 @@ if not re.fullmatch(r"#[0-9a-fA-F]{6}", accent):
 
 data_home = Path(os.environ.get("XDG_DATA_HOME") or Path.home() / ".local/share")
 theme = data_home / "icons/Shadow-Colloid"
-highlight = re.compile(r"(\.ColorScheme-Highlight\s*\{[^}]*?\bcolor:\s*)#[0-9a-fA-F]{6}\b")
+highlight = re.compile(
+    r"(\.ColorScheme-Highlight\s*\{[^}]*?\bcolor:\s*)#[0-9a-fA-F]{6}\b"
+)
+outline = re.compile(r"(\.ColorScheme-Text\s*\{[^}]*?\bcolor:\s*)#[0-9a-fA-F]{6}\b")
 changed = write_changed(theme / "index.theme", (source / "index.theme").read_text())
 
 for icon in (source / "places").glob("*/*.svg"):
-    colored, matches = highlight.subn(r"\g<1>" + accent, icon.read_text())
+    color_rule = highlight
+    if icon.parent.name in {"16", "22", "24"} and icon.name.startswith("folder"):
+        color_rule = outline
+    colored, matches = color_rule.subn(r"\g<1>" + accent, icon.read_text())
     if matches and write_changed(theme / icon.relative_to(source), colored):
         changed = True
 
